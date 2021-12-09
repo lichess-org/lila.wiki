@@ -41,7 +41,7 @@ Import [some puzzle data](https://github.com/ornicar/lila-db-seed).
 
 # Swiss
 
-You need to install and run [bbbPairings](https://github.com/cyanfish/bbpPairings). Mind that Lichess uses [cyanfish](https://github.com/cyanfish) fork.
+You need to install and run [bbpPairings](https://github.com/cyanfish/bbpPairings). Mind that Lichess uses [cyanfish](https://github.com/cyanfish) fork.
 
 To set up a swiss tournament, you need to be a team leader. For the Lichess one's to be working properly it's advised to [create the team of the official Lichess swiss](https://gist.github.com/kraktus/92e302ed9fad705cd62d5c30343a5a95).
 
