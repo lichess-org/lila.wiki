@@ -66,7 +66,7 @@ and spin up a `redis` and `mongodb` instance with:
 ### Setup lila
 
 ```sh
-git clone --recursive https://github.com/ornicar/lila.git
+git clone --recursive https://github.com/lichess-org/lila.git
 cd lila
 mongo lichess bin/mongodb/indexes.js # creates database indexes
 ./ui/build # builds the CSS and JS
