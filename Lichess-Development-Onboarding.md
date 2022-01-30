@@ -83,7 +83,7 @@ Then open http://127.0.0.1:9663 in your browser.
 
 If you need websockets (which you probably do):
 ```sh
-git clone https://github.com/ornicar/lila-ws.git
+git clone https://github.com/lichess-org/lila-ws.git
 cd lila-ws
 sbt run
 ```
@@ -95,10 +95,10 @@ You can use https://github.com/ornicar/lila-db-seed to seed your local database 
 
 ### Optional: Setup Stockfish analysis
 
-Start a fishnet client for analysis (requires a recent [Rust toolchain](https://rustup.rs/) to build from source, [alternatives](https://github.com/niklasf/fishnet#readme)):
+Start a fishnet client for analysis (requires a recent [Rust toolchain](https://rustup.rs/) to build from source, [alternatives](https://github.com/lichess-org/fishnet#readme)):
 
 ```sh
-git clone --recursive https://github.com/niklasf/fishnet.git
+git clone --recursive https://github.com/lichess-org/fishnet.git
 cd fishnet
 cargo run -- --endpoint http://localhost:9663/fishnet/
 ```
@@ -108,15 +108,15 @@ cargo run -- --endpoint http://localhost:9663/fishnet/
 lila-fishnet enables playing vs Stockfish (not needed for analysis):
 
 ```sh
-git clone https://github.com/ornicar/lila-fishnet.git
+git clone https://github.com/lichess-org/lila-fishnet.git
 cd lila-fishnet
 sbt run -Dhttp.port=9665
 ```
 
-You will also need a client. Start a fishnet client for play against the machine (requires a recent [Rust toolchain](https://rustup.rs/) to build from source, [alternatives](https://github.com/niklasf/fishnet#readme)):
+You will also need a client. Start a fishnet client for play against the machine (requires a recent [Rust toolchain](https://rustup.rs/) to build from source, [alternatives](https://github.com/lichess-org/fishnet#readme)):
 
 ```sh
-git clone --recursive https://github.com/niklasf/fishnet.git
+git clone --recursive https://github.com/lichess-org/fishnet.git
 cd fishnet
 cargo run -- --endpoint http://localhost:9665/fishnet/
 ```
@@ -154,7 +154,7 @@ With `your_id` being the username in lowercase
 
 ### IntelliJ IDE
 
-Here is a guide on how to [set up lila with the IntelliJ IDE](https://github.com/ornicar/lila/wiki/Lichess-Development-Onboarding-(IntelliJ-on-Linux)).
+Here is a guide on how to [set up lila with the IntelliJ IDE](https://github.com/lichess-org/lila/wiki/Lichess-Development-Onboarding-(IntelliJ-on-Linux)).
 
 ### Docker
 
@@ -173,7 +173,7 @@ Here is a guide on how to [set up lila with the IntelliJ IDE](https://github.com
 
 ### Vagrant (outdated)
 
-This is [no longer supported](https://github.com/ornicar/lila/commit/75c87849c294d7530111bbb98dc6077a328bcea6). If you create and maintain a vagrant install, please make a GitHub repository for it, and we'll mention it here.
+This is [no longer supported](https://github.com/lichess-org/lila/commit/75c87849c294d7530111bbb98dc6077a328bcea6). If you create and maintain a vagrant install, please make a GitHub repository for it, and we'll mention it here.
 
 ## Troubleshooting
 
@@ -198,7 +198,7 @@ This is [no longer supported](https://github.com/ornicar/lila/commit/75c87849c29
   java.util.concurrent.TimeoutException: Future timed out after [5 seconds]
   ```
   Check that MongoDB is running. Restart lila, if it was started before MongoDB.
-  On OS X, the connection timeout might be needed to be increased initially (5 seconds could be too short for a cold start). See [#6718](https://github.com/ornicar/lila/issues/6718).
+  On OS X, the connection timeout might be needed to be increased initially (5 seconds could be too short for a cold start). See [#6718](https://github.com/lichess-org/lila/issues/6718).
 
 * M1 OS X: If you have problems connecting to mongoreactive from lila-ws, remove `reactivemongo-shaded-native` dependency from `build.sbt`. This applies to apple silicon only, should not be an issue on intel macs.
 
