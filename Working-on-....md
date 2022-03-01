@@ -49,7 +49,7 @@ To set up a swiss tournament, you need to be a team leader. For the Lichess one'
 
 # Insights
 
-1. [Download insights sample data](https://github.com/ornicar/lila/files/6807098/insight.bson.zip).
+1. [Download insights sample data](https://github.com/lichess-org/lila/files/6807098/insight.bson.zip).
 2. run
 ```
 mongorestore --db lichess-insight --collection insight insight.bson
