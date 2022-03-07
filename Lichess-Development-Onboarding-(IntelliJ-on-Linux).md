@@ -20,14 +20,14 @@ Install the official [Scala plugin](https://plugins.jetbrains.com/plugin/1347-sc
 
 ## Clone the repositories
 
-    git clone --recursive https://github.com/ornicar/lila.git
-    git clone https://github.com/ornicar/lila-ws.git
+    git clone --recursive https://github.com/lichess-org/lila.git
+    git clone https://github.com/lichess-org/lila-ws.git
 
 ## Import the project
 
 ![Import project](https://user-images.githubusercontent.com/401815/103237147-ad58a580-493e-11eb-94f8-7d27ce866fde.png)
 
-Thanks to the [build.sbt](https://github.com/ornicar/lila/blob/master/build.sbt) file in the root folder, IntelliJ is smart enough to automatically detect the project as an SBT Scala project. The import should set up your project correctly:
+Thanks to the [build.sbt](https://github.com/lichess-org/lila/blob/master/build.sbt) file in the root folder, IntelliJ is smart enough to automatically detect the project as an SBT Scala project. The import should set up your project correctly:
 
 ![sbt import](https://user-images.githubusercontent.com/401815/103237304-222bdf80-493f-11eb-80c7-aa9feb7111f9.png)
 
@@ -47,7 +47,7 @@ Repeat for the `lila-ws` project.
 
 ## Using SBT
 
-Working with the IDE and all its SBT features directly instead of the pure command line requires us to skip the [./lila](https://github.com/ornicar/lila/blob/master/lila) SBT wrapper functionalities.
+Working with the IDE and all its SBT features directly instead of the pure command line requires us to skip the [./lila](https://github.com/lichess-org/lila/blob/master/lila) SBT wrapper functionalities.
 We have to manually create our configurations once:
 
     cp .sbtopts.default .sbtopts
@@ -64,7 +64,7 @@ There are two integrated SBT tools you would want to use:
 
 ## Infrastructure
 
-Instead of directly [installing redis and MongoDB as services](https://github.com/ornicar/lila/wiki/Lichess-Development-Onboarding#running-infrastructure) on your machine, you could spin up a dockerized version instead:
+Instead of directly [installing redis and MongoDB as services](https://github.com/lichess-org/lila/wiki/Lichess-Development-Onboarding#running-infrastructure) on your machine, you could spin up a dockerized version instead:
 
 Write a `docker-compose.yml` file with those basic contents:
 
