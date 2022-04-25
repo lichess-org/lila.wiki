@@ -1,9 +1,10 @@
 # Running spamdb
 
-python3.9+ and pymongo module are both required. If you don't have python, use your package manager or [the inter webz](https://www.python.org/downloads/) to install the latest python, then get pip3 and pymongo with command line:
+[python3.9+](https://www.python.org/) and the pymongo module are both required. If you don't have python3, use your package manager or the [downloads page](https://www.python.org/downloads/) to install it, then get pip3 and pymongo with command line:
 
 ```
-python -m ensurepip --upgrade  # NOTE - On windows:  py -m ensure pip --upgrade
+python -m ensurepip --upgrade
+# NOTE - On windows it's "py -m ensurepip --upgrade"
 pip3 install pymongo
 ```
 
