@@ -16,9 +16,9 @@ python3 ./spamdb.py --help
 ```
 By default, the script will generate a new set of data from inputs in the provided arguments as well as the spamdb/data directory.  This data will be merged into your running mongodb instance at 127.0.0.1:27071.  To customize connection details use the --uri argument.  To suppress database modification, use -nc, -d, or -dj (see spamdb.py --help).  Add or remove entries to the various .txt files to customize the trivial stuff in your Lila environment.
 
-## Special users created (password is "password"):
+## Special users (password is "password"):
 
-- lichens - ROLE_SUPER_ADMIN 
+- lichess - ROLE_SUPER_ADMIN 
 - boost-hunter - ROLE_BOOST_HUNTER 
 - shusher/password - ROLE_SHUSHER
 - cheat-hunter - ROLE_CHEAT_HUNTER
@@ -29,7 +29,7 @@ By default, the script will generate a new set of data from inputs in the provid
 
 ## Normal users (password is "password"):
 
-The normal users have all the data: the follows, the notifications, the ratings, the game histories, the timelines. You're missing out if you don't take svetlana or marcel for a spin
+The normal users have all the data (and all the fun): the follows, the notifications, the ratings, the game histories, the timelines. You're missing out if you don't take svetlana or marcel for a spin
 
 ## Caveats:
 
