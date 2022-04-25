@@ -91,7 +91,7 @@ sbt run
 ### Optional: Seed database
 
 Parts of the site (like puzzles) require some minimal content to function.
-You can use https://github.com/ornicar/lila-db-seed to seed your local database with dummy data.
+You can use https://github.com/lichess-org/lila-db-seed to seed your local database with dummy data.  Use `spamdb.py` to [customize your new database](Lichees-Development-Onboarding-With-Spamdb).
 
 ### Optional: Setup Stockfish analysis
 
