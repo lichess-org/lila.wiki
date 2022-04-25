@@ -97,7 +97,7 @@ git clone https://github.com/lichess-org/lila-db-seed.git
 cd lila-db-seed
 mongorestore dump
 ```
-Use the `spamdb.py` script to [customize your new database](Lichees-Development-Onboarding-With-Spamdb).
+Use the `spamdb.py` script to [customize your new database](Lichess-Development-(customizing-your-db)).
 
 ### Optional: Setup Stockfish analysis
 
