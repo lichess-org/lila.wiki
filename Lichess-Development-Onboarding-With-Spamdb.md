@@ -10,6 +10,7 @@ pip3 install pymongo
 The lila-db-seed/spamdb/spamdb.py script can do a few things.  Usage help:
 
 ```
+cd spamdb
 python3 ./spamdb.py --help
 ```
 By default, the script will generate a new set of data from inputs in the provided arguments as well as the spamdb/data directory.  Add or remove entries to the various .txt files to customize the trivial stuff.
