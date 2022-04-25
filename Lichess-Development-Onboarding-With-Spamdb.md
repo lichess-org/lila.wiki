@@ -13,7 +13,7 @@ The lila-db-seed/spamdb/spamdb.py script can do a few things.  Usage help:
 cd spamdb
 python3 ./spamdb.py --help
 ```
-By default, the script will generate a new set of data from inputs in the provided arguments as well as the spamdb/data directory.  Add or remove entries to the various .txt files to customize the trivial stuff.
+By default, the script will generate a new set of data from inputs in the provided arguments as well as the spamdb/data directory.  This data will be merged into your running mongodb instance at 127.0.0.1:27071.  To customize connection details use the --uri argument.  To suppress database modification, use -nc, -d, or -dj (see spamdb.py --help).  Add or remove entries to the various .txt files to customize the trivial stuff in your Lila environment.
 
 ## Special users created (password is "password"):
 
