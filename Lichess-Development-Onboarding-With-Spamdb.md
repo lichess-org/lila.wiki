@@ -29,7 +29,7 @@ By default, the script will generate a new set of data from inputs in the provid
 
 ## Normal users (password is "password"):
 
-The normal users have all the data (and all the fun): the follows, the notifications, the ratings, the game histories, the timelines. You're missing out if you don't take svetlana or marcel for a spin
+The normal users have all the data (and all the fun).  This includes follows, notifications, ratings, game histories, timelines. You're missing out if you don't take svetlana or marcel for a spin
 
 ## Caveats:
 
