@@ -1,0 +1,34 @@
+# Running spamdb
+
+python3.9+ and pymongo module are both required. If you don't have python, use your package manager or [the inter webz](https://www.python.org/downloads/) to install the latest python, then get pip3 and pymongo with command line:
+
+```
+python -m ensurepip --upgrade  # NOTE - On windows:  py -m ensure pip --upgrade
+pip3 install pymongo
+```
+
+The lila-db-seed/spamdb/spamdb.py script can do a few things.  Usage help:
+
+```
+python3 ./spamdb.py --help
+```
+By default, the script will generate a new set of data from inputs in the provided arguments as well as the spamdb/data directory.  Add or remove entries to the various .txt files to customize the trivial stuff.
+
+## Special users created (password is "password"):
+
+- lichens - ROLE_SUPER_ADMIN 
+- boost-hunter - ROLE_BOOST_HUNTER 
+- shusher/password - ROLE_SHUSHER
+- cheat-hunter - ROLE_CHEAT_HUNTER
+- troll - marked as troll
+- bot - marked as bot
+- kid - they're just children, how could you checkmate children?
+- wide - 20 W's in visible username, WGM title, and a patron. So wide!  (for ui testing)
+
+## Normal users (password is "password"):
+
+The normal users have all the data: the follows, the notifications, the ratings, the game histories, the timelines. You're missing out if you don't take svetlana or marcel for a spin
+
+## Caveats:
+
+Right now game search doesn't work at all.  This will be fixed never/soon.
