@@ -18,9 +18,9 @@ By default, the script will generate a new set of data from inputs in the provid
 
 ## Special users (password is "password"):
 
-- lichess - ROLE_SUPER_ADMIN 
+- lichess - ROLE_SUPER_ADMIN # check out the mod UI if you haven't seen it, very cool!
 - boost-hunter - ROLE_BOOST_HUNTER 
-- shusher/password - ROLE_SHUSHER
+- shusher - ROLE_SHUSHER
 - cheat-hunter - ROLE_CHEAT_HUNTER
 - troll - marked as troll
 - bot - marked as bot
