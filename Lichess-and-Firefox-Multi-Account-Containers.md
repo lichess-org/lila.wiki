@@ -22,7 +22,7 @@ To make the tabs reflect the username, go to the `st.headTitle` block in the `he
 
 Don't check it in!
 
-You could instead make spamdb users with command line option `-bg 400` to give each their own random background image (which can make it easier to distinguish them).  If you don't like the generated uids, they can be customized in `lila-db-seed/spamdb/data/uids.txt`.  Background images are chosen from `lila-db-seed/spamdb/data/image_links.txt`.
+You could instead make spamdb users with command line option `-bg 400` to give each one a random background image (which can make it easier to distinguish them).  If you don't like the generated uids, they can be customized in `lila-db-seed/spamdb/data/uids.txt`.  Background images are chosen from `lila-db-seed/spamdb/data/image_links.txt`.
 
 ### For example:
 ```python3 spamdb/spamdb.py --drop all -bg 400 -u 32```
