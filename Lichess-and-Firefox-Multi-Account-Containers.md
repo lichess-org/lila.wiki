@@ -10,7 +10,19 @@ Most Lila features outside of puzzles and play with computer require interaction
 
 ***
 
-You can make spamdb users with command line option `-bg 400` to give each their own random background image (which can make it easier to distinguish them).  If you don't like the generated uids, they can be customized in `lila-db-seed/spamdb/data/uids.txt`.  Background images are chosen from `lila-db-seed/spamdb/data/image_links.txt`.
+To make the tabs reflect the username, go to the stHeadTitle block in the head tag of the apply method in app/ui/base/layout.scala and make it look like this:
+
+```
+          st.headTitle {
+            if (ctx.blind) "lichess"
+            else if (netConfig.isProd) fullTitle | s"$title • lichess.org"
+            else ctx.me ?? {_.username}
+          },
+```
+
+Don't check it in!
+
+You could instead make spamdb users with command line option `-bg 400` to give each their own random background image (which can make it easier to distinguish them).  If you don't like the generated uids, they can be customized in `lila-db-seed/spamdb/data/uids.txt`.  Background images are chosen from `lila-db-seed/spamdb/data/image_links.txt`.
 
 ### For example:
 ```python3 spamdb/spamdb.py --drop all -bg 400 -u 32```
