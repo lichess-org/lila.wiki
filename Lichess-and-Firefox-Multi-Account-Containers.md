@@ -10,7 +10,7 @@ Most Lila features outside of puzzles and play with computer require interaction
 
 ***
 
-To make the tabs reflect the username, go to the stHeadTitle block in the head tag of the apply method in app/ui/base/layout.scala and make it look like this:
+To make the tabs reflect the username, go to the `st.headTitle` block in the `head` tag of the `apply` method in `app/ui/base/layout.scala` and make it look like this:
 
 ```
           st.headTitle {
