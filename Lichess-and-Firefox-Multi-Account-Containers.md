@@ -1,6 +1,6 @@
 Most Lila features outside of puzzles and play with computer require interaction between multiple users.  Anything that facilitates switching between them is useful for developers.
 
-* Use [Firefox's Multi-Account Container extension](https://addons.mozilla.org/en-US/firefox/addon/multi-account-containers/) to have multiple active users logged in to your dev instance, all in their own tabs with their own service workers.
+* Use Firefox's [Multi-Account Container extension](https://addons.mozilla.org/en-US/firefox/addon/multi-account-containers/) to have multiple active users logged in to your dev instance, all in their own tabs with their own service workers.
 
 * Use [New Tab Override extension](https://addons.mozilla.org/en-US/firefox/addon/new-tab-override/) to automatically open new Firefox containers in localhost:9663 and let the password manager or cookie isolation do the rest.  Unfortunately, it is not possible to assign each container its own start page so if you use Firefox for other browsing, best to just leave new tabs blank and use a bookmark.
 
