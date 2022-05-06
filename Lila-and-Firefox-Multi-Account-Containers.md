@@ -15,6 +15,6 @@ Hopefully we'll get a change into Lila that shows the username as the tab title 
 ### For example:
 ```python3 spamdb/spamdb.py --drop all -bg 400 -u 32```
 
-Creates a default database with 32 normal users selected from the first 32 lines of `uids.txt` (in addition to the special users - `lichess`, `shutter`, `kid`, `troll`, etc)
+Creates a default database with 32 normal users selected from the first 32 lines of `uids.txt` (in addition to the special users - `lichess`, `shusher`, `kid`, `troll`, etc)
 
 To see the other customization options (mostly sizes), try `python3 spamdb/spamdb.py --help`
