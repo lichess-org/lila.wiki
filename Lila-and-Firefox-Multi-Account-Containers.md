@@ -10,7 +10,7 @@ Most Lila features outside of puzzles and play with computer require interaction
 
 ***
 
-Hopefully we'll get a change into Lila that shows the username as the tab title on dev instances.  In the meantime you can make spamdb users with command line option `-bg 400` to give each their own random background image (which can make it easier to distinguish them).  If you don't like the generated uids, they can be customized in `lila-db-seed/spamdb/data/uids.txt`
+Hopefully we'll get a change into Lila that shows the username as the tab title on dev instances.  In the meantime you can make spamdb users with command line option `-bg 400` to give each their own random background image (which can make it easier to distinguish them).  If you don't like the generated uids, they can be customized in `lila-db-seed/spamdb/data/uids.txt`.  Background images are chosen from `lila-db-seed/spamdb/data/image_links.txt`.
 
 ### For example:
 ```python3 spamdb/spamdb.py --drop all -bg 400 -u 32```
