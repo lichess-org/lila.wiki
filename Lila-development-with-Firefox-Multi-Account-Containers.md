@@ -1,0 +1,21 @@
+# Lila development with Firefox Multi-Account Container extension
+Most Lila features outside of puzzles and play with computer require interaction between multiple users.  anything that facilitates switching between them is very useful for developers.
+
+* Use [Firefox's Multi-Account Container extension](https://addons.mozilla.org/en-US/firefox/addon/multi-account-containers/) to have multiple active users logged in to your dev instance, all in their own tabs.
+
+* Use [New Tab Override extension](https://addons.mozilla.org/en-US/firefox/addon/new-tab-override/) to automatically open new Firefox containers in localhost:9663 and let the password manager or cookie isolation do the rest.  Unfortunately, it is not possible to assign each container its own start page.  If you use Firefox for other browsing, best to just leave new tabs blank and use a bookmark.
+
+## This menu creates a tab and logs in the user
+<img align="center" width="480" alt="Screen Shot 2022-05-06 at 1 21 07 AM" src="https://user-images.githubusercontent.com/101470903/167077893-339af997-3f66-4d02-a612-97fa559510e7.png">
+
+
+***
+
+Hopefully we'll get a change into Lila that shows the username as the tab title on dev instances.  You can also make spamdb users with command line option -bg 400 to give each their own random background image (which can make it easier to distinguish them).  If you don't like the generated uids, they can be customized in `lila-db-seed/spamdb/data/uids.txt`
+
+### For example:
+```python3 spamdb/spamdb.py --drop all -bg 400 -u 32```
+
+Creates a default database with 32 normal users selected from the first 32 lines of `uids.txt` (in addition to the special users - `lichess`, `shutter`, `kid`, `troll`, etc)
+
+To see the other customization options (mostly sizes), try `python3 spamdb/spamdb.py --help`
