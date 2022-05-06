@@ -29,4 +29,4 @@ You could instead make spamdb users with command line option `-bg 400` to give e
 
 Creates a default database with 32 normal users selected from the first 32 lines of `uids.txt` (in addition to the special users - `lichess`, `shusher`, `kid`, `troll`, etc)
 
-To see the other customization options (mostly sizes), try `python3 spamdb/spamdb.py --help`
+To see the other customization options, try `python3 spamdb/spamdb.py --help`
