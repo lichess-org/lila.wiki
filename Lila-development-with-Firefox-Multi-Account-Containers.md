@@ -1,4 +1,3 @@
-# Lila development with Firefox Multi-Account Container extension
 Most Lila features outside of puzzles and play with computer require interaction between multiple users.  anything that facilitates switching between them is very useful for developers.
 
 * Use [Firefox's Multi-Account Container extension](https://addons.mozilla.org/en-US/firefox/addon/multi-account-containers/) to have multiple active users logged in to your dev instance, all in their own tabs.
