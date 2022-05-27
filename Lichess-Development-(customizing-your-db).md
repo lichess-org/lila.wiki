@@ -4,7 +4,7 @@
 
 ```
 python -m ensurepip --upgrade
-# NOTE - On windows it's "py -m ensurepip --upgrade"
+# NOTE - On windows it might be "py -m ensurepip --upgrade"
 pip3 install pymongo
 ```
 
@@ -32,5 +32,4 @@ By default, the script will generate a new set of data from inputs in the provid
 The normal users have all the data (and all the fun).  This includes follows, notifications, ratings, game histories, timelines.  Their usernames can be found and customized in data/users.txt.  You're missing out if you don't take svetlana or marcel for a spin
 
 ## Caveats:
-
-Right now game search doesn't work at all.  This will be fixed never/soon.
+There are no indices for game or forum search yet.  This will be fixed never/soon.
