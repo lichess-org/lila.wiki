@@ -25,11 +25,11 @@ By default, the script will generate a new set of data from inputs in the provid
 - troll - marked as troll
 - bot - marked as bot
 - kid - they're just children, how could you checkmate children?
-- wide - 20 W's in visible username, WGM title, and a patron. So wide!  (for ui testing)
+- wide - 20 W's in visible username, WGM title, and a patron to test css formatting for extremely wide usernames.
 
 ## Normal users (password is "password"):
 
-The normal users have all the data (and all the fun).  This includes follows, notifications, ratings, game histories, timelines.  Their usernames can be found and customized in data/users.txt.  You're missing out if you don't take svetlana or marcel for a spin
+The normal users have all the data.  This includes notifications, ratings, follows, game histories, activity, timelines, blogs, forums, teams.  Their usernames can be found and customized in data/users.txt.
 
 ## Caveats:
 There are no indices for game or forum search yet.  This will be fixed never/soon.
