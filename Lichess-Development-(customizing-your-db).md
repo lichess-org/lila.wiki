@@ -28,7 +28,7 @@ By default, the script will generate a new set of data from inputs in the provid
 - wide - 20 W's in visible username, WGM title, and a patron to test css formatting for extremely wide usernames.
 - and assorted others, student, coach, see spamdb/modules/user.py
 
-## Normal users (password is "password"):
+## Normal users:
 
 The normal users have all the data.  This includes notifications, ratings, follows, game histories, activity, timelines, blogs, forums, teams, tournaments.  Their usernames can be found and customized in data/users.txt.
 
