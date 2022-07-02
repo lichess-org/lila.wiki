@@ -7,6 +7,7 @@ If you see possible improvements to these pages, please be bold and edit.
 * [Setting up a lila development environment on Linux](Lichess-Development-Onboarding)
 * [Setting up a lila development environment on Windows](Lichess-Development-Onboarding-(Windows))
 * [Setting up a lila development environment on macOS](Lichess-Development-Onboarding-(macOS))
+* [Use Firefox multi-account containers](Lichess-and-Firefox-Multi-Account-Containers)
 * [Lilaisms - how lila uses Scala](Lilaisms)
 * [Defenses against Cross Site Request Forgery](Defenses-against-Cross-Site-Request-Forgery)
 * [Tips for UI, translations, insights, swiss, accessibility](Tips-for-UI,-translations,-insights,-swiss,-accessibility)
