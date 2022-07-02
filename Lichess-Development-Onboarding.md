@@ -97,8 +97,11 @@ git clone https://github.com/lichess-org/lila-db-seed.git
 cd lila-db-seed
 mongorestore dump
 ```
-Use the `spamdb.py` script to [customize your new database](Lichess-Development-(customizing-your-db)).
-
+If you want users, teams, forums, blogs, game histories, timelines, activity, and more - [use the `spamdb.py` script to populate your database](Lichess-Development---customizing-your-db) (requires python 3.9+).
+```
+pip3 install pymongo
+python3 spamdb/spamdb.py --help
+```
 ### Optional: Setup Stockfish analysis
 
 Start a fishnet client for analysis (requires a recent [Rust toolchain](https://rustup.rs/) to build from source, [alternatives](https://github.com/lichess-org/fishnet#readme)):
