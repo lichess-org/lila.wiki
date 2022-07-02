@@ -148,13 +148,13 @@ mkdir -p ~/.parallel && touch ~/.parallel/will-cite
 
 ## Development
 
-Here are [some hints](Working-on-...) for working on various parts of the system.
+Here are [some hints](Tips-for-UI,-translations,-insights,-swiss,-accessibility) for working on various parts of the system.
 
 If you want to make a user admin, connect to the lichess db with `mongo lichess` and run
 ```
 db.user4.update({ _id: "your_id" }, {$set: {roles: ["ROLE_SUPER_ADMIN"]}})
 ```
-With `your_id` being the username in lowercase
+With `your_id` being the username in lowercase.
 
 ## Alternatives
 
