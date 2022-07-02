@@ -9,7 +9,7 @@ If you see possible improvements to these pages, please be bold and edit.
 * [Setting up a lila development environment on macOS](Lichess-Development-Onboarding-(macOS))
 * [Lilaisms - how lila uses Scala](Lilaisms)
 * [Defenses against Cross Site Request Forgery](Defenses-against-Cross-Site-Request-Forgery)
-* [Working on ...](Working-on-...)
+* [Tips for UI, translations, insights, swiss, accessibility](Tips-for-UI,-translations,-insights,-swiss,-accessibility)
 * [How translations work](How-translations-work)
 
 ## For moderators
