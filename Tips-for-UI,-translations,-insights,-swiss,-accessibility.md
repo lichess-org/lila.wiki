@@ -35,7 +35,7 @@ For an in-depth explanation of how the whole translation system works, see [How 
 
 # Puzzles
 
-Import [some puzzle data](https://github.com/ornicar/lila-db-seed).
+Import [some puzzle data](https://github.com/lichess-org/lila-db-seed).
 
 # Forum
 
