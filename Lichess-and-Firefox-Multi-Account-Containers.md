@@ -19,13 +19,6 @@ To make the tabs reflect the username, go to the `st.headTitle` block in the `he
           },
 ```
 
-Don't check that in by mistake.
+Don't check that in by mistake.  
 
-You could instead make [spamdb](Lichess-Development-(customizing-your-db)) users with command line option `-bg 400` to give each one a random background image (which can make it easier to distinguish them).  If you don't like the generated uids, they can be customized in `lila-db-seed/spamdb/data/uids.txt`.  Background images are chosen from `lila-db-seed/spamdb/data/image_links.txt`.
-
-### For example:
-```python3 spamdb/spamdb.py --drop all -bg 400 -u 32```
-
-Creates a default database with 32 normal users selected from the first 32 lines of `uids.txt` (in addition to the special users - `lichess`, `shusher`, etc)
-
-To see the other customization options, try `python3 spamdb/spamdb.py --help`
+To further distinguish them, you can use `[spamdb.py](https://github.com/lichess-org/lila/wiki/Lichess-Development---customizing-your-db) --user-bg 400` option to create users with a random background image selected from `data/image-links.txt`
