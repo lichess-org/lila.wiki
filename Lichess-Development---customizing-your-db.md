@@ -20,7 +20,7 @@ Usually, the script will generate a new set of data from inputs in the provided 
 
 ## Special users:
 
-- lichess - ROLE_SUPER_ADMIN # check out the mod UI if you haven't seen it, very cool!
+- lichess - ROLE_SUPER_ADMIN
 - admin - ROLE_ADMIN 
 - shusher - ROLE_SHUSHER
 - cheat-hunter - ROLE_CHEAT_HUNTER
