@@ -2,7 +2,7 @@ The following instructions outline how to set up your development environment fo
 
 You can [set up the environment on a Windows machine](Lichess-Development-Onboarding-(Windows)) or on [macOS](Lichess-Development-Onboarding-(macOS)).
 
-You can also try lichess development with a [web-based vscode via GitPod](https://github.com/fitztrev/lila/wiki/Development-Using-Gitpod).  Just one click and you're ready to code!
+You can also try lichess development with a [web-based vscode via GitPod](https://github.com/rosen-score/lila-gitpod).  Just one click and you're ready to code!
 
 ## Getting Help
 
