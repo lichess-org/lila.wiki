@@ -18,7 +18,7 @@ yarn run gulp css
 # Translations
 
 1. New translation keys are added in `translation/source/site.xml` in British English.
-1. Then regenerate translation keys for Scala: `node bin/trans-dump.js`
+1. Then regenerate translation keys for Scala: `bin/trans-dump`
 1. Do not touch `translations/dest/`. New translations from crowdin will automatically be applied here.
 
 To make a new translation key available to the client JS, [add the key to the appropriate page's key list](https://github.com/lichess-org/lila/wiki/How-translations-work#using-translations-in-javascript).
