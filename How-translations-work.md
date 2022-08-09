@@ -1,4 +1,4 @@
-See also: [Working on translations](https://github.com/ornicar/lila/wiki/Working-on-...#translations)
+See also: [Working on translations](https://github.com/lichess-org/lila/wiki/Tips-for-UI,-translations,-insights,-swiss,-accessibility#translations)
 
 ## Basics
 
