@@ -21,7 +21,6 @@ If you see possible improvements to these pages, please be bold and edit.
 ## For email administrators
 * [Handling email address confirmation](Handling-email-address-confirmation)
 * [Handling title verification requests](Handling-title-verification-requests)
-* [Handling teacher applications](Handling-teacher-applications)
 * [Canned responses for email administrators](Canned-responses-for-email-administrators)
 
 ## For social media administrators
