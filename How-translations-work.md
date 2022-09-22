@@ -121,6 +121,7 @@ The resulting `Trans` object provides similar functions as `I18nKey` in Scala:
 
 * `trans("theKey", 42, "abc")` will give the translation for "theKey" as a `string`, replacing placeholders with `42` and `"abc"`.
 * `trans.noarg("theKey")` is a fast-path for keys without placeholders
-* `trans.plural("theKey", 42)` is for plural forms and the same as `pluralSameTxt` in Scala
+* `trans.plural("theKey", 42)` is for plural forms and the same as `pluralTxt` in Scala
+* `trans.pluralSame("theKey", 42)` is for plural forms and the same as `pluralSameTxt` in Scala
 * `trans.vdom("theKey", h("a", ...))` can be used when the placeholders are vdom nodes and returns a list of strings and nodes.
 * `trans.vdomPlural("theKey", 42, h("a", 42))` is the same for plural forms
