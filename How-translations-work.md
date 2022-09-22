@@ -117,11 +117,19 @@ this.trans = lichess.trans(opts.i18n);
 
 The `lichess.trans` function is defined in [`ui/site/src/component/trans.ts`](https://github.com/ornicar/lila/blob/df603a006982f3cdbc0f655f12834922b6ec78dd/ui/site/src/component/trans.ts#L23).
 
+### The `Trans` object
+
 The resulting `Trans` object provides similar functions as `I18nKey` in Scala:
 
 * `trans("theKey", 42, "abc")` will give the translation for "theKey" as a `string`, replacing placeholders with `42` and `"abc"`.
 * `trans.noarg("theKey")` is a fast-path for keys without placeholders
-* `trans.plural("theKey", 42)` is for plural forms and the same as `pluralTxt` in Scala
-* `trans.pluralSame("theKey", 42)` is for plural forms and the same as `pluralSameTxt` in Scala
+* `trans.plural("theKey", 42, 42, "a", "b", "c")` is for plural forms and the same as `pluralTxt` in Scala
+  * The first argument is the translation key
+  * The second argument is the number used to decide the plural form
+  * The subsequent arguments are used as replacements for the placeholders  
+* `trans.pluralSame("theKey", 42, "a", "b", "c")` is for plural forms and functions similarly to `pluralSameTxt` in Scala
+  * The first argument is the translation key
+  * The following arguments are used as replacements for the placeholders
+  * The first placeholder value (in this case 42) will be used to determine the plural form to use
 * `trans.vdom("theKey", h("a", ...))` can be used when the placeholders are vdom nodes and returns a list of strings and nodes.
 * `trans.vdomPlural("theKey", 42, h("a", 42))` is the same for plural forms
