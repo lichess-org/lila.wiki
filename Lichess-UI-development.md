@@ -59,4 +59,4 @@ All this does is create a symlink to `<local-package-version>` in the secret `~/
 
 ## Here are some useful links for UI development:
 
-* [Symbols you can use on lichess webpages (defined in `public/font/lichess.sfd`)](https://lichess.org/assets/oops/font.html)
+* [Symbols you can use on lichess webpages](https://lichess.org/assets/oops/font.html) (defined in `public/font/lichess.sfd`)
