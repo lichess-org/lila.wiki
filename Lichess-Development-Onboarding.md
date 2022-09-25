@@ -27,6 +27,7 @@ Before beginning, please make sure you have the following tools installed, using
 * `node` (18 >= node >= 14.3, install via [official install](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions) or [NVM install](https://github.com/nvm-sh/nvm#installing-and-updating))
 * `yarn` (>= 1.0, `npm install --global yarn` or follow the [yarn homepage](https://yarnpkg.com/lang/en/docs/install/))
 * `python2` (build dependency for some node packages)
+* `parallel` (GNU parallel is optional but greatly speeds up ui builds)
 
 ### Running infrastructure
 * `mongodb` (6 > mongo >= 4.2, [instructions](https://docs.mongodb.com/manual/administration/install-on-linux/), [WSL2](https://stackoverflow.com/questions/62495999/installing-mongodb-in-wsl))
@@ -140,14 +141,14 @@ Please [install scalafmt for your editor](https://scalameta.org/scalafmt/docs/in
 
 Likewise, pick a plugin for prettier ([coc-prettier](https://github.com/neoclide/coc-prettier) is good for nvim), or use `yarn run format`.
 
-## Faster assets builds
+## UI development ([onboarding page](/lichess-org/lila/wiki/Lichess-UI-development))
 
 To speed up `./ui/build`, install GNU parallel. The citation warning can be silenced with
 ```sh
 mkdir -p ~/.parallel && touch ~/.parallel/will-cite
 ```
 
-To speed things up even further and learn a few other things about lila UI development, see [the UI development onboarding page.](/lichess-org/lila/wiki/Lichess-UI-development)
+Once you get tired of waiting for ui/build, see [the UI development onboarding page](/lichess-org/lila/wiki/Lichess-UI-development) to speed things up further.
 
 ## Recommended setup for hacking lila scala code
 
