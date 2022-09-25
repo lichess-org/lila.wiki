@@ -27,7 +27,7 @@ Before beginning, please make sure you have the following tools installed, using
 * `node` (18 >= node >= 14.3, install via [official install](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions) or [NVM install](https://github.com/nvm-sh/nvm#installing-and-updating))
 * `yarn` (>= 1.0, `npm install --global yarn` or follow the [yarn homepage](https://yarnpkg.com/lang/en/docs/install/))
 * `python2` (build dependency for some node packages)
-* `parallel` (GNU parallel is optional but greatly speeds up ui builds)
+* `parallel` (GNU parallel speeds up ui builds. Install it with your distro's package manager)
 
 ### Running infrastructure
 * `mongodb` (6 > mongo >= 4.2, [instructions](https://docs.mongodb.com/manual/administration/install-on-linux/), [WSL2](https://stackoverflow.com/questions/62495999/installing-mongodb-in-wsl))
