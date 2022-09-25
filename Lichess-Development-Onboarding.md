@@ -147,6 +147,8 @@ To speed up `./ui/build`, install GNU parallel. The citation warning can be sile
 mkdir -p ~/.parallel && touch ~/.parallel/will-cite
 ```
 
+To speed things up even further and learn a few other things about lila UI development, see [the UI development onboarding page.](/lichess-org/lila/wiki/Lichess-UI-development)
+
 ## Recommended setup for hacking lila scala code
 
 [Set up bloop for quick builds and IDE features](Lichess-Development-With-Bloop).
