@@ -32,7 +32,7 @@ For example, changes applied by the following commands are all visible after a h
 * `cd <lila>/ui/site; yarn run all-dev` - builds the site module (including all plugins)
 * `cd <lila>/ui/chart; yarn run plugin-dev game` - builds the `game` plugin in `chart`.  `yarn run dev` won't cut it here.
 
-## Look mama, no hands!
+## Look Mom, no hands!
 
 At this point you might wonder, why do I have to run these yarn commands every time I change something?  Why can't I have incremental compilation just like `yarn run gulp` does for css?  You can.  Simply add `--watch` to the end of your `yarn` command to trigger a fast recompile every time you change a source in that module.  So the above examples become:
 
