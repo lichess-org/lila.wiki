@@ -34,7 +34,7 @@ For example, changes applied by the following commands are all visible after a h
 
 ## Look Mom, no hands!
 
-At this point you might wonder, why do I have to run these yarn commands every time I change something?  Why can't I have incremental compilation just like `yarn run gulp` does for css?  You can.  Simply add `--watch` to the end of your `yarn` command to trigger a fast recompile every time you change a source in that module.  So the above examples become:
+At this point you might wonder, why do I have to run these yarn commands every time I change something?  Why can't I have incremental compilation just like `yarn gulp css` does for css?  You can.  Simply add `--watch` to the end of your `yarn` command to trigger a fast recompile every time you change a source in that module.  So the above examples become:
 
 * `yarn run dev --watch` (in lobby)
 * `yarn run all-dev --watch` (in site)
