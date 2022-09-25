@@ -1,5 +1,3 @@
-# Lichess UI Development
-
 ### First, install the [tools described on the main onboarding page](/lichess-org/lila/wiki/Lichess-Development-Onboarding#tools-and-dependency-managers).
 
 There are three main types of code that UI contributors need to be aware of:
