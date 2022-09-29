@@ -50,10 +50,10 @@ What about when you need to make changes to an included module such as chessgrou
 
 1. `cd <local-package-version>`
 2. `yarn link`
-3. `cd <lila>` - you must run this in the top level lila directory rather than ui or a module subdirectory
+3. `cd <lila>` - the main lila project directory (not ui or ui/*)
 4. `yarn link <name-of-the-package-in-package-json>`
 
-All this does is create a symlink to `<local-package-version>` in the secret `~/.config/yarn/link` directory and create a symlink in <lila>`/node_modules/<name-of-package>` that points to it.  You will also need to rollup (build) whatever `ui` module or plugin references the package.  Note that `yarn run ... --watch` should pick up changes in the linked package so if you have things set up right, you might not need to do anything but force reload the browser to see new changes in your linked package.
+This creates a symlink to `<local-package-version>` in the secret `~/.config/yarn/link` directory and creates a symlink in <lila>`/node_modules/<name-of-package>` that points to it.  You will also need to rollup (build) whatever `ui` module or plugin references the package.  Note that `yarn run ... --watch` should pick up changes in the linked package so if you have things set up right, you might not need to do anything but force reload the browser to see new changes in your linked package.
 
 ***
 
