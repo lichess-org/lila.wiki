@@ -5,16 +5,18 @@ First, install the [tools described on the main onboarding page](/lichess-org/li
 There are three main types of code that UI contributors need to be aware of:
 
 * **scala** - see https://internet for help with this
-* **javascript/js** - mostly built from typescript source with the `.ts` extension but we'll just call it javascript here
-* **css** - compiled from SASS sources (with the `.scss` extension). referred to as css in this wiki
+* **javascript** - mostly built from [typescript](https://www.typescriptlang.org/docs/handbook/intro.html) sources with the `.ts` extension
+* **css** - compiled from [SASS](https://sass-lang.com/documentation/) sources with the `.scss` extension
 
-This guide will focus on javascript and css built from source in the top level `ui` directory in lila.  This code is commonly referred to as "the client".
+This guide will focus on javascript and css built from source in the [top level `ui` directory in lila](https://github.com/lichess-org/lila/tree/master/ui) in lila.  This code is commonly referred to as the _client_.
 
 ***
 
 ## Building the client
 
-The main build script is `ui/build`.  You run it, unsurprisingly, by typing `<path-to-lila>/ui/build` from any directory.  It takes ages.  This wiki mainly focuses on how to speed things up.
+The main build script is [`ui/build`](https://github.com/lichess-org/lila/blob/master/ui/build).  You run it, unsurprisingly, by typing `<path-to-lila>/ui/build` from any directory.  
+
+The truly observant among us will eventually notice that this script takes ages to run.  This wiki mainly focuses on how to speed things up.
 
 You should learn about [yarn](https://yarnpkg.com/getting-started) which was created by facebook, probably because they were not satisfied with the volume of cached files that [npm](https://docs.npmjs.com/about-npm) maintains and sought to increase it somehow.  For our purposes their capabilities are mostly the same.  They also don't like each other and get in unruly brawls about package lock files so you should stick to yarn for lila unless you know what you're doing.
 
