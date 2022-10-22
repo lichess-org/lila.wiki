@@ -91,15 +91,6 @@ cd lila-ws
 sbt run
 ```
 
-## UI development ([Hitchhiker's Guide](/lichess-org/lila/wiki/Lichess-UI-development))
-
-To speed up `./ui/build`, install GNU parallel. The citation warning can be silenced with
-```sh
-mkdir -p ~/.parallel && touch ~/.parallel/will-cite
-```
-
-Tired of waiting for ui/build? See the [Hitchhiker's Guide to Lichess UI Development](/lichess-org/lila/wiki/Lichess-UI-development).
-
 ### Optional: Seed database
 
 Parts of the site (like puzzles) require some minimal content to function.
@@ -153,6 +144,15 @@ Likewise, pick a plugin for prettier ([coc-prettier](https://github.com/neoclide
 ## Recommended setup for hacking lila scala code
 
 [Set up bloop for quick builds and IDE features](Lichess-Development-With-Bloop).
+
+## UI development ([Hitchhiker's Guide](/lichess-org/lila/wiki/Lichess-UI-development))
+
+To speed up `./ui/build`, install GNU parallel. The citation warning can be silenced with
+```sh
+mkdir -p ~/.parallel && touch ~/.parallel/will-cite
+```
+
+Tired of waiting for ui/build? See the [Hitchhiker's Guide to Lichess UI Development](/lichess-org/lila/wiki/Lichess-UI-development).
 
 ## Development
 
