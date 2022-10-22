@@ -91,6 +91,15 @@ cd lila-ws
 sbt run
 ```
 
+## UI development ([Hitchhiker's Guide](/lichess-org/lila/wiki/Lichess-UI-development))
+
+To speed up `./ui/build`, install GNU parallel. The citation warning can be silenced with
+```sh
+mkdir -p ~/.parallel && touch ~/.parallel/will-cite
+```
+
+Tired of waiting for ui/build? See the [Hitchhiker's Guide to Lichess UI Development](/lichess-org/lila/wiki/Lichess-UI-development).
+
 ### Optional: Seed database
 
 Parts of the site (like puzzles) require some minimal content to function.
@@ -140,15 +149,6 @@ These repositories use [scalafmt](https://scalameta.org/scalafmt/) for Scala and
 Please [install scalafmt for your editor](https://scalameta.org/scalafmt/docs/installation.html), or run `scalafmtAll` in the sbt console before submitting code.
 
 Likewise, pick a plugin for prettier ([coc-prettier](https://github.com/neoclide/coc-prettier) is good for nvim), or use `yarn run format`.
-
-## UI development ([onboarding page](/lichess-org/lila/wiki/Lichess-UI-development))
-
-To speed up `./ui/build`, install GNU parallel. The citation warning can be silenced with
-```sh
-mkdir -p ~/.parallel && touch ~/.parallel/will-cite
-```
-
-Once you get tired of waiting for ui/build, see [the UI development onboarding page](/lichess-org/lila/wiki/Lichess-UI-development) to speed things up further.
 
 ## Recommended setup for hacking lila scala code
 
