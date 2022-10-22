@@ -21,7 +21,7 @@ The truly observant among us may notice that this script takes ages to run.  Thi
 [**`ui/bleep`**](https://github.com/lichess-org/lila/blob/master/ui/bleep) is a different way to build the client.  It does everything that `ui/build` does but keeps running - incrementally compiling and bundling any edits you make to the client source.  When you save your changes to the code, you can just switch to your browser and press `<shift> F5` (hard reload) a few seconds later to see them in action.
 
 ```
-<path-to-lila>/ui/bleep --help
+ui/bleep --help
 ```
 
 Go ahead and monkey with the UI code while remaining completely ignorant of all dependencies without waiting for ages.  This is recommended by 9 out of 10 gastroenterologists.
@@ -32,9 +32,9 @@ Next is a brief outline of the tools involved for those who want complete contro
 
 ## Tools
 
-You should learn about [**yarn**](https://yarnpkg.com/getting-started).
+You should learn about [**`yarn`**](https://yarnpkg.com/getting-started).
 
-Meta™ forked `yarn` from [**npm**](https://docs.npmjs.com/about-npm) back when they were still Facebook™, probably due to deep philosophical differences about usage of the word add versus install.  Or maybe they were not satisfied with the volume of cached files that `npm` maintains and sought to increase it somehow.  For most purposes their capabilities are the same, but they do not like each other and get in unruly brawls about package lock files so you should stick to `yarn` for lila unless you know what you're doing.
+Meta™ forked `yarn` from [**`npm`**](https://docs.npmjs.com/about-npm) back when they were still Facebook™, probably due to deep philosophical differences about usage of the word add versus install.  Or maybe they were not satisfied with the volume of cached files that `npm` maintains and sought to increase it somehow.  For most purposes their capabilities are the same, but they do not like each other and get in unruly brawls about package lock files so you should stick to `yarn` for lila unless you know what you're doing.
 
 Lichess uses [**`tsc`**](https://www.typescriptlang.org/docs/handbook/compiler-options.html) to compile typescript code to javascript, [**`gulp`**](https://gulpjs.com/docs/en/getting-started/quick-start) to manage the compilation of `*.scss` SASS files into CSS, and [**`rollup`**](https://www.rollupjs.org/guide/en/) to compile the rest of the typescript (via typescript plugin) and bundle the result with its dependencies into a single javascript module suitable for linkage in an HTML `<script>` tag.
 
@@ -42,7 +42,7 @@ Lichess uses [**`tsc`**](https://www.typescriptlang.org/docs/handbook/compiler-o
 
 First get as much done as possible in your browser inspector.  Tinker with css, inspect your js objects, click your buttons, click them all twice.  When you're ready to apply changes to code:
 
-* **css** - From the `ui` directory, type `yarn gulp css`.  You can also background that.  Any changes you make to scss files will be incrementally compiled and the changes will be visible after a hard reload of your browser.  You're done.  Read about [**`gulp`**](https://gulpjs.com/) here.  If you just want to *build* the current scss without entering watch mode, `yarn gulp css-dev` will do that.
+* **css** - From the `ui` directory, type `yarn gulp css`.  You can also background that.  Any changes you make to scss files will be incrementally compiled and the changes will be visible after a hard reload of your browser.  You're done.  If you just want to *build* the current scss without entering watch mode, `yarn gulp css-dev` will do that.
 
 * **javascript** - In many `ui` module subdirectories, you can simply type `yarn run dev` and see the changes immediately after a hard reload.  Sometimes you need to run `yarn run plugin-dev <plugin>` (or `yarn run all-dev` where available).  Inspect the `"scripts"` in `package.json` and if there are plugin targets, look in `rollupconfig.mjs` to discover their names.  Currently `analyse`, `site`, `round`, `chart`, and `mod` are split into plugins.  The rest you can bundle with `yarn run dev`.  
 
@@ -53,7 +53,7 @@ For example, changes applied by the following commands will be usable after a ha
 * `cd <lila>/ui/site; yarn run all-dev` - builds the site module (including all plugins)
 * `cd <lila>/ui/chart; yarn run plugin-dev game` - builds the `game` plugin in `chart`.  `yarn run dev` won't cut it here.
 
-## Look Ma, no hands!
+## Look ma, no hands!
 
 At this point you might wonder, why do I have to run these `yarn` commands every time I change something?  Why can't I have incremental compilation just like `yarn gulp css` does for css, but without using `bleep`?  You can.  Add `--watch` to the end of your `yarn` command and it will keep running and trigger a fast recompile every time you change a source in that module.  So the above examples become:
 
