@@ -24,7 +24,7 @@ The truly observant among us may notice that this script takes ages to run.  Thi
 <path-to-lila>/ui/bleep --help
 ```
 
-Go ahead and monkey with the UI code while remaining completely ignorant of all dependencies without waiting for `ui/build`.  It is recommended by 9 out of 10 gastroenterologists.
+Go ahead and monkey with the UI code while remaining completely ignorant of all dependencies without waiting for ages.  This is recommended by 9 out of 10 gastroenterologists.
 
 Next is a brief outline of the tools involved for those who want complete control over what builds, when it builds, and some understanding of why it must be built.
 
