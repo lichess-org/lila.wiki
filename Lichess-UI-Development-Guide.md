@@ -34,7 +34,7 @@ Next is a brief outline of the tools involved for those who want complete contro
 
 You should learn about [**yarn**](https://yarnpkg.com/getting-started).
 
-**Meta** forked yarn from [**npm**](https://docs.npmjs.com/about-npm) back when they were still **Facebook**, probably due to deep philosophical differences about usage of the word add versus install.  Or maybe they were not satisfied with the volume of cached files that **npm** maintains and sought to increase it somehow.  For most purposes their capabilities are the same, but they do not like each other and get in unruly brawls about package lock files so you should stick to `yarn` for lila unless you know what you're doing.
+Meta™ forked `yarn` from [**npm**](https://docs.npmjs.com/about-npm) back when they were still Facebook™, probably due to deep philosophical differences about usage of the word add versus install.  Or maybe they were not satisfied with the volume of cached files that `npm` maintains and sought to increase it somehow.  For most purposes their capabilities are the same, but they do not like each other and get in unruly brawls about package lock files so you should stick to `yarn` for lila unless you know what you're doing.
 
 Lichess uses [**`tsc`**](https://www.typescriptlang.org/docs/handbook/compiler-options.html) to compile typescript code to javascript, [**`gulp`**](https://gulpjs.com/docs/en/getting-started/quick-start) to manage the compilation of `*.scss` SASS files into CSS, and [**`rollup`**](https://www.rollupjs.org/guide/en/) to compile the rest of the typescript (via typescript plugin) and bundle the result with its dependencies into a single javascript module suitable for linkage in an HTML `<script>` tag.
 
@@ -42,7 +42,7 @@ Lichess uses [**`tsc`**](https://www.typescriptlang.org/docs/handbook/compiler-o
 
 First get as much done as possible in your browser inspector.  Tinker with css, inspect your js objects, click your buttons, click them all twice.  When you're ready to apply changes to code:
 
-* **css** - From the `ui` directory, type `yarn gulp css`.  You can also background that.  Any changes you make to scss files will be incrementally compiled and the changes will be visible after a hard reload of your browser.  You're done.  Read about [**gulp**](https://gulpjs.com/) here.  If you just want to **build** the current scss without entering watch mode, `yarn gulp css-dev` will do that.
+* **css** - From the `ui` directory, type `yarn gulp css`.  You can also background that.  Any changes you make to scss files will be incrementally compiled and the changes will be visible after a hard reload of your browser.  You're done.  Read about [**`gulp`**](https://gulpjs.com/) here.  If you just want to *build* the current scss without entering watch mode, `yarn gulp css-dev` will do that.
 
 * **javascript** - In many `ui` module subdirectories, you can simply type `yarn run dev` and see the changes immediately after a hard reload.  Sometimes you need to run `yarn run plugin-dev <plugin>` (or `yarn run all-dev` where available).  Inspect the `"scripts"` in `package.json` and if there are plugin targets, look in `rollupconfig.mjs` to discover their names.  Currently `analyse`, `site`, `round`, `chart`, and `mod` are split into plugins.  The rest you can bundle with `yarn run dev`.  
 
@@ -55,28 +55,28 @@ For example, changes applied by the following commands will be usable after a ha
 
 ## Look Ma, no hands!
 
-At this point you might wonder, why do I have to run these yarn commands every time I change something?  Why can't I have incremental compilation just like `yarn gulp css` does for css, but without using `bleep`?  You can.  Add `--watch` to the end of your `yarn` command to have it stick around and trigger a fast recompile every time you change a source in that module.  So the above examples become:
+At this point you might wonder, why do I have to run these `yarn` commands every time I change something?  Why can't I have incremental compilation just like `yarn gulp css` does for css, but without using `bleep`?  You can.  Add `--watch` to the end of your `yarn` command and it will keep running and trigger a fast recompile every time you change a source in that module.  So the above examples become:
 
 * `yarn run dev --watch` (in lobby)
 * `yarn run all-dev --watch` (in site)
 * `yarn run plugin-dev game --watch` (in chart)
 
-And so on.  If you don't want to open multiple terminals, you can safely background one or more of those processes.  Keep in mind that yarn --watch may not be available in dependency modules such as `common`, `ceval`, or `chess`.  You must look at the `package.json` files in the root of each module directory to discover how they all work together.  Pay attention to `"dependencies"` and build commands in `"scripts"` and all shall be revealed.
+And so on.  If you don't want to open multiple terminals, you can safely background one or more of those processes.  Keep in mind that `yarn ... --watch` may not be available in dependency modules such as `common`, `ceval`, or `chess`.  You must look at the `package.json` files in the root of each module directory to discover how they all work together.  Pay attention to `"dependencies"` and build commands in `"scripts"` and all shall be revealed.
 
 ***
 
 ## Customizing linked npm/yarn modules
 
-How about when you need to make changes to a module from the npm/yarn registry such as `chessground`?  For that, you can use `yarn link`.
+How about when you need to make changes to a module from the `npm` registry such as `chessground`?  For that, you can use `yarn link`.
 
 In a nutshell, clone the repo you want to modify to `<local-package-version>`.  Make your changes and recite whatever bizarre incantations are required to build it.  If chickens must be sacrificed, please ensure they are no-antibiotic free range chickens to comply with GPL3's guidelines on ritual sacrifice in a derived work.  Then do the following:
 
 1. `cd <local-package-version>`
 2. `yarn link`
-3. `cd <lila>` - the main lila project directory (not ui or ui/*)
+3. `cd <lila>` - the main lila project directory (not `ui`)
 4. `yarn link <name-of-the-package-in-package-json>`
 
-This creates a symlink to `<local-package-version>` in the secret `~/.config/yarn/link` directory and creates a symlink in <lila>`/node_modules/<name-of-package>` that points to it.  You will also need to rollup (build) whatever `ui` module or plugin references the package.  Note that `bleep` or `yarn run ... --watch` should pick up changes in the linked package and build dependencies so if you have things set up right, you might not need to do anything but hard reload to see new changes in your linked package.
+This creates a symlink to `<local-package-version>` in the secret `~/.config/yarn/link` directory and creates a symlink in <lila>`/node_modules/<name-of-package>` that points to other symlink.  You will also need to build whatever `ui` module(s) or plugin(s) that references the package.  Note that `bleep` or `yarn run ... --watch` should pick up changes in the linked package and build dependencies so if you have things set up right, you might not need to do anything but hard reload to see new changes in your linked package.
 
 ***
 
