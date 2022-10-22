@@ -4,6 +4,7 @@ lila = **li**chess in Sca**la**
 If you see possible improvements to these pages, please be bold and edit.
 
 ## For developers
+* [The Hitchhiker's Guide to UI Development](Lichess-UI-Development)
 * [Setting up a lila development environment on Linux](Lichess-Development-Onboarding)
 * [Setting up a lila development environment on Windows](Lichess-Development-Onboarding-(Windows))
 * [Setting up a lila development environment on macOS](Lichess-Development-Onboarding-(macOS))
