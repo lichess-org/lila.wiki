@@ -14,35 +14,35 @@ This guide will focus on javascript and css built from source in the [top level 
 
 ## Building the client
 
-The main build script is [`ui/build`](https://github.com/lichess-org/lila/blob/master/ui/build).  You run it, unsurprisingly, by typing `<path-to-lila>/ui/build` from any directory.  
+The main build script is [**`ui/build`**](https://github.com/lichess-org/lila/blob/master/ui/build).  You run it, unsurprisingly, by typing `ui/build` from the lila root directory.  
 
-The truly observant among us may notice that this script takes ages to run.  While this wiki does outline the build process and the main tools involved, it is mainly focused on ways to speed things up.
+The truly observant among us may notice that this script takes ages to run.  This wiki outlines the build process and the main tools involved but is mainly focused on ways to speed things up.
 
-### bloop, bloop, bloop, bleep?
-
-`ui/bleep` is a different way to build the entire client like `ui/build`, but `bleep` keeps running and incrementally compiles and bundles any edits you make to the client source.  In most cases when `bleep` is running you can simply edit the code in your editor, save your changes, switch to your browser, and press `<shift> F5` (hard reload shortcut) in a few seconds to see them in action.  `bleep` also builds `css` and the `tsc` only portions of the client that the [**rollup**](https://www.rollupjs.org/guide/en/) packages depend on.  You can monkey with lichess UI code and remain ignorant of any dependencies involved (recommended by 9 out of 10 mental health professionals) without waiting for `ui/build`.
+[**`ui/bleep`**](https://github.com/lichess-org/lila/blob/master/ui/bleep) is a different way to build the client.  It does everything that `ui/build` does but bleep keeps running - incrementally compiling and bundling any edits you make to the client source.  If bleep is running - when you save changes to the code, you can just switch to your browser and press `<shift> F5` (hard reload) a few seconds later to see them in action.  Go ahead.  Monkey with the UI code while remaining completely ignorant of all dependencies without waiting for `ui/build` (recommended by 9 out of 10 gastroenterologists).
 
 ```
 <path-to-lila>/ui/bleep --help
 ```
 
-That should get you started.  Next is a brief outline of the tools involved for those who want complete control over what builds, when it builds, and some understanding of why it must be built.
+Next is a brief outline of the tools involved for those who want complete control over what builds, when it builds, and some understanding of why it must be built.
 
-## In the beginning
+***
+
+## Tools
 
 You should learn about [yarn](https://yarnpkg.com/getting-started) which was created by facebook, probably due to deep philosophical differences about usage of the word add versus install.  Or maybe they were not satisfied with the volume of cached files that [npm](https://docs.npmjs.com/about-npm) maintains and sought to increase it somehow.  For our purposes their capabilities are mostly the same.  They also don't like each other and get in unruly brawls about package lock files so you should stick to `yarn` for lila unless you know what you're doing.
 
 Lichess uses [**`tsc`**](https://www.typescriptlang.org/docs/handbook/compiler-options.html) to compile typescript code to javascript, [**`gulp`**](https://gulpjs.com/docs/en/getting-started/quick-start) to manage the compilation of `*.scss` SASS files into CSS, and [**`rollup`**](https://www.rollupjs.org/guide/en/) to compile the rest of the typescript (via typescript plugin) and bundle the result with its dependencies into a single javascript module suitable for linkage in an HTML `<script>` tag.
 
-## Speeding up builds
+## Building individual components
 
 First get as much done as possible in your browser inspector.  Tinker with css, inspect your js objects, click your buttons, click them all twice.  When you're ready to apply changes to code:
 
 * **css** - From the `ui` directory, type `yarn gulp css`.  You can also background that.  Any changes you make to scss files will be incrementally compiled and the changes will be visible after a hard reload of your browser.  You're done.  Read about [**gulp**](https://gulpjs.com/) here.  If you just want to **build** the current scss without entering watch mode, `yarn gulp css-dev` will do that.
 
-* **javascript** - In many `ui` module subdirectories, you can simply type `yarn run dev` and see the changes immediately after a hard reload.  Sometimes you need to run `yarn run plugin-dev <plugin>`, or `yarn run all-dev` (when available).  Inspect the script tags in `package.json` and if there are plugin targets, look in `rollupconfig.mjs` to discover their names.  Currently `analyse`, `site`, `round`, `chart`, and `mod` are split into plugins.  The rest you can handle with `yarn run dev`.  
+* **javascript** - In many `ui` module subdirectories, you can simply type `yarn run dev` and see the changes immediately after a hard reload.  Sometimes you need to run `yarn run plugin-dev <plugin>` (or `yarn run all-dev` where available).  Inspect the `"scripts"` in `package.json` and if there are plugin targets, look in `rollupconfig.mjs` to discover their names.  Currently `analyse`, `site`, `round`, `chart`, and `mod` are split into plugins.  The rest you can bundle with `yarn run dev`.  
 
-For example, changes applied by the following commands will be applied after a hard browser reload or server restart:
+For example, changes applied by the following commands will be usable after a hard browser reload or server restart:
 
 * `cd <lila>/ui; yarn gulp css` - watches all scss files in ui/* and rebuilds as needed
 * `cd <lila>/ui/lobby; yarn run dev` - builds the lobby module
@@ -57,13 +57,13 @@ At this point you might wonder, why do I have to run these yarn commands every t
 * `yarn run all-dev --watch` (in site)
 * `yarn run plugin-dev game --watch` (in chart)
 
-And so on.  If you don't want to open multiple terminals, you can safely background one or more of those processes.  Keep in mind that yarn --watch will not trigger when you make edits to a dependency module such as `common`, `ceval`, or `chess`.  You must look at the `package.json` files in the root of each module directory to discover how they all work together.  Pay attention to `"dependencies"` and build commands in `"scripts"` and all shall be revealed.
+And so on.  If you don't want to open multiple terminals, you can safely background one or more of those processes.  Keep in mind that yarn --watch may not be available in dependency modules such as `common`, `ceval`, or `chess`.  You must look at the `package.json` files in the root of each module directory to discover how they all work together.  Pay attention to `"dependencies"` and build commands in `"scripts"` and all shall be revealed.
 
 ***
 
 ## Customizing linked npm/yarn modules
 
-How about when you need to make changes to an npm/yarn registry module such as `chessground`?  For that, you can use `yarn link`.  In a nutshell, download the repo you want to modify to `<local-package-version>`, make your changes, and recite whatever bizarre incantations are required to build it.  Then do the following:
+How about when you need to make changes to a module from the npm/yarn registry such as `chessground`?  For that, you can use `yarn link`.  In a nutshell, clone the repo you want to modify to `<local-package-version>`, make your changes, and recite whatever bizarre incantations are required to build it.  If chickens must be sacrificed, please ensure they were no-antibiotic free range chickens for compliance with GPL3's guidelines on ritual sacrifice in a derived work.  Then do the following:
 
 1. `cd <local-package-version>`
 2. `yarn link`
