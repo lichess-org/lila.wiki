@@ -18,7 +18,7 @@ The main build script is [**`ui/build`**](https://github.com/lichess-org/lila/bl
 
 The truly observant among us may notice that this script takes ages to run.  This wiki outlines the build process and the main tools involved but is mainly focused on ways to speed things up.
 
-[**`ui/bleep`**](https://github.com/lichess-org/lila/blob/master/ui/bleep) is a different way to build the client.  It does everything that `ui/build` does but keeps running - incrementally building any edits you make to the client source.  When you save your changes to the code, you can just switch to your browser and press `<shift> F5` (hard reload) a few seconds later to see them in action.
+[**`ui/bleep`**](https://github.com/lichess-org/lila/blob/master/ui/bleep) is a different way to build the client.  It does everything that `ui/build` does but keeps running - incrementally building any subsequent edits you make to the client source.  When you save your changes to the code, you can just switch to your browser and press `<shift> F5` (hard reload) a few seconds later to see them in action.
 
 ```
 ui/bleep --help
