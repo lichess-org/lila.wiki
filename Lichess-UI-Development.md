@@ -14,9 +14,7 @@ This guide will focus on javascript and css built from source in the [top level 
 
 ## Building the client
 
-The main build script is [**`ui/build`**](https://github.com/lichess-org/lila/blob/master/ui/build).  You run it, unsurprisingly, by typing `ui/build` from the lila root directory.  
-
-The truly observant among us may notice that this script takes ages to run.  This wiki outlines the build process and the main tools involved but is mainly focused on ways to speed things up.
+The main build script is [**`ui/build`**](https://github.com/lichess-org/lila/blob/master/ui/build).  You run it, unsurprisingly, by typing `ui/build` from the lila root directory.  It takes awhile to run.  This wiki outlines the build process and the main tools involved but is mainly focused on ways to speed things up.
 
 [**`ui/bleep`**](https://github.com/lichess-org/lila/blob/master/ui/bleep) is a different way to build the client.  It does everything that `ui/build` does but keeps watching source files - incrementally building any subsequent edits you make.  You can switch to your browser and press `<shift> F5` (hard reload) just a few seconds after saving your changes to see them in action.
 
@@ -32,9 +30,7 @@ Next is a brief outline of the tools involved for those who want complete contro
 
 ## Tools
 
-You should learn about [**`yarn`**](https://yarnpkg.com/getting-started).
-
-Meta™ forked `yarn` from [**`npm`**](https://docs.npmjs.com/about-npm) back when they were still Facebook™, probably due to deep philosophical differences about usage of the word add versus install.  Their capabilities are the same, but they do not like each other and get in unruly brawls about package lock files so you should stick to `yarn` for lila unless you know what you're doing.
+You should learn about [**`yarn`**](https://yarnpkg.com/getting-started).  Meta™ forked `yarn` from [**`npm`**](https://docs.npmjs.com/about-npm), probably due to deep philosophical differences about usage of the word add versus install.  Their capabilities are the same, but they do not like each other and get in unruly brawls about package lock files so you should stick to `yarn` for lila unless you know what you're doing.
 
 Lichess uses [**`tsc`**](https://www.typescriptlang.org/docs/handbook/compiler-options.html) to compile typescript code to javascript, [**`gulp`**](https://gulpjs.com/docs/en/getting-started/quick-start) to manage the compilation of `*.scss` SASS files into CSS, and [**`rollup`**](https://www.rollupjs.org/guide/en/) to compile the rest of the typescript (via typescript plugin) and bundle the result with its dependencies into a single javascript module suitable for linkage in an HTML `<script>` tag.
 
