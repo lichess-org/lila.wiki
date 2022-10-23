@@ -8,7 +8,7 @@ There are three main types of code that UI contributors need to be aware of:
 * **javascript** - mostly built from [typescript](https://www.typescriptlang.org/docs/handbook/intro.html) sources with the `.ts` extension
 * **css** - compiled from [SASS](https://sass-lang.com/documentation/) sources with the `.scss` extension
 
-This guide will focus on javascript and css built from source in the [top level `ui` directory](https://github.com/lichess-org/lila/tree/master/ui) in lila.  This code is commonly referred to as the _client_.
+This guide will focus on javascript and css built from source in the [top level **`ui`** directory](https://github.com/lichess-org/lila/tree/master/ui) in lila.  This code is commonly referred to as the _client_.
 
 ***
 
