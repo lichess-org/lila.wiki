@@ -22,17 +22,15 @@ The main build script is [**`ui/build`**](https://github.com/lichess-org/lila/bl
 ui/bleep --help
 ```
 
-Go ahead and monkey with the UI code while remaining completely ignorant of all dependencies without waiting for ages.  This is recommended by 9 out of 10 gastroenterologists.
-
-Next is a brief outline of the tools involved for those who want complete control over what builds, when it builds, and some understanding of why it must be built.
+Go ahead and monkey with the UI code while remaining completely ignorant of all dependencies - it's recommended by 9 out of 10 gastroenterologists.
 
 ***
 
 ## Tools
 
-You should learn about [**`yarn`**](https://yarnpkg.com/getting-started).  Meta™ forked `yarn` from [**`npm`**](https://docs.npmjs.com/about-npm), probably due to deep philosophical differences about usage of the word add versus install.  Their capabilities are the same, but they do not like each other and get in unruly brawls about package lock files so you should stick to `yarn` for lila unless you know what you're doing.
+You should learn about [**`yarn`**](https://yarnpkg.com/getting-started).  Meta™ forked `yarn` from [**`npm`**](https://docs.npmjs.com/about-npm) many years ago, probably due to deep philosophical differences about usage of the word *add* versus *install*.  Their capabilities are the same, but they do not like each other and get in unruly brawls about package lock files.  So stick to `yarn` for lichess unless you know what you're doing.
 
-Lichess uses [**`tsc`**](https://www.typescriptlang.org/docs/handbook/compiler-options.html) to compile typescript code to javascript, [**`gulp`**](https://gulpjs.com/docs/en/getting-started/quick-start) to manage the compilation of `*.scss` SASS files into CSS, and [**`rollup`**](https://www.rollupjs.org/guide/en/) to compile the rest of the typescript (via typescript plugin) and bundle the result with its dependencies into a single javascript module suitable for linkage in an HTML `<script>` tag.
+Building the client involves [**`tsc`**](https://www.typescriptlang.org/docs/handbook/compiler-options.html) to compile typescript code to javascript, [**`gulp`**](https://gulpjs.com/docs/en/getting-started/quick-start) to manage the compilation of `*.scss` SASS files into CSS, and [**`rollup`**](https://www.rollupjs.org/guide/en/) to compile the rest of the typescript (via typescript plugin) and bundle the result with its dependencies into a single javascript module suitable for linkage in an HTML `<script>` tag.
 
 ## Building individual components
 
@@ -51,13 +49,13 @@ For example, changes applied by the following commands will be usable after a ha
 
 ## Look ma, no hands!
 
-At this point you might wonder, why do I have to run these `yarn` commands every time I change something?  Why can't I have incremental compilation just like `yarn gulp css` does for css, but without using `bleep`?  You can.  Add `--watch` to the end of your `yarn` command and it will keep running and trigger a fast recompile every time you change a source in that module.  So the above examples become:
+At this point you might wonder, why do I have to run these `yarn` commands every time I change some typescript?  Why can't I have incremental compilation just like `yarn gulp css` does for css, but without using `bleep`?  You can.  Add `--watch` to the end of your `yarn` command and it will keep running and trigger a fast recompile every time you change a source in that module.  So the above examples become:
 
 * `yarn run dev --watch` (in lobby)
 * `yarn run all-dev --watch` (in site)
 * `yarn run plugin-dev game --watch` (in chart)
 
-And so on.  If you don't want to open multiple terminals, you can safely background one or more of those processes.  Keep in mind that `yarn ... --watch` may not be available in dependency modules such as `common`, `ceval`, or `chess`.  You must look at the `package.json` files in the root of each module directory to discover how they all work together.  Pay attention to `"dependencies"` and build commands in `"scripts"` and all shall be revealed.
+And so on.  If you don't want to open multiple terminals, you can safely background one or more of those processes.  Keep in mind that `yarn ... --watch` may not be available in dependency modules such as `common`, `ceval`, or `chess`.  You must look at the `package.json` files in the root of each module directory to discover how they all work together.  Pay attention to the `"dependencies"` object and build commands in the `"scripts"` object.
 
 ***
 
@@ -65,7 +63,7 @@ And so on.  If you don't want to open multiple terminals, you can safely backgro
 
 How about when you need to make changes to a module from the `npm` registry such as `chessground`?  For that, you can use `yarn link`.
 
-In a nutshell, clone the repo you want to modify to `<local-package-version>`.  Make your changes and recite whatever bizarre incantations are required to build it.  If chickens must be sacrificed, please ensure they are no-antibiotic free range chickens to comply with GPL3's guidelines on ritual sacrifice in a derived work.  Then do the following:
+In a nutshell, clone the repo you want to modify to `<local-package-version>`.  Make your changes and recite whatever bizarre incantations are required to build it.  If chickens must be sacrificed, ensure they are no-antibiotic free range chickens to comply with GPL3's guidelines on ritual sacrifice in a derived work.  Then do the following:
 
 1. `cd <local-package-version>`
 2. `yarn link`
@@ -79,4 +77,4 @@ This creates a symlink to `<local-package-version>` in the secret `~/.config/yar
 ## Here are some useful links:
 
 * [Symbols you can use on lichess webpages](https://lichess.org/assets/oops/font.html) (defined in `public/font/lichess.sfd`)
-* come on guys help me out. add some links
+* add some links
