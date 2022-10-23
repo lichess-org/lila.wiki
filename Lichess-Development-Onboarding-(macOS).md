@@ -4,6 +4,11 @@ Follow the [Linux setup guide](Lichess-Development-Onboarding). Please note the 
 
 It is recommended to use the [homebrew](https://brew.sh/) package manager. Most dependencies can be installed from there.
 
+# Lila
+
+set 
+`play.server.netty.transport = "jdk"` in `base/application.conf`
+
 # lila-ws
 
 ## Apple M1
