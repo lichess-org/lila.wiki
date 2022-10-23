@@ -2,13 +2,13 @@
 
 First, install the [tools described on the main onboarding page](/lichess-org/lila/wiki/Lichess-Development-Onboarding#tools-and-dependency-managers).
 
-There are three main types of code that UI contributors need to be aware of:
+There are three main categories of code that UI contributors need to be aware of:
 
-* **scala** - see https://docs.scala-lang.org/ for help with this.  Builds most of the HTML on request.
+* **scala** - the Lichess server builds most of the HTML on request and is written in [scala](https://docs.scala-lang.org/)
 * **typescript**/**javascript** - [typescript](https://www.typescriptlang.org/docs/handbook/intro.html) sources with the `.ts` extension in `ui/<module>/src` folders are compiled and bundled into es6/ecma2015 modules
 * **css**/**scss** - compiled from [SASS](https://sass-lang.com/documentation/) sources with the `.scss` extension found in `ui/<module>/css` folders
 
-This guide will focus on building ts/js modules and css in the [**`ui`** directory](https://github.com/lichess-org/lila/tree/master/ui) in lila.  This code is commonly referred to as the _client_.  Most of the actual HTML is assembled by the scala server - a topic for another wiki.
+This guide will focus on building ts/js modules and css in the [**`ui`** directory](https://github.com/lichess-org/lila/tree/master/ui).  This code is commonly referred to as the _client_.  Serverside HTML assembly is a topic for another wiki.
 
 ***
 
