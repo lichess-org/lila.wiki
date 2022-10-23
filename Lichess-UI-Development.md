@@ -16,7 +16,7 @@ This guide will focus on javascript and css built from source in the [top level 
 
 The main build script is [**`ui/build`**](https://github.com/lichess-org/lila/blob/master/ui/build).  You run it, unsurprisingly, by typing `ui/build` from the lila root directory.  It takes awhile to run.  This wiki outlines the build process and the main tools involved but is mainly focused on ways to speed things up.
 
-[**`ui/bleep`**](https://github.com/lichess-org/lila/blob/master/ui/bleep) is a different way to build the client.  It does everything that `ui/build` does but keeps watching source files - incrementally building any subsequent edits you make.  You can switch to your browser and press `<shift> F5` (hard reload) just a few seconds after saving your changes to see them in action.
+[**`ui/bleep`**](https://github.com/lichess-org/lila/blob/master/ui/bleep) is a different way to build the client.  It does everything that `ui/build` does but keeps watching source files - incrementally building any subsequent edits you make.  When bleep is running, you can switch to your browser and press `<shift> F5` (hard reload) just a few seconds after saving code changes to see them in action.
 
 ```
 ui/bleep --help
