@@ -91,6 +91,16 @@ cd lila-ws
 sbt run
 ```
 
+### GM tip - build the client in watch mode
+
+`ui/build` is the official way to make the client, but `./ui/bleep` is faster and if you leave it running - it will watch and rebuild any client sources you modify.  Changes you make to typescript or scss files will be instantly compiled and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).
+
+You can focus bleep on specific modules by providing them as command line arguments:
+
+```
+./bleep notify msg chat analyse
+```
+
 ### Optional: Seed database
 
 Parts of the site (like puzzles) require some minimal content to function.
@@ -145,9 +155,9 @@ Likewise, pick a plugin for prettier ([coc-prettier](https://github.com/neoclide
 
 [Set up bloop for quick builds and IDE features](Lichess-Development-With-Bloop).
 
-## UI development [using yarn/gulp guide](/lichess-org/lila/wiki/Lichess-UI-development)
+## UI development
 
-Use `./ui/bleep` to build and watch the client sources.  Changes you make to typescript or scss files will be instantly compiled and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).
+Here is a [guide to using yarn to build UI modules](/lichess-org/lila/wiki/Lichess-UI-development)
 
 To speed up `./ui/build`, install GNU parallel. The citation warning can be silenced with
 ```sh
