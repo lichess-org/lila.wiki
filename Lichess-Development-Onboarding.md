@@ -145,14 +145,14 @@ Likewise, pick a plugin for prettier ([coc-prettier](https://github.com/neoclide
 
 [Set up bloop for quick builds and IDE features](Lichess-Development-With-Bloop).
 
-## UI development ([Hitchhiker's Guide](/lichess-org/lila/wiki/Lichess-UI-development))
+## UI development [using yarn/gulp guide](/lichess-org/lila/wiki/Lichess-UI-development)
+
+Use `./ui/bleep` to build and watch the client sources.  Changes you make to typescript or scss files will be instantly compiled and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).
 
 To speed up `./ui/build`, install GNU parallel. The citation warning can be silenced with
 ```sh
 mkdir -p ~/.parallel && touch ~/.parallel/will-cite
 ```
-
-Tired of waiting for ui/build? See the [Hitchhiker's Guide to Lichess UI Development](/lichess-org/lila/wiki/Lichess-UI-development).
 
 ## Development
 
