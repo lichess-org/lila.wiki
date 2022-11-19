@@ -22,7 +22,7 @@ based on https://www.pbpercasi.com/p/blog-page_22.html.
 * We accept: MN
 
 ### Canada
-http://chess.ca/titleholders
+[NMs list](https://www.chess.ca/en/elite/cfc-titles/#national-master-nm)
 
 * We accept: NM (2200+), WNM
 
