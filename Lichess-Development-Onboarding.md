@@ -88,7 +88,7 @@ If you need websockets (which you probably do):
 ```sh
 git clone https://github.com/lichess-org/lila-ws.git
 cd lila-ws
-sbt run
+sbt run -Dcsrf.origin=http://localhost:9663
 ```
 
 ### GM tip - build the client in watch mode
