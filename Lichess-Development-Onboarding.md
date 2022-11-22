@@ -6,7 +6,7 @@ You can also try lichess development with a [web-based vscode via GitPod](https:
 
 ## Getting Help
 
-If you get stuck during the installation process the most suitable place to seek help is the `#how-to-setup-lila` channel on Discord (https://discord.gg/lichess). The main developer of Lichess (thibault) can be found there as well as several people who have successfully installed the stack.
+If you get stuck during the installation process the most suitable place to seek help is the `#lichess-dev-onboarding` channel on Discord (https://discord.gg/lichess). The main developer of Lichess (thibault) can be found there as well as several people who have successfully installed the stack.
 
 ## Stream recordings
 
