@@ -71,7 +71,7 @@ and spin up a `redis` and `mongodb` instance with:
 ```sh
 git clone --recursive https://github.com/lichess-org/lila.git
 cd lila
-mongosh lichess bin/mongodb/indexes.js # creates database indexes
+mongo lichess < bin/mongodb/indexes.js # creates database indexes
 ./ui/bleep # builds css and JS. 'bleep -w' for incremental watch mode.
 ./lila # starts the SBT console
 ```
