@@ -72,7 +72,7 @@ and spin up a `redis` and `mongodb` instance with:
 git clone --recursive https://github.com/lichess-org/lila.git
 cd lila
 mongosh lichess bin/mongodb/indexes.js # creates database indexes
-./ui/build # builds the CSS and JS
+./ui/bleep # builds css and JS. 'bleep -w' for incremental watch mode.
 ./lila # starts the SBT console
 ```
 Once the console has booted, you will see a `lila>` prompt. Type `compile` and sit back. The full compilation takes 5 minutes on GitHub CI servers.
@@ -91,14 +91,14 @@ cd lila-ws
 sbt run -Dcsrf.origin=http://localhost:9663
 ```
 
-### GM tip - build the client in watch mode
+### UI dev tip
 
-`ui/build` is the official way to make the client, but `./ui/bleep` is faster and if you leave it running - it will watch and rebuild any client sources you modify.  Changes you make to typescript or scss files will be instantly compiled and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).
+When watching client code using `ui/bleep -w`, changes you make to typescript or scss files will be instantly compiled and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).  Another option is to disable asset caching in your browser inspector - that way ordinary page reloads will pick up changes as well.
 
-You can focus bleep on specific modules by providing them as command line arguments:
+By default bleep builds/watches everything.  You may isolate specific modules (and their dependencies) by providing the module folder names as command line arguments:
 
 ```
-./bleep notify msg chat analyse
+./bleep -w notify tournament lobby
 ```
 
 ### Optional: Seed database
@@ -157,7 +157,7 @@ Likewise, pick a plugin for prettier ([coc-prettier](https://github.com/neoclide
 
 ## UI development
 
-Here is a [guide to using yarn to build UI modules](/lichess-org/lila/wiki/Lichess-UI-development)
+Here is an (antiquated) [guide to using yarn to build UI modules](/lichess-org/lila/wiki/Lichess-UI-development)
 
 To speed up `./ui/build`, install GNU parallel. The citation warning can be silenced with
 ```sh
