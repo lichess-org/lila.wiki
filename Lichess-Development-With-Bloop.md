@@ -10,7 +10,7 @@ systemctl --user start bloop
 
 After being set up (`sbt bloopInstall`),
 bloop can be used to build lila (`bloop compile lila`) 
-and run it (`bloop run lila -m play.core.server.ServerStart -c /path/to/lila/.bloop`).
+and run it (`bloop run lila -m lila.app.ServerStart -c /path/to/lila/.bloop`).
 
 I like to run my local lila as [a systemd service](https://github.com/ornicar/dotfiles/blob/master/systemd/lila.service), 
 and to restart it [by pressing F1](https://github.com/ornicar/dotfiles/blob/bdd905c72db104f8aea354c535c74f46377a3604/i3/config#L38).
