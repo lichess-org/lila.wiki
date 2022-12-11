@@ -31,5 +31,6 @@ and probably any scala project.
 
 ## Known issues
 
+* bloop doesn't know about translation xmls.  When one is modified, you need to do `bloop clean i18n` from the project root and restart lila to pick it up.
 * bloop doesn't watch and recompile playframework routes. Until we find a way to fix that (can you help?), the workaround after editing `conf/routes` is to run `sbt playRoutes`.
 * The bloop CLI [does not currently install via homebrew](https://github.com/scalacenter/bloop/issues/1467) on M1 Macs. However, you should still be able to install bloop (non-CLI) by installing Metals with VSCode. Note that you will not be able to run bloop commands from the terminal.
