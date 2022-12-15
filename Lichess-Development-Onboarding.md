@@ -26,7 +26,6 @@ Before beginning, please make sure you have the following tools installed, using
 * `sbt` (>= 1.3, [instructions](https://www.scala-sbt.org/download.html), [check if WSL](https://github.com/microsoft/WSL/issues/3286#issuecomment-402594992))
 * `node` (19 >= node >= 14.3, install via [official install](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions) or [NVM install](https://github.com/nvm-sh/nvm#installing-and-updating))
 * `yarn` (>= 1.0, `npm install --global yarn` or follow the [yarn homepage](https://yarnpkg.com/lang/en/docs/install/))
-* `python2` (build dependency for some node packages)
 * `parallel` (GNU parallel speeds up ui builds. Install it with your distro's package manager)
 
 ### Running infrastructure
