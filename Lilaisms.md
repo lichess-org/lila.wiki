@@ -149,3 +149,22 @@ val futures: List[Future[Int]]
 
 futures.sequenceFu: Future[List[Int]] // executes all futures and return one with a list of values
 ```
+
+### Coding standards
+
+Only mentioning what's not already rewritten by scalafmt.
+
+#### Calling methods
+
+```scala
+obj.method(arg)  // yes, best
+obj method arg   // yes
+obj.method {     // yes
+  argBlock
+}
+obj method (arg) // no
+
+obj.method(arg1, arg2)  // yes
+obj method (arg1, arg2) // no
+obj.method (arg1, arg2) // no
+```
