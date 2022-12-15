@@ -168,4 +168,7 @@ obj method (arg) // no
 obj.method(arg1, arg2)  // yes
 obj.method (arg1, arg2) // no
 obj method (arg1, arg2) // no
+
+obj.methodWithoutArg // yes
+obj methodWithoutArg // no
 ```
