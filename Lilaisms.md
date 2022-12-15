@@ -158,7 +158,7 @@ Only mentioning what's not already rewritten by scalafmt.
 
 ```scala
 obj.method(arg)  // yes, best
-obj method arg   // yes
+obj method arg   // yes if cute and not confusing
 obj.method {     // yes
   argBlock
 }
