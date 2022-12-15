@@ -162,9 +162,10 @@ obj method arg   // yes
 obj.method {     // yes
   argBlock
 }
+obj.method (arg) // no
 obj method (arg) // no
 
 obj.method(arg1, arg2)  // yes
-obj method (arg1, arg2) // no
 obj.method (arg1, arg2) // no
+obj method (arg1, arg2) // no
 ```
