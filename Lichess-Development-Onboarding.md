@@ -20,13 +20,13 @@ Before beginning, please make sure you have the following tools installed, using
 * At least 4 GB of RAM
 * A CPU with 64-bit architecture.
 
-### Tools and dependency managers
+### Tools and dependency managers (install them in order
 * `git`
-* `java` (JDK >= 17)
-* `sbt` (>= 1.3, [instructions](https://www.scala-sbt.org/download.html), [check if WSL](https://github.com/microsoft/WSL/issues/3286#issuecomment-402594992))
-* `node` (19 >= node >= 14.3, install via [official install](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions) or [NVM install](https://github.com/nvm-sh/nvm#installing-and-updating))
-* `yarn` (>= 1.0, `npm install --global yarn` or follow the [yarn homepage](https://yarnpkg.com/lang/en/docs/install/))
-* `parallel` (GNU parallel speeds up ui builds. Install it with your distro's package manager)
+* `cs` (coursier >= 2, [Coursier installs](https://get-coursier.io/docs/cli-installation) a JDK if needed and sbt as well)
+* `java` (JDK >= 17), (type `java --version` and if it's below 17, time to get a newer one)
+* `sbt` (>= 1.8, coursier install preferred but [see also](https://www.scala-sbt.org/download.html))
+* `node` (19 >= node >= 14.3, [install via NVM preferred](https://github.com/nvm-sh/nvm#installing-and-updating)) or [install for node only](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions)
+* `pnpm` (type `npm i -g pnpm` after installing node) or (see the [pnpm homepage](https://pnpm.io/installation))
 
 ### Running infrastructure
 * `mongodb` (mongo >= 4.2, [instructions](https://docs.mongodb.com/manual/administration/install-on-linux/), [WSL2](https://stackoverflow.com/questions/62495999/installing-mongodb-in-wsl))
@@ -92,28 +92,32 @@ sbt run -Dcsrf.origin=http://localhost:9663
 
 ### UI dev tip
 
-When watching client code using `ui/bleep -w`, changes you make to typescript or scss files will be instantly compiled and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).  Another option is to disable asset caching in your browser inspector - that way ordinary page reloads will pick up changes as well.
+When watching client code using `ui/bleep -w`, changes you make to source files will be instantly compiled and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).  You may also disable asset caching in your browser inspector - that way ordinary page reloads will pick up changes as well.
 
-By default bleep builds/watches everything.  You may isolate specific modules (and their dependencies) by providing the module folder names as command line arguments:
+You may isolate specific modules (and their dependencies) by providing the module folder names as command line arguments to bleep.  By default it builds/watches everything:
 
 ```
-./bleep -w notify tournament lobby
+./bleep -w notify tournament lobby  # ignores other modules (aside from dependencies)
 ```
 
-### Optional: Seed database
-
-Parts of the site (like puzzles) require some minimal content to function.
-You can use https://github.com/lichess-org/lila-db-seed to seed your local database with dummy data.  
+### Recommended: Seed database
+You can use https://github.com/lichess-org/lila-db-seed to seed your local database with dummy data.
 ```
-git clone https://github.com/lichess-org/lila-db-seed.git
+git clone https://github.com/lichess-org/lila-db-seed
+```
+
+For users, games, puzzles, teams, forums, blogs, game histories, timelines, activity, and more - [use the `spamdb.py` script to populate your database](Lichess-Development---customizing-your-db) (requires python 3.9+).
+```
+pip3 install pymongo
+python3 lila-db-seed/spamdb/spamdb.py --help
+```
+
+Or, you may install game & puzzle data only:
+```
 cd lila-db-seed
 mongorestore dump
 ```
-If you want users, teams, forums, blogs, game histories, timelines, activity, and more - [use the `spamdb.py` script to populate your database](Lichess-Development---customizing-your-db) (requires python 3.9+).
-```
-pip3 install pymongo
-python3 spamdb/spamdb.py --help
-```
+
 ### Optional: Setup Stockfish analysis
 
 Start a fishnet client for analysis (requires a recent [Rust toolchain](https://rustup.rs/) to build from source, [alternatives](https://github.com/lichess-org/fishnet#readme)):
@@ -148,26 +152,17 @@ These repositories use [scalafmt](https://scalameta.org/scalafmt/) for Scala and
 
 Please [install scalafmt for your editor](https://scalameta.org/scalafmt/docs/installation.html), or run `scalafmtAll` in the sbt console before submitting code.
 
-Likewise, pick a plugin for prettier ([coc-prettier](https://github.com/neoclide/coc-prettier) is good for nvim), or use `yarn run format`.
+Likewise, pick a plugin for prettier ([coc-prettier](https://github.com/neoclide/coc-prettier) is good for nvim), or type `pnpm format` in the project root.
 
-## Recommended setup for hacking lila scala code
+## Bloop based setup for hacking lila scala code
 
 [Set up bloop for quick builds and IDE features](Lichess-Development-With-Bloop).
-
-## UI development
-
-Here is an (antiquated) [guide to using yarn to build UI modules](/lichess-org/lila/wiki/Lichess-UI-development)
-
-To speed up `./ui/build`, install GNU parallel. The citation warning can be silenced with
-```sh
-mkdir -p ~/.parallel && touch ~/.parallel/will-cite
-```
 
 ## Development
 
 Here are [some hints](Tips-for-UI,-translations,-insights,-swiss,-accessibility) for working on various parts of the system.
 
-If you want to make a user admin, connect to the lichess db with `mongo lichess` and run
+Spamdb creates a `lichess` admin user and a number of mod accounts listed at the top of `lila-db-seed/spamdb/data/uids.txt`.  If you want to make an admin user manually, connect to the lichess db with `mongo lichess` and run
 ```
 db.user4.update({ _id: "your_id" }, {$set: {roles: ["ROLE_SUPER_ADMIN"]}})
 ```
@@ -175,28 +170,13 @@ With `your_id` being the username in lowercase.
 
 ## Alternatives
 
-### IntelliJ IDE
-
-Here is a guide on how to [set up lila with the IntelliJ IDE](https://github.com/lichess-org/lila/wiki/Lichess-Development-Onboarding-(IntelliJ-on-Linux)).
-
 ### Docker
 
 [Here](https://github.com/benediktwerner/lichess-docker) is a Docker setup that allows running lila and all services required for it in a Docker container. Running in Docker simplifies setup and guarantees that your development environment will perfectly match that of anyone else who uses that setup, eliminating the "it works on my machine" phenomena. However, it is always more performant to run any project directly on its host machine.
 
-### Eclipse IDE (outdated)
+### IntelliJ IDE (instructions need updating)
 
-* Download latest eclipse Mars and extract/install
-* Install 'scala ide' (eclipse marketplace; This installs all scala ide plugins needed)
-* Install sbteclipse (https://github.com/typesafehub/sbteclipse This helps to import scala project into eclipse with "sbt eclipse" command line)
-* Install eclipse-sbt (https://github.com/jibijose/eclipse-sbt-plugin This hooks "sbt" commands into eclipse IDE)
-* Create file ~/.sbt/0.13/plugins/plugins.sbt Add line "addSbtPlugin("com.typesafe.sbteclipse" % "sbteclipse-plugin" % "4.0.0")"
-* Checkout scala project and run "sbt eclipse". This will create eclipse files (.project, .classpath, .settings)
-* Import scala project as 'existing projects into eclipse'
-* If you have install plugin mentioned in step 2-4, then you can run sbt commands from eclipse (Like update config, run etc)
-
-### Vagrant (outdated)
-
-This is [no longer supported](https://github.com/lichess-org/lila/commit/75c87849c294d7530111bbb98dc6077a328bcea6). If you create and maintain a vagrant install, please make a GitHub repository for it, and we'll mention it here.
+Here is a guide on how to [set up lila with the IntelliJ IDE](https://github.com/lichess-org/lila/wiki/Lichess-Development-Onboarding-(IntelliJ-on-Linux)).
 
 ## Troubleshooting
 
@@ -213,17 +193,11 @@ This is [no longer supported](https://github.com/lichess-org/lila/commit/75c8784
   ```
   Check `mongo --version`, and that is satisfies the requirement at the top of this page.
 
-* Couldn't find package "ceval" on the "npm" registry.
-
-  Check your `yarn --version`. Requires at least yarn 1.0.
-
 * ```
   java.util.concurrent.TimeoutException: Future timed out after [5 seconds]
   ```
   Check that MongoDB is running. Restart lila, if it was started before MongoDB.
   On OS X, the connection timeout might be needed to be increased initially (5 seconds could be too short for a cold start). See [#6718](https://github.com/lichess-org/lila/issues/6718).
-
-* M1 OS X: If you have problems connecting to mongoreactive from lila-ws, remove `reactivemongo-shaded-native` dependency from `build.sbt`. This applies to apple silicon only, should not be an issue on intel macs.
 
 * Mongo error when Lila running
   ```
