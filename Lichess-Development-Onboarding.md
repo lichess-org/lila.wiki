@@ -20,12 +20,11 @@ Before beginning, please make sure you have the following tools installed, using
 * At least 4 GB of RAM
 * A CPU with 64-bit architecture.
 
-### Tools and dependency managers (install them in order
+### Tools and dependency managers
 * `git`
-* `cs` (coursier >= 2, [Coursier installs](https://get-coursier.io/docs/cli-installation) a JDK if needed and sbt as well)
 * `java` (JDK >= 17), (type `java --version` and if it's below 17, time to get a newer one)
-* `sbt` (>= 1.8, coursier install preferred but [see also](https://www.scala-sbt.org/download.html))
-* `node` (19 >= node >= 14.3, [install via NVM preferred](https://github.com/nvm-sh/nvm#installing-and-updating)) or [install for node only](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions)
+* `cs` (cs >= 2, [Installing Coursier](https://get-coursier.io/docs/cli-installation) will provide sbt as well)
+* `node` (19 >= node >= 14.3, [install via NVM preferred](https://github.com/nvm-sh/nvm#installing-and-updating)) or ([install node only](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions))
 * `pnpm` (type `npm i -g pnpm` after installing node) or (see the [pnpm homepage](https://pnpm.io/installation))
 
 ### Running infrastructure
