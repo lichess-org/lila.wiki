@@ -23,7 +23,7 @@ Before beginning, please make sure you have the following tools installed, using
 ### Tools and dependency managers
 * `git`
 * `java` (JDK >= 17), (type `java --version` to see if you need to update)
-* `cs` (cs >= 2, [Installing Coursier](https://get-coursier.io/docs/cli-installation) will provide sbt as well)
+* `cs` (cs >= 2, [installing coursier](https://get-coursier.io/docs/cli-installation) will provide sbt as well)
 * `node` (19 >= node >= 14.3, [install via NVM preferred](https://github.com/nvm-sh/nvm#installing-and-updating)) or ([install node only](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions))
 * `pnpm` (type `npm i -g pnpm` after installing node) or (see the [pnpm homepage](https://pnpm.io/installation))
 
