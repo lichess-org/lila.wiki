@@ -70,7 +70,7 @@ and spin up a `redis` and `mongodb` instance with:
 git clone --recursive https://github.com/lichess-org/lila.git
 cd lila
 mongo lichess < bin/mongodb/indexes.js # creates database indexes
-./ui/build # builds css and JS. 'build -w' for incremental watch mode.
+./ui/build # builds client. -h for help and -w for incremental watch mode.
 ./lila # starts the SBT console
 ```
 Once the console has booted, you will see a `lila>` prompt. Type `compile` and sit back. The full compilation takes 5 minutes on GitHub CI servers.
