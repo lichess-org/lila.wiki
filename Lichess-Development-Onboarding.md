@@ -93,12 +93,6 @@ sbt run -Dcsrf.origin=http://localhost:9663
 
 When watching client code using `ui/bleep -w`, changes you make to source files will be instantly compiled and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).  You may also disable asset caching in your browser inspector - that way ordinary page reloads will pick up changes as well.
 
-You may isolate specific modules (and their dependencies) by providing the module folder names as command line arguments to bleep.  By default it builds/watches everything:
-
-```
-./bleep -w notify tournament lobby  # ignores other modules (aside from dependencies)
-```
-
 ### Recommended: Seed database
 You can use https://github.com/lichess-org/lila-db-seed to seed your local database with dummy data.
 ```
