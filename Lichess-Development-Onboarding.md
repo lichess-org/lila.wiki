@@ -70,7 +70,7 @@ and spin up a `redis` and `mongodb` instance with:
 git clone --recursive https://github.com/lichess-org/lila.git
 cd lila
 mongo lichess < bin/mongodb/indexes.js # creates database indexes
-./ui/bleep # builds css and JS. 'bleep -w' for incremental watch mode.
+./ui/build # builds css and JS. 'build -w' for incremental watch mode.
 ./lila # starts the SBT console
 ```
 Once the console has booted, you will see a `lila>` prompt. Type `compile` and sit back. The full compilation takes 5 minutes on GitHub CI servers.
@@ -91,7 +91,7 @@ sbt run -Dcsrf.origin=http://localhost:9663
 
 ### UI dev tip
 
-When watching client code using `ui/bleep -w`, changes you make to source files will be instantly compiled and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).  You may also disable asset caching in your browser inspector - that way ordinary page reloads will pick up changes as well.
+When watching client code using `ui/build -w`, changes you make to source files will be instantly compiled and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).  You may also disable asset caching in your browser inspector - that way ordinary page reloads will pick up changes as well.
 
 ### Recommended: Seed database
 You can use https://github.com/lichess-org/lila-db-seed to seed your local database with dummy data.
