@@ -20,7 +20,7 @@ lila makes little use of object orientation and particularly inheritance, but:
 ## Weird shit you will only see in lila
 
 If the function you're looking for is not here,
-try the [scala doc](https://www.scala-lang.org/files/archive/api/current/)
+try the [scala doc](https://scala-lang.org/api/3.x/scala.html)
 or the [cats doc](https://typelevel.org/cats/).
 
 ## Disclaimer
