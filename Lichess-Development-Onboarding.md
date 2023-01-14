@@ -70,7 +70,7 @@ and spin up a `redis` and `mongodb` instance with:
 git clone --recursive https://github.com/lichess-org/lila.git
 cd lila
 mongosh lichess < bin/mongodb/indexes.js # creates database indexes
-./ui/build # builds client. -h for help and -w for incremental watch mode.
+ui/build # builds client. -h for help and -w for incremental watch mode.
 ./lila # starts the SBT console
 ```
 Once the console has booted, you will see a `lila>` prompt. Type `compile` and sit back. The full compilation takes 5 minutes on GitHub CI servers.
@@ -91,7 +91,7 @@ sbt run -Dcsrf.origin=http://localhost:9663
 
 ### UI dev tip
 
-When watching client code using `ui/build -w`, changes you make to source files will be instantly compiled and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).  You may also disable asset caching in your browser inspector - that way ordinary page reloads will pick up changes as well.
+When watching client code using `ui/build -w`, changes you make to source files will be instantly compiled and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).  You may also disable asset caching in your browser inspector so that ordinary page reloads will pick up changes as well.
 
 ### Recommended: Seed database
 You can use https://github.com/lichess-org/lila-db-seed to seed your local database with dummy data.
@@ -138,8 +138,15 @@ git clone --recursive https://github.com/lichess-org/fishnet.git
 cd fishnet
 cargo run -- --endpoint http://localhost:9665/fishnet/
 ```
+## Development
 
-## Code formatting
+[Learn more about using `pnpm` and `ui/build` to work on client code](../Lichess-UI-Development)
+
+### Bloop based setup for hacking lila scala code
+
+[Set up bloop for quick builds and IDE features](Lichess-Development-With-Bloop).
+
+### Code formatting
 
 These repositories use [scalafmt](https://scalameta.org/scalafmt/) for Scala and [prettier](https://prettier.io/) for everything else.
 
@@ -147,11 +154,7 @@ Please [install scalafmt for your editor](https://scalameta.org/scalafmt/docs/in
 
 Likewise, pick a plugin for prettier ([coc-prettier](https://github.com/neoclide/coc-prettier) is good for nvim), or type `pnpm format` in the project root.
 
-## Bloop based setup for hacking lila scala code
-
-[Set up bloop for quick builds and IDE features](Lichess-Development-With-Bloop).
-
-## Development
+## Other miscellaneous tips
 
 Here are [some hints](Tips-for-UI,-translations,-insights,-swiss,-accessibility) for working on various parts of the system.
 
