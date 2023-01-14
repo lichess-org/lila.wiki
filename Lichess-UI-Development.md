@@ -1,78 +1,42 @@
 ## Getting started
 
-First, install the [tools described on the main onboarding page](/lichess-org/lila/wiki/Lichess-Development-Onboarding#tools-and-dependency-managers).
+If you haven't already, install the [tools described on the main onboarding page](/lichess-org/lila/wiki/Lichess-Development-Onboarding#tools-and-dependency-managers).
 
-There are three main categories of code that UI contributors need to be aware of:
+Learn about [**`pnpm` here**](https://github.com/pnpm/pnpm#readme).  In most cases, it has the same behavior and syntax as both `npm` and `yarn`.  Just as you might use `npm install` or `yarn add` to add a package with those tools, either `pnpm install` or `pnpm add` can be used to do the same with `pnpm`.
 
-* **scala** - the Lichess server builds most of the HTML on request and is written in [scala](https://docs.scala-lang.org/)
-* **typescript**/**javascript** - [typescript](https://www.typescriptlang.org/docs/handbook/intro.html) sources with the `.ts` extension in `ui/<module>/src` folders are compiled and bundled into es6/ecma2015 modules
-* **css**/**scss** - compiled from [SASS](https://sass-lang.com/documentation/) sources with the `.scss` extension found in `ui/<module>/css` folders
+Building the client involves [**`tsc`**](https://www.typescriptlang.org/docs/handbook/compiler-options.html) to compile typescript code to javascript, [**`dart-sass`**](https://sass-lang.com/dart-sass) to compile `*.scss` SASS files into CSS, and [**`esbuild`**](https://esbuild.github.io/) to bundle javascript dependencies into individual modules suitable for linkage in an HTML `<script>` tag.
 
-This guide will focus on building ts/js modules and css in the [**`ui`** directory](https://github.com/lichess-org/lila/tree/master/ui).  This code is commonly referred to as the _client_.  Serverside HTML assembly is a topic for another wiki.
+## Using ui/build
 
-***
+You probably won't have to interface with `dart-sass` or `esbuild` directly.  The `ui/build` tool does it for you.
 
-## Building the client
+`ui/build --help` is enough to get most people started. The source code [can be found here](https://github.com/lichess-org/lila/tree/master/ui/%40build).  It uses basic lichess client conventions and information in custom objects in the `package.json` files in each module to determine how to generate assets.
 
-The main build script is [**`ui/build`**](https://github.com/lichess-org/lila/blob/master/ui/build).  You run it, unsurprisingly, by typing `ui/build` from the lila root directory.  It takes awhile to run.  This wiki outlines the build process and the main tools involved but is mainly focused on ways to speed things up.
+See the `lichess` object defined in [`ui/site/package.json`](https://github.com/lichess-org/lila/blob/master/ui/site/package.json) for the most comprehensive example.  Each line in that `bundles` object identifies a source typescript (relative to the package.json) and a destination basename (relative to `<lila>/public/compiled`) that `esbuild` will use to generate the javascript assets downloaded by the client.
 
-[**`ui/bleep`**](https://github.com/lichess-org/lila/blob/master/ui/bleep) is a different way to build the client.  It does everything that `ui/build` does but keeps watching source files - incrementally building any subsequent edits you make.  When bleep is running, you can switch to your browser and press `<shift> F5` (hard reload) just a few seconds after saving code changes to see them in action.
+`ui/build` will reconcile all `node_modules` with the `pnpm` package store according to parsed `package.json`s each time it is invoked.  This behavior can be suppressed with the `--no-install` argument:
+
+`ui/build --no-install`
+
+## Customizing linked pnpm modules
+
+How about when you need to make changes to a module from the `npm` registry such as `chessground`?  For that, you can use `pnpm link`.
+
+Clone the repo you want to modify to `<your-local-package>`.  Then `cd` to the _using_ module directory - the one containing the `package.json` you want to link to your package.  Finally, type `pnpm link <relative-path-to-your-local-package>`.  Run `ui/build` again to pick up your changes.
+
+For example, to work on pgn-viewer:  First `git clone https://github.com/lichess-org/pgn-viewer` into a directory adjacent to lila root.  We'll use the lichess forum code to test our local pgn-viewer.  Forum stuff lives in the `ui/site` module and `lichess-pgn-viewer` is linked in that module's `package.json`.  So:
 
 ```
-ui/bleep --help
+cd <lila-root>/ui/site
+pnpm link ../../../pgn-viewer # relative path to your local package
 ```
+### IMPORTANT
 
-Go ahead and monkey with the UI code while remaining completely ignorant of all dependencies - it's recommended by 9 out of 10 gastroenterologists.
+Notice that `pnpm link `actually modifies the `pnpm-lock.yaml` file in lila root.  You don't want to check that modification into git.  Therefore:
 
-***
+`git restore <lila-root>/pnpm-lock.yaml`
 
-## Tools
-
-You should learn about [**`yarn`**](https://yarnpkg.com/getting-started).  Meta™ forked `yarn` from [**`npm`**](https://docs.npmjs.com/about-npm) many years ago, probably due to deep philosophical differences about usage of the word *add* versus *install*.  Their capabilities are the same, but they do not like each other and get in unruly brawls about package lock files.  So stick to `yarn` for lichess unless you know what you're doing.
-
-Building the client involves [**`tsc`**](https://www.typescriptlang.org/docs/handbook/compiler-options.html) to compile typescript code to javascript, [**`gulp`**](https://gulpjs.com/docs/en/getting-started/quick-start) to manage the compilation of `*.scss` SASS files into CSS, and [**`rollup`**](https://www.rollupjs.org/guide/en/) to compile the rest of the typescript (via typescript plugin) and bundle the result with its dependencies into a single javascript module suitable for linkage in an HTML `<script>` tag.
-
-## Building individual components
-
-First get as much done as possible in your browser inspector.  Tinker with css, inspect your js objects, click your buttons, click them all twice.  When you're ready to apply changes to code:
-
-* **css** - From the `ui` directory, type `yarn gulp css`.  You can also background that.  Any changes you make to scss files will be incrementally compiled and the changes will be visible after a hard reload of your browser.  You're done.  If you just want to *build* the current scss without entering watch mode, `yarn gulp css-dev` will do that.
-
-* **javascript** - In many `ui` module subdirectories, you can simply type `yarn run dev` and see the changes immediately after a hard reload.  Sometimes you need to run `yarn run plugin-dev <plugin>` (or `yarn run all-dev` where available).  Inspect the `"scripts"` in `package.json` and if there are plugin targets, look in `rollupconfig.mjs` to discover their names.  Currently `analyse`, `site`, `round`, `chart`, and `mod` are split into plugins.  The rest you can bundle with `yarn run dev`.  
-
-For example, changes applied by the following commands will be usable after a hard browser reload or server restart:
-
-* `cd <lila>/ui; yarn gulp css` - watches all scss files in ui/* and rebuilds as needed
-* `cd <lila>/ui/lobby; yarn run dev` - builds the lobby module
-* `cd <lila>/ui/site; yarn run all-dev` - builds the site module (including all plugins)
-* `cd <lila>/ui/chart; yarn run plugin-dev game` - builds the `game` plugin in `chart`.  `yarn run dev` won't cut it here.
-
-## Look ma, no hands!
-
-At this point you might wonder, why do I have to run these `yarn` commands every time I change some typescript?  Why can't I have incremental compilation just like `yarn gulp css` does for css, but without using `bleep`?  You can.  Add `--watch` to the end of your `yarn` command and it will keep running and trigger a fast recompile every time you change a source in that module.  So the above examples become:
-
-* `yarn run dev --watch` (in lobby)
-* `yarn run all-dev --watch` (in site)
-* `yarn run plugin-dev game --watch` (in chart)
-
-And so on.  If you don't want to open multiple terminals, you can safely background one or more of those processes.  Keep in mind that `yarn ... --watch` may not be available in dependency modules such as `common`, `ceval`, or `chess`.  You must look at the `package.json` files in the root of each module directory to discover how they all work together.  Pay attention to the `"dependencies"` object and build commands in the `"scripts"` object.
-
-***
-
-## Customizing linked npm/yarn modules
-
-How about when you need to make changes to a module from the `npm` registry such as `chessground`?  For that, you can use `yarn link`.
-
-In a nutshell, clone the repo you want to modify to `<local-package-version>`.  Make your changes and recite whatever bizarre incantations are required to build it.  If chickens must be sacrificed, ensure they are no-antibiotic free range chickens to comply with GPL3's guidelines on ritual sacrifice in a derived work.  Then do the following:
-
-1. `cd <local-package-version>`
-2. `yarn link`
-3. `cd <lila>` - the main lila project directory (not `ui`)
-4. `yarn link <name-of-the-package-in-package-json>`
-
-This creates a symlink to `<local-package-version>` in the secret `~/.config/yarn/link` directory and creates a symlink in <lila>`/node_modules/<name-of-package>` that points to other symlink.  You will also need to build whatever `ui` module(s) or plugin(s) that references the package.  Note that `bleep` or `yarn run ... --watch` should pick up changes in the linked package and build dependencies so if you have things set up right, you might not need to do anything but hard reload to see new changes in your linked package.
-
-***
+When you're done with your local package changes.  Afterwards, `pnpm` & `ui/build` will use the `npm` registry version again.
 
 ## Here are some useful links:
 
