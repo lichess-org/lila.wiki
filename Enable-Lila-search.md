@@ -1,13 +1,6 @@
 * Install [elasticsearch 7.x.x](https://www.elastic.co/guide/en/elasticsearch/reference/7.17/install-elasticsearch.html)
 
   no special config necessary, we'll use the default port 9200
-* Setup [lila-gif](https://github.com/lichess-org/lila-gif) (for game result thumbnails):
-  ```
-  git clone https://github.com/lichess-org/lila-gif
-  cd lila-gif
-  cargo run
-  ```
-  `./target/debug/lila-gif` is the binary that cargo builds & runs
 
 * Setup [lila-search](https://github.com/lichess-org/lila-search):
   ```
