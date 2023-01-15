@@ -139,8 +139,8 @@ cd fishnet
 cargo run -- --endpoint http://localhost:9665/fishnet/
 ```
 
-### Optional:  Search
-[Enable Lila search](Enable-Lila-search)
+### Optional: Setup Search
+[Follow these instructions to enable game, forum, team, and study search on Lila](Enable-Lila-search)
 
 ## Development
 
