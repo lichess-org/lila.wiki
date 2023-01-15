@@ -138,6 +138,10 @@ git clone --recursive https://github.com/lichess-org/fishnet.git
 cd fishnet
 cargo run -- --endpoint http://localhost:9665/fishnet/
 ```
+
+### Optional:  Search
+[Enable Lila search](Enable-Lila-search)
+
 ## Development
 
 [Learn more about using `pnpm` and `ui/build` to work on client code](../Lichess-UI-Development)
