@@ -19,8 +19,8 @@
   ```
   spamdb/spamdb.py --es   
   ```
-  `--es` tells spamdb to connect to a running elasticsearch instance at localhost:9200 and index your database.
-  
+  `--es` connects spamdb to elasticsearch (at localhost:9200) and indexes your database.
+  You're done, you can skip the rest.
 * Or create indices manually (games will only be indexed on completion or computer analysis): 
   * Before playing / analyzing any games on lila, you must do this:
 
