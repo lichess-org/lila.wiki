@@ -17,7 +17,8 @@
   ```
 * Either use [spamdb](https://github.com/lichess-org/lila-db-seed) to add and automatically index games, posts, and teams:
   ```
-  spamdb/spamdb.py --es   # --es makes spamdb connect to elasticsearch at localhost:9200 and index your database
+  spamdb/spamdb.py --es   
+  # --es tells spamdb to connect to elasticsearch @ localhost:9200 and index your database
   ```
 * Or create indices manually (games will only be indexed on completion or computer analysis): 
   * Before playing / analyzing any games on lila, you must do this:
