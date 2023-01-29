@@ -147,7 +147,7 @@ fu1 >> fu2 >>- effect1 >>- effect2 // sequences f1 and f2, then runs effect1 the
 ```scala
 val futures: List[Future[Int]]
 
-futures.sequenceFu: Future[List[Int]] // executes all futures and return one with a list of values
+futures.parallel: Future[List[Int]] // executes all futures and return one with a list of values
 ```
 
 ### Coding standards
