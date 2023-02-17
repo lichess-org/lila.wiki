@@ -128,7 +128,7 @@ lila-fishnet enables playing vs Stockfish (not needed for analysis):
 ```sh
 git clone https://github.com/lichess-org/lila-fishnet.git
 cd lila-fishnet
-sbt run -D http.port=9665
+sbt run -Dhttp.port=9665
 ```
 
 You will also need a client. Start a fishnet client for play against the machine (requires a recent [Rust toolchain](https://rustup.rs/) to build from source, [alternatives](https://github.com/lichess-org/fishnet#readme)):
