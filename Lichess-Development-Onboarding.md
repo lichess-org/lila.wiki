@@ -144,7 +144,7 @@ cargo run -- --endpoint http://localhost:9665/fishnet/
 
 ## Development
 
-[Learn more about using `pnpm` and `ui/build` to work on client code](../Lichess-UI-Development)
+[Learn more about using `pnpm` and `ui/build` to work on client code](https://github.com/lichess-org/lila/wiki/Lichess-UI-Development)
 
 ### Bloop based setup for hacking lila scala code
 
