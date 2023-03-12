@@ -168,6 +168,9 @@ db.user4.update({ _id: "your_id" }, {$set: {roles: ["ROLE_SUPER_ADMIN"]}})
 ```
 With `your_id` being the username in lowercase.
 
+Installation and running notes from a new lichess-dev contributor, with detailed installation command line log and tips for running (e.g., in order to access lichess-dev from an outside system):
+https://github.com/keaaw/howto/blob/main/lichess-dev.md
+
 ## Alternatives
 
 ### Docker
