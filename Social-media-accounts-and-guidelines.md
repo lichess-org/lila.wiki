@@ -7,6 +7,7 @@
 
 # Accounts
 
+* [Lichess on Mastodon](https://mastodon.online/@lichess)
 * [Lichess on Facebook](https://www.facebook.com/lichessdotorg/)
 * [Lichess on Twitter](https://twitter.com/lichess)
 * [Lichess on YouTube](http://www.youtube.com/c/LichessDotOrg)
