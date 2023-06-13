@@ -98,10 +98,10 @@ maybeInt has value          // maybeInt contains value // but with extra type sa
 ~maybeString                // maybeString | "" // thanks to Zero[String] typeclass instance
 ~maybeList                  // maybeList | Nil // thanks to Zero[List[_]] typeclass instance
 
-maybeInt ?? f               // maybeInt.fold(0)(f)
-                            // e.g. 42.some ?? (_ + 1) == 43
-                            //      none[Int] ?? (_ + 1) == 0
-maybeString ?? f            // maybeString.fold("")(f)
+maybeInt so f               // maybeInt.fold(0)(f)
+                            // e.g. 42.some so (_ + 1) == 43
+                            //      none[Int] so (_ + 1) == 0
+maybeString so f            // maybeString.fold("")(f)
 
 // etc, with every type having a Zero instance.
 ```
@@ -109,15 +109,15 @@ maybeString ?? f            // maybeString.fold("")(f)
 ### Boolean functions
 
 ```scala
-boolean option 42           // if (boolean) 42.some else None
+boolean option 42           // if boolean then 42.some else None
                             // or 42.some ifTrue boolean
 
-boolean ?? 42               // if (boolean) 42 else 0
-boolean ?? "foo"            // if (boolean) "foo" else ""
-boolean ?? List(1, 2)       // if (boolean) List(1, 2) else List.empty[Int]
-boolean ?? 42.some          // if (boolean) 42.some else none
-boolean ?? fuccess(42)      // if (boolean) fuccess(42) else fuccess(0)
-boolean ?? asyncComputation // if (boolean) asyncComputation else funit
+boolean so 42               // if boolean then 42 else 0
+boolean so "foo"            // if boolean then "foo" else ""
+boolean so List(1, 2)       // if boolean then List(1, 2) else List.empty[Int]
+boolean so 42.some          // if boolean then 42.some else none
+boolean so fuccess(42)      // if boolean then fuccess(42) else fuccess(0)
+boolean so asyncComputation // if boolean then asyncComputation else funit
 
 // etc, with every type having a Zero instance.
 ```
