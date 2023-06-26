@@ -24,10 +24,10 @@ Before beginning, please make sure you have the following tools installed, using
 
 ### Tools and dependency managers
 * `git`
-* `java` (JDK >= 17), (type `java --version` to see if you need to update or use [jenv](https://github.com/jenv/jenv) if you need multiple jdk versions)
+* `java` (JDK >= 17, type `java --version` to see if you need to update or use [jenv](https://github.com/jenv/jenv) if you need multiple jdk versions)
 * `cs` (cs >= 2, [installing coursier](https://get-coursier.io/docs/cli-installation) will provide sbt as well)
 * `node` (node >= 14.3, [install via NVM preferred](https://github.com/nvm-sh/nvm#installing-and-updating)) or ([install node only](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions))
-* `pnpm` (type `npm i -g pnpm` after installing node) or (see the [pnpm homepage](https://pnpm.io/installation))
+* `pnpm` (pnpm 8.x, type `npm i -g pnpm` after installing node) or (see the [pnpm homepage](https://pnpm.io/installation))
 
 ### Running infrastructure
 * `mongodb` (5.1 >= mongo >= 4.2, [instructions](https://docs.mongodb.com/manual/administration/install-on-linux/), [WSL2](https://stackoverflow.com/questions/62495999/installing-mongodb-in-wsl))
@@ -94,7 +94,7 @@ sbt run -Dcsrf.origin=http://localhost:9663
 
 ### UI dev tip
 
-When watching client code using `ui/build -w`, changes you make to source files will be instantly compiled and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).  You may also disable asset caching in your browser inspector so that ordinary page reloads will pick up changes as well.
+Watch client typescript and scss code automatically using `ui/build -w`. Changes you make to source files will be detected, compiled, and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).  You may also disable asset caching in your browser inspector so that ordinary page reloads will pick up changes as well.
 
 ### Recommended: Seed database
 You can use https://github.com/lichess-org/lila-db-seed to seed your local database with dummy data.
