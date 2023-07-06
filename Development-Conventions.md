@@ -1,5 +1,6 @@
-# Naming conventions - provide global guidance here for naming functions and variables where possible, customize for each language in specific sections below
-- general stuff can go here like "prefix boolean methods with is/has/can"
+# Naming conventions
+- provide global guidance here for naming functions and variables where possible, customize for each language in specific sections below
+- truly general stuff can go here like "prefix boolean methods with is/has/can"
 ## Scala
 - camelCase, first letter capitals for constants, classes, objects, types, blah
 - prefer scala3 style (indent unless braces are needed, no-paren ifs, etc)
@@ -18,13 +19,12 @@
 ## mongo
 - snake_case collections, camelCase fields
 ## routes
-- TBD
+- tbd
 ## CSS
 - tbd
 ## Python
 - use PEP8
 ## Rust
 - ping @1vader
-
 
 # Somebody please write this wiki
