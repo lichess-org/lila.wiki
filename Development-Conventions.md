@@ -8,10 +8,10 @@
 - (link to or combine this wiki with lilaisms)
 ## Typescript
 - follow https://google.github.io/styleguide/tsguide.html except for:
-  - feel free to use `#privateIdent` if it allows better minification and compatibility allows
+  - feel free to use `#privateIdent` if it allows better minification and compatibility
   - do use `_` prefix for unused arguments
-  - no `snake_case` for filenames. Use camelCase instead.
-  - jsdoc comments are not required, instead you should strive for function, parameter, names, and types so that the LSP info your editor gives is enough.
+  - no `snake_case` for filenames. Use `camelCase` instead.
+  - *jsdoc* comments are not required, instead you should strive for function, parameter, names, and types so that the LSP info your editor gives is enough.
 - random lila bits
 - suggest when to bundle module code (common, chess, etc) vs lazy load it (analyse, etc)
 - discourage index.d.ts, specify criteria for putting stuff there (solves module dependency, etc)
