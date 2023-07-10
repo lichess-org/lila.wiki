@@ -16,7 +16,7 @@
 - suggest when to bundle module code (common, chess, etc) vs lazy load it (analyse, etc)
 - discourage index.d.ts, specify criteria for putting stuff there (solves module dependency, etc)
 - index.d.ts not currently watched by ui/build
-- interface members 
+- interface members
   - use arrow function syntax to define callback signatures
   - traditional function syntax to describe service implementations
 - find and link to straightforward explanation of `this` behavior (arrow functions, etc.)
@@ -30,5 +30,9 @@
 - use PEP8
 ## Rust
 - ping @1vader
+
+# Pull requests
+
+- Only one bugfix or one feature per pull request.
 
 # Somebody please write this wiki
