@@ -58,6 +58,12 @@ mongorestore --db lichess-insight --collection insight insight.bson
 4. Either play one rated game with it or hack [this function](https://github.com/ornicar/lila/blob/6048f3c4e223357ea99ed84ea4f0a82f251eb2fe/modules/insight/src/main/InsightApi.scala#L44).
 5. Access to `http://localhost:9663/insights/thibault/`
 
+# Font icon to SVG
+
+Extract all fonts as SVG
+```fontforge -lang=ff -c 'Open($1); SelectWorthOutputting(); foreach Export("svg"); endloop;' lichess.sf```
+Where `lichess.sfd` is https://github.com/ornicar/lila/blob/master/public/font/lichess.sfd
+
 # Accessibility
 
 To activate Accessibility mode on lichess, press `tab` then `enter` on the homepage.
