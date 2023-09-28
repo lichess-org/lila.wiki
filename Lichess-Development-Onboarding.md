@@ -186,6 +186,21 @@ https://github.com/keaaw/howto/blob/main/lichess-dev.md
 
 Here is a guide on how to [set up lila with the IntelliJ IDE](https://github.com/lichess-org/lila/wiki/Lichess-Development-Onboarding-(IntelliJ-on-Linux)).
 
+## Contributing
+
+Collaboration on the website front and back end is managed through the [lila GitHub repo](https://github.com/lichess.org/lila). You may contribute using the GitHub [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) mechanism. Assuming you have `git` installed, a GitHub account, and authentication in place (usually via GH_TOKEN env variable) - the following commands will get you started.
+
+```
+  git clone --depth 1 https://github.com/lichess-org/lila # get the sources
+  git rename origin upstream # get ready to track upstream
+  git remote add origin https://github.com/<your-github-account-name>/lila # add a ref for your fork
+  git checkout -b your-branch-name # branches are human readable & dash separated, otherwise your choice
+  # make your edits to sources
+  git commit -a -m 'your commit message' # auto stage changed files and commit them to git on your host
+  git push origin # push the state of your local git to your fork.
+  # notice that git push's output contains a URL you can visit to create your Pull Request
+```
+If you don't want to use the command line, I don't blame you! Consider downloading and getting acquainted with [GitHub Desktop](https://desktop.github.com/) for Windows, Mac, or [Linux](https://github.com/shiftkey/desktop#installation-via-package-manager). It's a basic UI with menus and things to click and will walk you through forking a project for the first time. Most will find it less intimidating than the command line procedures.
 ## Troubleshooting
 
 * ```
