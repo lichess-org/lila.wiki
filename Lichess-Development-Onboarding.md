@@ -165,19 +165,27 @@ Likewise, pick a plugin for prettier ([coc-prettier](https://github.com/neoclide
 
 ## Contributing
 
-Collaboration on the website front and back end is managed through the [lila GitHub repo](https://github.com/lichess.org/lila). You may contribute using the GitHub [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) mechanism. Assuming you have `git` installed, a GitHub account, and authentication in place (usually via GH_TOKEN env variable) - the following commands will get you started.
+Collaboration on the website front and back end is managed through the [lila GitHub repo](https://github.com/lichess.org/lila). You may contribute using the GitHub [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) mechanism. Assuming you have `git` installed, a GitHub account with [authentication](https://mgimond.github.io/Colby-summer-git-workshop-2021/authenticating-with-github.html) in place, a [fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) of the lila repo - the following commands will get you started.
 
 ```
-  git clone --depth 1 https://github.com/lichess-org/lila # get the sources
-  git rename origin upstream # get ready to track upstream
-  git remote add origin https://github.com/<your-github-account-name>/lila # add a ref for your fork
-  git checkout -b your-branch-name # branches are human readable & dash separated, otherwise your choice
+  git clone --single-branch --filter=blob:none https://github.com/YOUR-USERNAME/lila # get the sources
+  # git clone --single-branch --filter=blob:none git@github.com:YOUR-USERNAME/lila.git # operate over SSH
+  git remote add upstream https://github.com/lichess-org/lila # add a ref for the parent repo
+  git checkout -b YOUR-BRANCH # branches are human readable & dash separated, otherwise your choice
   # make your edits to sources
-  git commit -a -m 'your commit message' # auto stage changed files and commit them to git on your host
-  git push origin # push the state of your local git to your fork.
+  git add -A # stages all changes
+  git commit -m 'your commit message' # commit staged changes to git on your host
+  # you might want to rebase against master and resolve conflict(s) before pushing
+  git push origin YOUR-BRANCH # push the state of your local git to your fork.
   # notice that git push's output contains a URL you can visit to create your Pull Request
 ```
-If you don't want to use the command line, I don't blame you! Consider downloading and getting acquainted with [GitHub Desktop](https://desktop.github.com/) for Windows, Mac, or [Linux](https://github.com/shiftkey/desktop#installation-via-package-manager). It's a basic UI with menus and things to click and will walk you through forking a project for the first time. Most will find it less intimidating than the command line procedures.
+A couple git configs that might ease your git workflow:
+
+- git config [branch.autoSetupMerge](https://git-scm.com/docs/git-branch#Documentation/git-branch.txt-branchautoSetupMerge) inherit
+- git config [push.autoSetupRemote](https://git-scm.com/docs/git-push#Documentation/git-push.txt-pushautoSetupRemote) true
+- git config [push.default](https://git-scm.com/docs/git-push#Documentation/git-push.txt-pushdefault) current
+
+If you don't want to use the command line, I don't blame you! Consider downloading and getting acquainted with [GitHub Desktop](https://desktop.github.com/) for Windows, Mac, or [Linux](https://github.com/shiftkey/desktop#installation-via-package-manager). It's a basic UI with menus and things to click and will walk you through forking a project for the first time. Most will find it less intimidating than the command line procedures. But if you want even more command line, there is a dedicated [GitHub CLI](https://cli.github.com) for you to try out!
 
 ## Other miscellaneous tips
 
