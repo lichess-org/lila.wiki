@@ -7,7 +7,7 @@ It is recommended to use the [homebrew](https://brew.sh/) package manager. Most 
 # Lila
 
 set 
-`play.server.netty.transport = "jdk"` in `base/application.conf`
+`play.server.netty.transport = "jdk"` in `conf/application.conf`
 
 # lila-ws
 
