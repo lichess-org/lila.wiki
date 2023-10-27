@@ -165,7 +165,7 @@ Likewise, pick a plugin for prettier ([coc-prettier](https://github.com/neoclide
 
 ## Contributing
 
-Collaboration on the website front and back end is managed through the [lila GitHub repo](https://github.com/lichess.org/lila). You may contribute using the GitHub [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) mechanism. Assuming you have `git` installed, a GitHub account with [authentication](https://mgimond.github.io/Colby-summer-git-workshop-2021/authenticating-with-github.html) in place, a [fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) of the lila repo - the following commands will get you started.
+Collaboration on the website front and back end is managed through the [lila GitHub repo](https://github.com/lichess-org/lila). You may contribute using the GitHub [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) mechanism. Assuming you have `git` installed, a GitHub account with [authentication](https://mgimond.github.io/Colby-summer-git-workshop-2021/authenticating-with-github.html) in place, a [fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) of the lila repo - the following commands will get you started.
 
 ```
   git clone --single-branch --filter=blob:none https://github.com/YOUR-USERNAME/lila # get the sources
