@@ -253,3 +253,9 @@ Here is a guide on how to [set up lila with the IntelliJ IDE](https://github.com
 * `sbt` prints `Killed` and exits
 
   Most likely there was not enough free RAM to compile lila.
+
+* Cannot fetch list.txt when Lila running
+  ```
+  [error] user - Cannot fetch http://localhost:9663/assets/lifat/flair/list.txt?v=xxx
+  ```
+  Run `bin/download-lifat`. See [#14088](https://github.com/lichess-org/lila/issues/14088).
