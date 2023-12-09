@@ -62,7 +62,7 @@ mongorestore --db lichess-insight --collection insight insight.bson
 
 Extract all fonts as SVG
 ```fontforge -lang=ff -c 'Open($1); SelectWorthOutputting(); foreach Export("svg"); endloop;' lichess.sfd```
-Where `lichess.sfd` is https://github.com/ornicar/lila/blob/master/public/font/lichess.sfd
+Where `lichess.sfd` is https://github.com/lichess-org/lila/blob/master/public/font/lichess.sfd
 
 # Accessibility
 
