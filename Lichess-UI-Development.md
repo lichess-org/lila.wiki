@@ -10,11 +10,11 @@ Building the client involves [**`tsc`**](https://www.typescriptlang.org/docs/han
 
 You probably won't have to interface with `dart-sass` or `esbuild` directly.  The `ui/build` tool does it for you.
 
-`ui/build --help` is enough to get most people started. The source code [can be found here](https://github.com/lichess-org/lila/tree/master/ui/%40build).  It uses basic lichess client conventions and information in custom objects in the `package.json` files in each module to determine how to generate assets.
+`ui/build --help` is enough to get most people started. The source code [can be found here](https://github.com/lichess-org/lila/tree/master/ui/.build).  It uses custom objects in the `package.json` files in each module to determine how to generate assets.
 
-See the `lichess` object defined in [`ui/site/package.json`](https://github.com/lichess-org/lila/blob/master/ui/site/package.json) for the most comprehensive example.  Each line in that `bundles` object identifies a source typescript (relative to the package.json) and a destination basename (relative to `<lila>/public/compiled`) that `esbuild` will use to generate the javascript assets downloaded by the client.
+See the `lichess` object defined in [`ui/site/package.json`](https://github.com/lichess-org/lila/blob/master/ui/site/package.json) for the most comprehensive example.  Each element in that `bundles` -> `esm` object identifies a source typescript (relative to the `package.json`) and a destination basename (relative to `<lila>/public/compiled`) that `esbuild` will use to generate javascript assets for client download.
 
-`ui/build` will reconcile all `node_modules` with the `pnpm` package store according to parsed `package.json`s each time it is invoked.  This behavior can be suppressed with the `--no-install` argument:
+`ui/build` will reconcile all `node_modules` with the `pnpm` package store according to parsed `package.json`s each time it is invoked.  This behavior can be suppressed with the `-n` or `--no-install` argument:
 
 `ui/build --no-install`
 
