@@ -6,8 +6,6 @@ If you see possible improvements to these pages, please be bold and edit.
 ## For developers
 * [Lichess Development on Gitpod](https://lichess-org.github.io/lila-gitpod/)
 * [Setting up a lila development environment on Linux](Lichess-Development-Onboarding)
-* [Setting up a lila development environment on Windows](Lichess-Development-Onboarding-(Windows))
-* [Setting up a lila development environment on macOS](Lichess-Development-Onboarding-(macOS))
 * [Lilaisms - how lila uses Scala](Lilaisms)
 * [UI Development](Lichess-UI-Development)
 * [Spamdb - populate your db with users/forums/blogs/teams/etc](Lichess-Development---customizing-your-db)
