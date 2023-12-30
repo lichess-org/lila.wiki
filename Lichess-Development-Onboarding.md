@@ -139,11 +139,11 @@ Collaboration on the website front and back end is managed through the [lila Git
 
 ```
   git clone https://github.com/YOUR-GITHUB-USERNAME/lila # fetch the sources
-  git remote upstream origin https://github.com/your-account/lila
+  git remote add upstream origin https://github.com/lichess-org/lila # link your repo to lichess-org/lila
   git checkout -b YOUR-BRANCH-NAME # branches are human readable & dash separated, otherwise your choice
-  git add -A # stages all changes
-  git commit -m 'your commit message' # commit staged changes to git on your host
-  git push origin YOUR-BRANCH-NAME # push the state of your local git to your fork.
+  git add -A . # recursively stages all changes within the current directory
+  git commit -m 'your commit message' # commit previously staged changes to your host repo
+  git push origin YOUR-BRANCH-NAME # push the state of your local repo to your fork.
   # notice that git push's output contains a URL you can visit to create your Pull Request
 ```
 A couple git configs that might ease your git workflow:
@@ -151,7 +151,6 @@ A couple git configs that might ease your git workflow:
 - git config [branch.autoSetupMerge](https://git-scm.com/docs/git-branch#Documentation/git-branch.txt-branchautoSetupMerge) inherit
 - git config [push.autoSetupRemote](https://git-scm.com/docs/git-push#Documentation/git-push.txt-pushautoSetupRemote) true
 - git config [push.default](https://git-scm.com/docs/git-push#Documentation/git-push.txt-pushdefault) current
-
 
 ## Stream recordings
 
