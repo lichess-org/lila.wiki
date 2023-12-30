@@ -10,12 +10,6 @@ If you get stuck during the installation process the most suitable place to seek
 
 You may also find answers to other development-related questions in the [GitHub Wiki](https://github.com/lichess-org/lila/wiki).
 
-## Stream recordings
-
-[![image](https://i.ytimg.com/vi/imuo-d5vGS8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDGgeXN_0t00p0d05qrX8uEDg8SFA)](https://www.youtube.com/watch?v=imuo-d5vGS8)
-
-[![https://www.youtube.com/watch?v=AejdHlL902w](https://img.youtube.com/vi/AejdHlL902w/0.jpg)](https://www.youtube.com/watch?v=AejdHlL902w&list=PLe5ZNOR8Ttm1LlBRmmnccZkQa7XH1K0rK)
-
 ## Prerequisites
 
 Before beginning, please make sure you have the following tools installed, using your favorite package manager to install them where applicable.
@@ -36,35 +30,7 @@ Before beginning, please make sure you have the following tools installed, using
   * For WSL2, you might want to manually create the default `/data/db` directory and give ownership permissions to your user (``sudo chown -R `id -un` /data/db``). If `sudo service mongod start` does not work, you may want to open a terminal and run `mongod` as super-user.
 * `redis` 
 
-Alternatively, if you have setup [docker-compose](https://docs.docker.com/compose/install/) on your machine, write a `docker-compose.yml` file:
-
-```
-version: "3.3"
-services:
-  redis:
-    image: redis:6-alpine
-    ports:
-      - 6379:6379
-  mongo:
-    image: mongo:5.0
-    restart: always
-    container_name: lila_mongo
-    ports:
-      - 27017:27017
-    volumes:
-      # use `docker exec -it lila_mongo bash` to get a shell inside mongo
-      # container. Directory containing this docker-compose.yml will be mounted
-      # as /host inside container so you can import db dumps, etc.
-      - .:/host
-      - lila_mongo_data:/data/db
-
-volumes:
-  lila_mongo_data: {}
-```
-
-and spin up a `redis` and `mongodb` instance with:
-
-    docker-compose up
+Alternatively, if you have setup [docker-compose](https://docs.docker.com/compose/install/) on your machine, [click here](#Docker-Compose) for a rudimentary `docker-compose.yml` file.
 
 ## Installation
 
@@ -185,6 +151,42 @@ A couple git configs that might ease your git workflow:
 - git config [branch.autoSetupMerge](https://git-scm.com/docs/git-branch#Documentation/git-branch.txt-branchautoSetupMerge) inherit
 - git config [push.autoSetupRemote](https://git-scm.com/docs/git-push#Documentation/git-push.txt-pushautoSetupRemote) true
 - git config [push.default](https://git-scm.com/docs/git-push#Documentation/git-push.txt-pushdefault) current
+
+
+## Stream recordings
+
+[![image](https://i.ytimg.com/vi/imuo-d5vGS8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDGgeXN_0t00p0d05qrX8uEDg8SFA)](https://www.youtube.com/watch?v=imuo-d5vGS8)
+
+[![https://www.youtube.com/watch?v=AejdHlL902w](https://img.youtube.com/vi/AejdHlL902w/0.jpg)](https://www.youtube.com/watch?v=AejdHlL902w&list=PLe5ZNOR8Ttm1LlBRmmnccZkQa7XH1K0rK)
+
+## Docker Compose
+
+Create a `docker-compose.yml`:
+
+```
+version: "3.3"
+services:
+  redis:
+    image: redis:6-alpine
+    ports:
+      - 6379:6379
+  mongo:
+    image: mongo:5.0
+    restart: always
+    container_name: lila_mongo
+    ports:
+      - 27017:27017
+    volumes:
+      # use `docker exec -it lila_mongo bash` to get a shell inside mongo
+      # container. Directory containing this docker-compose.yml will be mounted
+      # as /host inside container so you can import db dumps, etc.
+      - .:/host
+      - lila_mongo_data:/data/db
+
+volumes:
+  lila_mongo_data: {}
+```
+Now spin up a `redis` and `mongodb` instance with `docker-compose up`
 
 ## Troubleshooting
 
