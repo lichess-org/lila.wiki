@@ -18,7 +18,7 @@ You may also find answers to other development-related questions in the [GitHub 
 
 ## Prerequisites
 
-Before beginning, please make sure you have the following tools installed, using your favourite package manager to install them where applicable.
+Before beginning, please make sure you have the following tools installed, using your favorite package manager to install them where applicable.
 
 ### Hardware 
 * At least 4 GB of RAM
@@ -29,7 +29,7 @@ Before beginning, please make sure you have the following tools installed, using
 * `java` (JDK >= 21, type `java --version` to see if you need to update or use [jenv](https://github.com/jenv/jenv) if you need multiple jdk versions)
 * `cs` (cs >= 2, [installing coursier](https://get-coursier.io/docs/cli-installation) will provide sbt as well)
 * `node` (node >= 14.3, [install via NVM preferred](https://github.com/nvm-sh/nvm#installing-and-updating)) or ([install node only](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions))
-* `pnpm` (pnpm 8.x, type `npm i -g pnpm` after installing node) or (see the [pnpm homepage](https://pnpm.io/installation))
+* `pnpm` (pnpm 8.7+, type `npm i -g pnpm` after installing node) or (see the [pnpm homepage](https://pnpm.io/installation))
 
 ### Running infrastructure
 * `mongodb` (5.1 >= mongo >= 4.2, [instructions](https://docs.mongodb.com/manual/administration/install-on-linux/), [WSL2](https://stackoverflow.com/questions/62495999/installing-mongodb-in-wsl))
@@ -85,9 +85,9 @@ Then open http://127.0.0.1:9663 in your browser.
 
 > [Read more about the SBT console commands](https://www.playframework.com/documentation/2.8.x/PlayConsole).
 
-### Setup websockets
+### Setup websockets - lichess uses the websockets protocol for real-time communication. Websocket connections are handled by the lila-ws server which lives outside of the main lila repo. Odds are you won't need to change it, but you will need to set it up.
 
-If you need websockets (which you probably do):
+To install:
 ```sh
 git clone https://github.com/lichess-org/lila-ws.git
 cd lila-ws
@@ -98,7 +98,7 @@ sbt run -Dcsrf.origin=http://localhost:9663
 
 Run `pnpm add-hooks` to configure the lila git workspace to format staged files with prettier prior to every commit. You may also install a prettier plugin in your code editor to format on save. All source files with the `ts`, `js`, or `json` extensions must be prettified.
 
-Watch client typescript and scss code automatically using `ui/build -w`. Changes you make to source files will be detected, compiled, and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).  You may also disable asset caching in your browser inspector so that ordinary page reloads will pick up changes as well.
+Watch client typescript and scss code automatically using `ui/build -r`. Changes you make to source files will be detected, compiled, and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).  You may also disable asset caching in your browser inspector so that ordinary page reloads will pick up changes as well.
 
 ### Recommended: Seed database
 You can use https://github.com/lichess-org/lila-db-seed to seed your local database with dummy data.
@@ -167,18 +167,17 @@ Likewise, pick a plugin for prettier ([coc-prettier](https://github.com/neoclide
 
 ## Contributing
 
-Collaboration on the website front and back end is managed through the [lila GitHub repo](https://github.com/lichess-org/lila). You may contribute using the GitHub [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) mechanism. Assuming you have `git` installed, a GitHub account with [authentication](https://mgimond.github.io/Colby-summer-git-workshop-2021/authenticating-with-github.html) in place, a [fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) of the lila repo - the following commands will get you started.
+Most developers interact with their git repos on their local machine and those on GitHub with the `git` CLI command. If you don't want to use the command line, consider downloading and getting acquainted with [GitHub Desktop](https://desktop.github.com/) for Windows, Mac, or [Linux](https://github.com/shiftkey/desktop#installation-via-package-manager). It's a basic UI that can walk you through forking and contributing to a project like lila for the first time. You should still read the rest of this section to get a rough idea of how the CLI flow works.
+
+Collaboration on the website front and back end is managed through the [lila GitHub repo](https://github.com/lichess-org/lila). Contributions are made using the GitHub [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) mechanism. First, ensure you have `git` installed and create a GitHub account. Next, [fork the lila repo](https://github.com/lichess-org/lila/fork) to your new account. Then [follow the linked instructions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github#authenticating-with-the-command-line) to create and use a personal access token for authentication. After all that, here are some basic commands to get started.
 
 ```
-  git clone --single-branch --filter=blob:none https://github.com/YOUR-USERNAME/lila # get the sources
-  # git clone --single-branch --filter=blob:none git@github.com:YOUR-USERNAME/lila.git # operate over SSH
-  git remote add upstream https://github.com/lichess-org/lila # add a ref for the parent repo
-  git checkout -b YOUR-BRANCH # branches are human readable & dash separated, otherwise your choice
-  # make your edits to sources
+  git clone https://github.com/YOUR-GITHUB-USERNAME/lila # fetch the sources
+  git remote upstream origin https://github.com/your-account/lila
+  git checkout -b YOUR-BRANCH-NAME # branches are human readable & dash separated, otherwise your choice
   git add -A # stages all changes
   git commit -m 'your commit message' # commit staged changes to git on your host
-  # you might want to rebase against master and resolve conflict(s) before pushing
-  git push origin YOUR-BRANCH # push the state of your local git to your fork.
+  git push origin YOUR-BRANCH-NAME # push the state of your local git to your fork.
   # notice that git push's output contains a URL you can visit to create your Pull Request
 ```
 A couple git configs that might ease your git workflow:
@@ -186,31 +185,6 @@ A couple git configs that might ease your git workflow:
 - git config [branch.autoSetupMerge](https://git-scm.com/docs/git-branch#Documentation/git-branch.txt-branchautoSetupMerge) inherit
 - git config [push.autoSetupRemote](https://git-scm.com/docs/git-push#Documentation/git-push.txt-pushautoSetupRemote) true
 - git config [push.default](https://git-scm.com/docs/git-push#Documentation/git-push.txt-pushdefault) current
-
-If you don't want to use the command line, I don't blame you! Consider downloading and getting acquainted with [GitHub Desktop](https://desktop.github.com/) for Windows, Mac, or [Linux](https://github.com/shiftkey/desktop#installation-via-package-manager). It's a basic UI with menus and things to click and will walk you through forking a project for the first time. Most will find it less intimidating than the command line procedures. But if you want even more command line, there is a dedicated [GitHub CLI](https://cli.github.com) for you to try out!
-
-## Other miscellaneous tips
-
-Here are [some hints](Tips-for-UI,-translations,-insights,-swiss,-accessibility) for working on various parts of the system.
-
-Spamdb creates a `lichess` admin user and a number of mod accounts listed at the top of `lila-db-seed/spamdb/data/uids.txt`.  If you want to make an admin user manually, connect to the lichess db with `mongo lichess` and run
-```
-db.user4.update({ _id: "your_id" }, {$set: {roles: ["ROLE_SUPER_ADMIN"]}})
-```
-With `your_id` being the username in lowercase.
-
-Installation and running notes from a new lichess-dev contributor, with detailed installation command line log and tips for running (e.g., in order to access lichess-dev from an outside system):
-https://github.com/keaaw/howto/blob/main/lichess-dev.md
-
-## Alternatives
-
-### Docker
-
-[Here](https://github.com/benediktwerner/lichess-docker) is a Docker setup that allows running lila and all services required for it in a Docker container. Running in Docker simplifies setup and guarantees that your development environment will perfectly match that of anyone else who uses that setup, eliminating the "it works on my machine" phenomena. However, it is always more performant to run any project directly on its host machine.
-
-### IntelliJ IDE (instructions need updating)
-
-Here is a guide on how to [set up lila with the IntelliJ IDE](https://github.com/lichess-org/lila/wiki/Lichess-Development-Onboarding-(IntelliJ-on-Linux)).
 
 ## Troubleshooting
 
@@ -253,9 +227,3 @@ Here is a guide on how to [set up lila with the IntelliJ IDE](https://github.com
 * `sbt` prints `Killed` and exits
 
   Most likely there was not enough free RAM to compile lila.
-
-* Cannot fetch list.txt when Lila running
-  ```
-  [error] user - Cannot fetch http://localhost:9663/assets/lifat/flair/list.txt?v=xxx
-  ```
-  Run `bin/download-lifat`. See [#14088](https://github.com/lichess-org/lila/issues/14088).
