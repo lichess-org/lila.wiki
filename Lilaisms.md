@@ -51,6 +51,11 @@ player.pp.make(move.pp).pp // behaves like player.make(move), but prints
 
 Like `pp` but applies to futures, and prints their result.
 
+
+#### Debugging BSON/BsonDocument/Bdoc/MongoDb Cursor
+
+If for some reason, mapping from the DB to the scala object fails, you can turn it in into `.cursor[Bdoc]().list()`, and then print with `println(lila.db.BSON.debug(doc))` or `docs map lila.db.BSON.debug foreach println`
+
 ```scala
 fetchUser(id).thenPp       // returns Future[Option[User]] and prints the Option[User] when available
 ```
