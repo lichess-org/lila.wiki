@@ -30,7 +30,7 @@ Before beginning, please make sure you have the following tools installed, using
   * For WSL2, you might want to manually create the default `/data/db` directory and give ownership permissions to your user (``sudo chown -R `id -un` /data/db``). If `sudo service mongod start` does not work, you may want to open a terminal and run `mongod` as super-user.
 * `redis` 
 
-Alternatively, if you have setup [docker-compose](https://docs.docker.com/compose/install/) on your machine, [click here](#Docker-Compose) for a rudimentary `docker-compose.yml` file.
+Alternatively, if you have setup docker on your machine, [click here](#Docker) for quick and powerful setup.
 
 ## Installation
 
@@ -158,34 +158,9 @@ A couple git configs that might ease your git workflow:
 
 [![https://www.youtube.com/watch?v=AejdHlL902w](https://img.youtube.com/vi/AejdHlL902w/0.jpg)](https://www.youtube.com/watch?v=AejdHlL902w&list=PLe5ZNOR8Ttm1LlBRmmnccZkQa7XH1K0rK)
 
-## Docker Compose
+## Docker
 
-Create a `docker-compose.yml`:
-
-```
-version: "3.3"
-services:
-  redis:
-    image: redis:6-alpine
-    ports:
-      - 6379:6379
-  mongo:
-    image: mongo:5.0
-    restart: always
-    container_name: lila_mongo
-    ports:
-      - 27017:27017
-    volumes:
-      # use `docker exec -it lila_mongo bash` to get a shell inside mongo
-      # container. Directory containing this docker-compose.yml will be mounted
-      # as /host inside container so you can import db dumps, etc.
-      - .:/host
-      - lila_mongo_data:/data/db
-
-volumes:
-  lila_mongo_data: {}
-```
-Now spin up a `redis` and `mongodb` instance with `docker-compose up`
+You can find a fully-fledged environment setup using docker in the repo [lichess.org/lila-docker](https://github.com/lichess-org/lila-docker).
 
 ## Troubleshooting
 
