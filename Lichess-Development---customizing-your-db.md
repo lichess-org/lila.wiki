@@ -16,7 +16,7 @@ python3 ./spamdb.py --help
 ```
 Usually, the script will generate a new set of data from inputs in the provided arguments as well as the spamdb/data directory.  This data will be merged into your running mongodb instance at 127.0.0.1:27071 by default.  To customize connection details use the --uri argument.  Set the password for your users with the --password flag (otherwise they will default to "password").  Set the default background in user prefs with --user-bg (default is dark mode, use 400 for transparency).  For other options see spamdb.py --help.  Add, remove, or modify entries to the various .txt files in the data directory if you want to customize fluffy stuff.  
 
-### Do consider editing uids.txt to give the mod users different passwords than the default if your dev instance will be exposed to others.
+### Do consider providing different passwords than the default if your dev instance will be exposed to others.
 
 ## Special users:
 
