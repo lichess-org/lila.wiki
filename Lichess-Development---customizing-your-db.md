@@ -1,11 +1,11 @@
 # Running spamdb - [Download from GitHub](https://github.com/lichess-org/lila-db-seed/)
 
-[python3.9+](https://www.python.org/) and the pymongo module are both required. If you don't have python3, use your package manager or the [downloads page](https://www.python.org/downloads/) to install it, then get pip3 and pymongo with command line:
+[python3.9+](https://www.python.org/) and the pymongo module are both required. If you don't have python3, use your package manager or the [downloads page](https://www.python.org/downloads/) to install it, then get pip3, pymongo, and requests with command line:
 
 ```
 python -m ensurepip --upgrade
 # NOTE - On windows it might be "py -m ensurepip --upgrade"
-pip3 install pymongo
+pip3 install pymongo requests
 ```
 
 The lila-db-seed/spamdb/spamdb.py script can do a few things.  Usage help:
@@ -20,22 +20,24 @@ Usually, the script will generate a new set of data from inputs in the provided 
 
 ## Special users:
 
-- lichess - ROLE_SUPER_ADMIN
+- superadmin - ROLE_SUPER_ADMIN
 - admin - ROLE_ADMIN 
 - shusher - ROLE_SHUSHER
-- cheat-hunter - ROLE_CHEAT_HUNTER
-- timeout-mod - ROLE_TIMEOUT_MOD
-- puzzle-curator - ROLE_PUZZLE_CURATOR
-- api-hog - ROLE_API_HOG   (this guy is useful for api testing, both server and clients)
+- hunter - ROLE_CHEAT_HUNTER
+- puzzler - ROLE_PUZZLE_CURATOR
+- api - ROLE_API_HOG   (this guy is useful for api testing, both server and clients)
+- coach - ROLE_COACH
+- teacher - ROLE_TEACHER
 - troll - marked as troll
+- rankban - marked as rankban
+- reportban - marked as reportban
+- boost - marked as boost
+- alt - marked as alt
 - bot - marked as bot
+- engine - marked as engine user
 - kid - they're just children, how could you checkmate children?
-- wide - 20 W's in visible username, WGM title, and a patron to test css formatting for extremely wide usernames.
-- and assorted others, student, coach, see spamdb/modules/user.py
+- wwwwwwwwwwwwwwwwwwww - 20 W's in visible username, WGM title, and a patron to test css formatting for extremely wide usernames.
 
 ## Normal users:
 
 The normal users have all the data.  This includes notifications, ratings, follows, game histories, activity, timelines, blogs, forums, teams, tournaments.  Their usernames can be found and customized in data/uids.txt.  Specify user/password to set individual passwords
-
-## Caveats:
-There are no indices for game or forum search yet.  This will be fixed never/soon.
