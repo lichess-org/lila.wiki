@@ -144,9 +144,9 @@ fu inject "foo"             // fu.map(_ => "foo") // replaces the result
 
 ```scala
 fu >> otherFu               // fu.flatMap(_ => otherFu) // sequence without using first result
-fu >>- effect               // fu andThen { case _ => effect } // run a side effect after completion
+fu andDo effect               // fu andThen { case _ => effect } // run a side effect after completion
 
-fu1 >> fu2 >>- effect1 >>- effect2 // sequences f1 and f2, then runs effect1 then effect2
+fu1 >> fu2 andDo effect1 andDo effect2 // sequences f1 and f2, then runs effect1 then effect2
 ```
 
 ```scala
