@@ -1,0 +1,1 @@
+Always open hyperlinks in ~~the same~~ a new tab.
