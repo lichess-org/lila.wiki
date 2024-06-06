@@ -66,7 +66,7 @@ sbt run -Dcsrf.origin=http://localhost:9663
 
 Run `pnpm add-hooks` to configure the lila git workspace to format staged files with prettier prior to every commit. You may also install a prettier plugin in your code editor to format on save. All source files with the `ts`, `js`, or `json` extensions must be prettified.
 
-Watch client typescript and scss code automatically using `ui/build -r`. Changes you make to source files will be detected, compiled, and available in your browser after a [hard refresh](https://www.google.com/search?q=hard+refresh).  You may also disable caching in your browser's dev tools network tab so that ordinary page reloads will pick up changes.
+Watch client typescript and scss code automatically using `ui/build -r`. Changes you make to source files will be detected, compiled, and available in your browser after a refresh.
 
 ### Recommended: Seed database
 You can use https://github.com/lichess-org/lila-db-seed to seed your local database with dummy data.
