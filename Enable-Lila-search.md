@@ -6,10 +6,8 @@
   ```
   git clone https://github.com/lichess-org/lila-search
   cd lila-search
-  sbt stage
-  ./target/universal/stage/bin/lila-search
+  sbt app/run
   ```
-  `sbt run` does not work for lila-search at press time but you can use stage build.  Maybe this will be fixed.
 
 * Add the following line to `lila/conf/application.conf`:
   ```
