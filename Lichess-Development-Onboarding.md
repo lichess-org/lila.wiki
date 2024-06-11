@@ -98,7 +98,7 @@ cargo run -- --endpoint http://localhost:9663/fishnet/
 
 ### Optional: Setup "Play with the computer"
 
-lila-fishnet enables playing vs Stockfish (not needed for analysis):
+[lila-fishnet](https://github.com/lichess-org/lila-fishnet) enables playing vs Stockfish (not needed for analysis):
 
 ```sh
 git clone https://github.com/lichess-org/lila-fishnet.git
