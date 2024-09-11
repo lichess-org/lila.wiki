@@ -30,7 +30,7 @@ The content of those `.xml` files are automatically uploaded to [crowdin.com/pro
 
 ## Using translations in Scala
 
-There's a Scala equivalent for every translation key defined in [`modules/i18n/src/main/I18nKeys.scala`](https://github.com/ornicar/lila/tree/master/modules/i18n/src/main/I18nKeys.scala). This file can be generated automatically from the source `.xml` files by running [`bin/trans-dump`](https://github.com/lichess-org/lila/blob/master/bin/trans-dump).
+There's a Scala equivalent for every translation key defined in [`modules/i18n/src/main/I18nKeys.scala`](https://github.com/ornicar/lila/tree/master/modules/i18n/src/main/I18nKeys.scala). This file can be generated automatically from the source `.xml` files by running [`pnpm run trans-dump`](https://github.com/lichess-org/lila/blob/master/bin/trans-dump.ts).
 
 It defines an `I18nKeys` object with values for each translation key:
 
