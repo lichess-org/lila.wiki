@@ -177,7 +177,7 @@ You can find a fully-fledged environment setup using docker in the repo [lichess
   [ERROR] p.c.s.n.PlayDefaultUpstreamHandler Cannot invoke the action
   java.lang.ArrayIndexOutOfBoundsException: 101
   ```
-  Check `mongo --version`, and that is satisfies the requirement at the top of this page.
+  Check `mongo --version`, and that it satisfies the requirement at the top of this page.
 
 * ```
   java.util.concurrent.TimeoutException: Future timed out after [5 seconds]
@@ -205,3 +205,7 @@ You can find a fully-fledged environment setup using docker in the repo [lichess
 * `sbt` prints `Killed` and exits
 
   Most likely there was not enough free RAM to compile lila.
+
+* Metals for VSCode not activating semantic features
+
+  Try `Metals: Run doctor` through the command palette. If there is no obvious error, ensure that under Metals's extension settings, Java Home and Java Version are correctly set (JDK >= 21 for lila). Other language server extensions can interfere unexpectedly with Metals, so it may also be worth disabling all extensions.
