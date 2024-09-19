@@ -8,7 +8,7 @@ Both are a great way to get started working on nearly every lichess service. You
 
 ## Alright then
 
-The following instructions outline how to set up your development environment for bare metal development on Linux. For Windows, [click here](Lichess-Development-Onboarding-(Windows)) or for Mac, [click here](Lichess-Development-Onboarding-(macOS)). A working knowledge of your platform (including basic command line tools) is assumed. 
+The following instructions outline how to set up a bare metal development environment on Linux. For Windows, [click here](Lichess-Development-Onboarding-(Windows)) or for Mac, [click here](Lichess-Development-Onboarding-(macOS)). A working knowledge of your platform (including basic command line tools) is assumed. 
 
 ## Getting Help
 
