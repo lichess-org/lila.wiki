@@ -1,8 +1,14 @@
-The following instructions outline how to set up your development environment for starting development on Lichess. The instructions are aimed to be agnostic of the platform the stack is installed on, so a working knowledge of the specifics of your GNU/Linux distribution or other such Unix-based operating system is assumed. 
+## Are you sure about this?
 
-You can [set up the environment on a Windows machine](Lichess-Development-Onboarding-(Windows)) or on [macOS](Lichess-Development-Onboarding-(macOS)).
+Before going further, be aware there is a full environment setup using docker in the repo [lichess.org/lila-docker](https://github.com/lichess-org/lila-docker).
 
 You can also try Lichess development with a [web-based VSCode via GitPod](https://github.com/lichess-org/lila-gitpod) (or connect your local VSCode to a GitPod). Just one click and you're ready to code!
+
+Both are a great way to get started working on nearly every lichess service. You can then revisit this page as a reference if you want to get your hands dirty and find out what the little docker elves are doing inside their containers.
+
+## Alright then
+
+The following instructions outline how to set up your development environment for bare metal development on Linux. For Windows, [click here](Lichess-Development-Onboarding-(Windows)) or for Mac, [click here](Lichess-Development-Onboarding-(macOS)). A working knowledge of your platform (including basic command line tools) is assumed. 
 
 ## Getting Help
 
@@ -15,18 +21,18 @@ You may also find answers to other development-related questions in the [GitHub 
 Before beginning, please make sure you have the following tools installed, using your favorite package manager to install them where applicable.
 
 ### Hardware 
-* At least 4 GB of RAM
+* At least 8 GB of RAM
 * A CPU with 64-bit architecture.
 
 ### Tools and dependency managers
 * `git`
 * `java` (JDK >= 21, type `java --version` to see if you need to update or use [jenv](https://github.com/jenv/jenv) if you need multiple jdk versions)
 * `cs` (cs >= 2, [installing coursier](https://get-coursier.io/docs/cli-installation) will provide sbt as well)
-* `node` (node >= 20, [install via NVM preferred](https://github.com/nvm-sh/nvm#installing-and-updating)) or ([install node only](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions))
-* `pnpm` (pnpm 9+, type `npm i -g pnpm` after installing node) or (see the [pnpm homepage](https://pnpm.io/installation))
+* `node` (node >= 22, [install via NVM preferred](https://github.com/nvm-sh/nvm#installing-and-updating)) or ([install node only](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions))
+* `pnpm` (use `corepack enable` from the main repo directory after cloning) and (see the [pnpm homepage](https://pnpm.io/installation) if you'd like to install globally)
 
 ### Running infrastructure
-* `mongodb` (7 >= mongo >= 4.2, [instructions](https://docs.mongodb.com/manual/administration/install-on-linux/), [WSL2](https://stackoverflow.com/questions/62495999/installing-mongodb-in-wsl))
+* `mongodb` (4.2 <= mongo <= 7.x, [instructions](https://docs.mongodb.com/manual/administration/install-on-linux/), [WSL2](https://stackoverflow.com/questions/62495999/installing-mongodb-in-wsl))
   * For WSL2, you might want to manually create the default `/data/db` directory and give ownership permissions to your user (``sudo chown -R `id -un` /data/db``). If `sudo service mongod start` does not work, you may want to open a terminal and run `mongod` as super-user.
 * `redis` 
 
@@ -39,6 +45,7 @@ Alternatively, if you have setup docker on your machine, [click here](#Docker) f
 ```sh
 git clone --recursive https://github.com/lichess-org/lila.git
 cd lila
+corepack enable # installs the right version of pnpm, the client package manager
 mongosh lichess < bin/mongodb/indexes.js # creates database indexes
 # or `mongosh mongodb://localhost:27017/lichess < lila/bin/mongodb/indexes.js` if you use docker
 ui/build # builds client. -h for help
@@ -64,26 +71,18 @@ sbt run -Dcsrf.origin=http://localhost:9663
 
 ### UI dev tip
 
-Run `pnpm add-hooks` to configure the lila git workspace to format staged files with prettier prior to every commit. You may also install a prettier plugin in your code editor to format on save. All source files with the `ts`, `js`, or `json` extensions must be prettified.
+Run `pnpm add-hooks` to configure the lila git workspace to format staged files with prettier/esling prior to every commit. All source files with the `ts`, `js`, or `json` extensions must pass lint.
 
 Watch client typescript and scss code automatically using `ui/build -r`. Changes you make to source files will be detected, compiled, and available in your browser after a refresh.
 
 ### Recommended: Seed database
-You can use https://github.com/lichess-org/lila-db-seed to seed your local database with dummy data.
+You can use https://github.com/lichess-org/lila-db-seed to seed your local database with dummy data. [use the `spamdb.py` script to populate your database](Lichess-Development---customizing-your-db) (requires python 3.9+).
 ```
 git clone https://github.com/lichess-org/lila-db-seed
-```
 
-For users, games, puzzles, teams, forums, blogs, game histories, timelines, activity, and more - [use the `spamdb.py` script to populate your database](Lichess-Development---customizing-your-db) (requires python 3.9+).
-```
-pip3 install pymongo
-python3 lila-db-seed/spamdb/spamdb.py --help
-```
-
-Or, you may install game & puzzle data only:
-```
 cd lila-db-seed
-mongorestore dump
+
+python3 spamdb/spamdb.py --help
 ```
 
 ### Optional: Setup Stockfish analysis
@@ -131,7 +130,7 @@ These repositories use [scalafmt](https://scalameta.org/scalafmt/) for Scala and
 
 Please [install scalafmt for your editor](https://scalameta.org/scalafmt/docs/installation.html), or run `scalafmtAll` in the sbt console before submitting code.
 
-Likewise, pick a plugin for prettier ([coc-prettier](https://github.com/neoclide/coc-prettier) is good for nvim), or type `pnpm format` in the project root.
+Likewise, pick a plugin for eslint and/or prettier ([coc-prettier](https://github.com/neoclide/coc-prettier) is good for nvim), or type `pnpm format` in the project root.
 
 ## Contributing
 
@@ -159,10 +158,6 @@ A couple git configs that might ease your git workflow:
 [![image](https://i.ytimg.com/vi/imuo-d5vGS8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDGgeXN_0t00p0d05qrX8uEDg8SFA)](https://www.youtube.com/watch?v=imuo-d5vGS8)
 
 [![https://www.youtube.com/watch?v=AejdHlL902w](https://img.youtube.com/vi/AejdHlL902w/0.jpg)](https://www.youtube.com/watch?v=AejdHlL902w&list=PLe5ZNOR8Ttm1LlBRmmnccZkQa7XH1K0rK)
-
-## Docker
-
-You can find a fully-fledged environment setup using docker in the repo [lichess.org/lila-docker](https://github.com/lichess-org/lila-docker).
 
 ## Troubleshooting
 
