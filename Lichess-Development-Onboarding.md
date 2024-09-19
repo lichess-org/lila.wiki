@@ -2,7 +2,7 @@
 
 Before going further, be aware there is a full environment setup using docker in the repo [lichess.org/lila-docker](https://github.com/lichess-org/lila-docker).
 
-You can also try Lichess development with a [web-based VSCode via GitPod](https://github.com/lichess-org/lila-gitpod) (or connect your local VSCode to a GitPod). Just one click and you're ready to code!
+You can also try a [web-based VSCode via GitPod](https://github.com/lichess-org/lila-gitpod) (or connect your local VSCode to a GitPod). Just one click and you're ready to code!
 
 Both are a great way to get started working on nearly every lichess service. You can then revisit this page as a reference if you want to get your hands dirty and find out what the little docker elves are doing inside their containers.
 
