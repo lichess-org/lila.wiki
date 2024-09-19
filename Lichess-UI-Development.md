@@ -8,15 +8,13 @@ Building the client involves [**`tsc`**](https://www.typescriptlang.org/docs/han
 
 ## Using ui/build
 
-You probably won't have to interface with `dart-sass` or `esbuild` directly.  The `ui/build` tool does it for you.
+You probably won't have to interface with `tsc`, `dart-sass`, or `esbuild` directly.  The `ui/build` tool does it for you.
 
-`ui/build --help` is enough to get most people started. The source code [can be found here](https://github.com/lichess-org/lila/tree/master/ui/.build).  It uses custom objects in the `package.json` files in each module to determine how to generate assets.
+`ui/build --help` is enough to get most people started. The source code [can be found here](https://github.com/lichess-org/lila/tree/master/ui/.build).  It looks for a `package.json` file for each top level package in the `ui` folder to determine how to generate assets.
 
-See the `lichess` object defined in [`ui/site/package.json`](https://github.com/lichess-org/lila/blob/master/ui/site/package.json) for the most comprehensive example.  Each element in that `bundles` -> `esm` object identifies a source typescript (relative to the `package.json`) and a destination basename (relative to `<lila>/public/compiled`) that `esbuild` will use to generate javascript assets for client download.
+Within each `package.json`, a custom `lichess` object defines `ui/build` defines asset transforms including bundling. You can see an example in [`ui/site/package.json`](https://github.com/lichess-org/lila/blob/master/ui/site/package.json).
 
-`ui/build` will reconcile all `node_modules` with the `pnpm` package store according to parsed `package.json`s each time it is invoked.  This behavior can be suppressed with the `-n` or `--no-install` argument:
-
-`ui/build --no-install`
+`ui/build` will handle `node_modules` folder reconciliation with `pnpm` each time it is run. This behavior can be suppressed with the `-n` or `--no-install` argument.
 
 ## Customizing linked pnpm modules
 
