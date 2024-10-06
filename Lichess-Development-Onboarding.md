@@ -28,7 +28,7 @@ Before beginning, please make sure you have the following tools installed, using
 * `git`
 * `java` (JDK >= 21, type `java --version` to see if you need to update or use [jenv](https://github.com/jenv/jenv) if you need multiple jdk versions)
 * `cs` (cs >= 2, [installing coursier](https://get-coursier.io/docs/cli-installation) will provide sbt as well)
-* `node` (node >= 22, [install via NVM preferred](https://github.com/nvm-sh/nvm#installing-and-updating)) or ([install node only](https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions))
+* `node` (node >= 22.6, [userland install via NVM highly recommended!](https://github.com/nvm-sh/nvm#installing-and-updating))
 * `pnpm` (use `corepack enable` from the main repo directory after cloning) and (see the [pnpm homepage](https://pnpm.io/installation) if you'd like to install globally)
 
 ### Running infrastructure
