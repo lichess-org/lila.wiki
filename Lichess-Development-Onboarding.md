@@ -73,7 +73,7 @@ sbt run -Dcsrf.origin=http://localhost:9663
 
 Run `pnpm add-hooks` to configure the lila git workspace to format staged files with prettier/esling prior to every commit. All source files with the `ts`, `js`, or `json` extensions must pass lint.
 
-Watch client typescript and scss code automatically using `ui/build -r`. Changes you make to source files will be detected, compiled, and available in your browser after a refresh.
+Watch client typescript and scss code automatically using `ui/build -w`. Changes you make to source files will be detected, compiled, and available in your browser after a refresh.
 
 ### Recommended: Seed database
 You can use https://github.com/lichess-org/lila-db-seed to seed your local database with dummy data. [use the `spamdb.py` script to populate your database](Lichess-Development---customizing-your-db) (requires python 3.9+).
