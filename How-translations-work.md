@@ -30,36 +30,35 @@ The content of those `.xml` files are automatically uploaded to [crowdin.com/pro
 
 ## Using translations in Scala
 
-There's a Scala equivalent for every translation key defined in [`modules/i18n/src/main/I18nKeys.scala`](https://github.com/ornicar/lila/tree/master/modules/i18n/src/main/I18nKeys.scala). This file can be generated automatically from the source `.xml` files by running [`pnpm run trans-dump`](https://github.com/lichess-org/lila/blob/master/bin/trans-dump.ts).
+There's a Scala equivalent for every translation key defined in [`modules/corei18n/src/main/key.scala`](https://github.com/ornicar/lila/tree/master/modules/corei18n/src/main/key.scala). This file can be generated automatically from the source `.xml` files by running [`pnpm run trans-dump`](https://github.com/lichess-org/lila/blob/master/bin/trans-dump.ts).
 
 It defines an `I18nKeys` object with values for each translation key:
 
 ```scala
-object I18nKeys {
-    val `playWithAFriend` = new I18nKey("playWithAFriend")
+object I18nKeys:
+    val `someSiteKey`: I18nKey = "someSiteKey"
     // ...
-
-    object swiss {
-        val `swissTournaments` = new I18nKey("swiss:swissTournaments")
+    object swiss:
+        val `swissTournaments`: I18nKey = "swiss:swissTournaments"
         // ...
     }
 }
 ```
 
-That object is generally imported with `import lila.i18n.{ I18nKeys => trans }` so that keys can be accessed as `trans.theKey` for values from `site.xml`. Other areas need to be specified, e.g. `trans.swiss.theKey` for `swiss.xml`, etc.
+That object can be imported with `import lila.core.i18n.I18nKey as trans` so that keys can be accessed as `trans.someSiteKey` for values from `site.xml`. Other areas need to be specified, e.g. `trans.swiss.swissTournaments` for `swiss.xml`, etc.
 
-Each key is an instance of `I18nKey` defined in [`modules/i18n/src/main/I18nKey.scala`](https://github.com/ornicar/lila/tree/master/modules/i18n/src/main/I18nKey.scala) which defines everything that can be done with them:
+[`modules/corei18n/src/main/key.scala`](https://github.com/ornicar/lila/tree/master/modules/corei18n/src/main/key.scala) defines these extension methods which can operate on the keys:
 
 ```scala
-final class I18nKey(val key: String) {
-  def apply(args: Any*)(implicit lang: Lang): RawFrag = // ...
-  def plural(count: Count, args: Any*)(implicit lang: Lang): RawFrag = // ...
-  def pluralSame(count: Int)(implicit lang: Lang): RawFrag = plural(count, count)
+object I18nKey:
+  // ...
+  def txt(args: Any*)(using trans: Translate): String = // ...
+  def pluralTxt(count: Count, args: Any*)(using trans: Translate): String = // ...
+  def pluralSameTxt(count: Long)(using trans: Translate): String = pluralTxt(count, count)
+  def apply(args: Matchable*)(using trans: Translate): RawFrag = // ...
+  def plural(count: Count, args: Matchable*)(using trans: Translate): RawFrag = // ...
+  def pluralSame(count: Int)(using trans: Translate): RawFrag = plural(count, count)
 
-  def txt(args: Any*)(implicit lang: Lang): String = // ...
-  def pluralTxt(count: Count, args: Any*)(implicit lang: Lang): String = // ...
-  def pluralSameTxt(count: Int)(implicit lang: Lang): String = pluralTxt(count, count)
-}
 ```
 
 There are three different functions, each in two versions, one producing a fragment, i.e. for use in scalatags when generating HTML, and another producing a `String`.
@@ -70,62 +69,20 @@ There are three different functions, each in two versions, one producing a fragm
 
 And then there are the three `String` version equivalents `trans.theKey.txt`, `trans.theKey.pluralTxt` and `trans.theKey.pluralSameTxt`.
 
-### What is `implicit Lang`?
+### What is `using Lang`?
 
-All these functions have an implicit `Lang` parameter that specifies the target language to translate to when they are called. This parameter can be automatically extracted from an implicit `Context` in scope. Generally, that means adding additional `(implicit ctx: Context)` or `(implicit lang: Lang)` argument lists to all functions calling one of the translation functions, all the way up the call stack until the controller endpoints which will have an explicit `Context` available.
+All these functions have an implicit `Lang` parameter that specifies the target language to translate to when they are called. This parameter can be automatically extracted from an implicit `Context` in scope. Generally, that means adding additional `(using ctx: Context)` or `(using lang: Lang)` argument lists to all functions calling one of the translation functions, all the way up the call stack until the controller endpoints which will have an explicit `Context` available.
 
 ## Using translations in JavaScript
 
-For JS, the Scala code generally passes a JSON object with `{ transKey: value }` down to the JS controller for each page. Often, a list of keys to send down is defined in `app/views/<area>/bits.scala` which is then converted to JSON using the `i18nJsObject` function brought into scope by an `import lila.app.templating.Environment._` (and originating in [`app\templating\I18hHelper.scala`](https://github.com/ornicar/lila/blob/master/app/templating/I18hHelper.scala)).
+Translation xmls are compiled into javascript assets by ui/build. The loading page includes those assets using script tags that are injected by [`modules/web/src/main/layout.scala`](https://github.com/lichess-org/lila/blob/master/modules/web/src/main/ui/layout.scala) and [`app/views/base/page.scala`](https://github.com/lichess-org/lila/blob/master/app/views/base/page.scala). Any non-embed page will get access to `site.xml`, `timeago.xml`, and `preferences.xml` with no action required. The easiest way to pass additional translation modules to the client is with the i18n(...) helper method in [`modules/ui/src/main/Page.scala`](https://github.com/lichess-org/lila/blob/master/modules/ui/src/main/Page.scala).
 
-Here's an example from the swiss tournament pages: [`app/views/swiss.bits.scala`](https://github.com/ornicar/lila/blob/df603a006982f3cdbc0f655f12834922b6ec78dd/app/views/swiss/bits.scala#L84)
+Once the server includes the script tag, you may access the javascript keys & translations from the global `i18n` object. [`ui/@types/lichess/i18n.d.ts`](https://github.com/lichess-org/lila/blob/master/ui/%40types/lichess/i18n.d.ts) shows the shape of available functions. Here's some examples:
 
-```scala
-import lila.app.templating.Environment._
-import lila.i18n.{ I18nKeys => trans }
-
-// ...
-
-def jsI18n(implicit ctx: Context) = i18nJsObject(i18nKeys)
-
-private val i18nKeys = List(
-  trans.join,
-  trans.withdraw,
-  trans.youArePlaying,
-  // ...
-  trans.swiss.viewAllXRounds,
-  // ...
-).map(_.key)
+```
+  const translated = i18n.site.someString;
+  const pluralTranslation = i18n.site.somePlural(count);
+  const translatedAndFormatted = i18n.site.someFormatStringXY(xarg, yarg);
+  const asArray = i18n.site.someFormatStringXY.asArray(xarg, yarg);
 ```
 
-This object is passed to the call initializing the JS controller: [`app/views/swiss/show.scala`](https://github.com/ornicar/lila/blob/df603a006982f3cdbc0f655f12834922b6ec78dd/app/views/swiss/show.scala#L39)
-
-```scala
-embedJsUnsafeLoadThen(s"""LichessSwiss.start(${safeJsonValue(
-  Json.obj(
-    "data"   -> data,
-    "i18n"   -> bits.jsI18n,
-    // ...
-)})""")
-```
-
-The JS controller then uses this JSON object to construct a `Trans` object: [`ui/swiss/src/ctrl.ts`](https://github.com/ornicar/lila/blob/df603a006982f3cdbc0f655f12834922b6ec78dd/ui/swiss/src/ctrl.ts#L24)
-
-```js
-this.trans = lichess.trans(opts.i18n);
-```
-
-The `lichess.trans` function is defined in [`ui/site/src/component/trans.ts`](https://github.com/ornicar/lila/blob/df603a006982f3cdbc0f655f12834922b6ec78dd/ui/site/src/component/trans.ts#L23).
-
-### The `Trans` object
-
-The resulting `Trans` object provides similar functions as `I18nKey` in Scala:
-
-* `trans("theKey", 42, "abc")` will give the translation for "theKey" as a `string`, replacing placeholders with `42` and `"abc"`.
-* `trans.noarg("theKey")` is a fast-path for keys without placeholders
-* `trans.plural("theKey", 42, 42, "a", "b", "c")` is for plural forms and the same as `pluralTxt` in Scala
-  * The first argument is the translation key
-  * The second argument is the number used to decide the plural form
-  * The subsequent arguments are used as replacements for the placeholders
-* `trans.vdom("theKey", h("a", ...))` can be used when the placeholders are vdom nodes and returns a list of strings and nodes.
-* `trans.vdomPlural("theKey", 42, h("a", 42))` is the same for plural forms
