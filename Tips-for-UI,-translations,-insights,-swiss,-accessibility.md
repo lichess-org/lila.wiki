@@ -1,27 +1,18 @@
 # User interface
-The mithril or snabbdom UI modules are in `ui/`. Say we work on `ui/round`, the playing UI.
 
-Enable auto-recompile:
-
+Javascripts and CSS:
 ```
-cd ui/round
-yarn run dev --watch
+ui/build --help
 ```
-
-To enable auto-recompile for the .scss files:
-
-```
-cd ui
-yarn run gulp css
-```
+[See the source code](https://github.com/lichess-org/lila/tree/master/ui/.build)
 
 # Translations
 
 1. New translation keys are added in `translation/source/site.xml` in British English.
-1. Then regenerate translation keys for Scala: `pnpm run trans-dump`
-1. Do not touch `translations/dest/`. New translations from crowdin will automatically be applied here.
+2. Then regenerate translation keys for Scala: `pnpm run trans-dump`
+3. Also update translation typings and objects for Javascript: `ui/build`
 
-To make a new translation key available to the client JS, [add the key to the appropriate page's key list](https://github.com/lichess-org/lila/wiki/How-translations-work#using-translations-in-javascript).
+Do not touch `translations/dest/`. New translations from crowdin will automatically be applied here.
 
 If you need to add a new file to `translation/source` (for example to translate a completely new page), you also need to add the name of the file (without the extension):
 
@@ -57,6 +48,12 @@ mongorestore --db lichess-insight --collection insight insight.bson
 3. Register an account named `thibault`.
 4. Either play one rated game with it or hack [this function](https://github.com/ornicar/lila/blob/6048f3c4e223357ea99ed84ea4f0a82f251eb2fe/modules/insight/src/main/InsightApi.scala#L44).
 5. Access to `http://localhost:9663/insights/thibault/`
+
+# Using icons in source code
+
+```
+bin/gen/licon.py --help
+```
 
 # Font icon to SVG
 
