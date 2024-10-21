@@ -41,8 +41,6 @@ object I18nKeys:
     object swiss:
         val `swissTournaments`: I18nKey = "swiss:swissTournaments"
         // ...
-    }
-}
 ```
 
 That object can be imported with `import lila.core.i18n.I18nKey as trans` so that keys can be accessed as `trans.someSiteKey` for values from `site.xml`. Other areas need to be specified, e.g. `trans.swiss.swissTournaments` for `swiss.xml`, etc.
