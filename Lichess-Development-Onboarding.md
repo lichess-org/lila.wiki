@@ -46,6 +46,7 @@ Alternatively, if you have setup docker on your machine, [click here](#Docker) f
 git clone --recursive https://github.com/lichess-org/lila.git
 cd lila
 corepack enable # installs the right version of pnpm, the client package manager
+mongod # in a new terminal
 mongosh lichess < bin/mongodb/indexes.js # creates database indexes
 # or `mongosh mongodb://localhost:27017/lichess < lila/bin/mongodb/indexes.js` if you use docker
 ui/build # builds client. -h for help
