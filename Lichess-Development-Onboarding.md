@@ -55,7 +55,7 @@ ui/build # builds client. -h for help
 ```
 Once the console has booted, you will see a `lila>` prompt. Type `compile` and sit back. The full compilation takes 5 minutes on GitHub CI servers.
 
-When it's done,  type `run` to start the HTTP server.
+When it's done, type `run` to start the HTTP server, and make sure your system has around 8GB of RAM available.
 Then open http://127.0.0.1:9663 in your browser (or http://localhost:9663 if that doesn't work).
 
 > [Read more about the SBT console commands](https://www.playframework.com/documentation/2.8.x/PlayConsole).
