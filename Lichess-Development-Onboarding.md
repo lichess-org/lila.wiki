@@ -53,7 +53,7 @@ mongosh lichess < bin/mongodb/indexes.js # creates database indexes
 ui/build # builds client. -h for help, and -w to automatically compile new changes and see them when refreshing the browser.
 ./lila.sh # starts the SBT console
 ```
-Once the console has booted, you will see a `lila>` prompt. Type `compile` and sit back. The full compilation takes 5 minutes on GitHub CI servers.
+Once the console has booted, you will see a `lila>` prompt. Type `compile` and sit back. The full compilation takes 5 minutes on GitHub CI servers. You may have to run the command a few times, if your system incrementally compiles the project.
 
 When it's done, type `run` to start the HTTP server, and make sure your system has around 8GB of RAM available.
 Then open http://127.0.0.1:9663 in your browser (or http://localhost:9663 if that doesn't work).
