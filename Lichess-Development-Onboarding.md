@@ -46,6 +46,8 @@ Alternatively, if you have setup docker on your machine, [click here](#Docker) f
 git clone --recursive https://github.com/lichess-org/lila.git
 cd lila
 corepack enable # installs the right version of pnpm, the client package manager
+mongod # for this command and redis-server below, run them in separate terminals or as daemons
+redis-server
 mongosh lichess < bin/mongodb/indexes.js # creates database indexes
 # or `mongosh mongodb://localhost:27017/lichess < lila/bin/mongodb/indexes.js` if you use docker
 ui/build # builds client. -h for help
@@ -54,7 +56,7 @@ ui/build # builds client. -h for help
 Once the console has booted, you will see a `lila>` prompt. Type `compile` and sit back. The full compilation takes 5 minutes on GitHub CI servers.
 
 When it's done,  type `run` to start the HTTP server.
-Then open http://127.0.0.1:9663 in your browser.
+Then open http://127.0.0.1:9663 in your browser (or http://localhost:9663 if that doesn't work).
 
 > [Read more about the SBT console commands](https://www.playframework.com/documentation/2.8.x/PlayConsole).
 
