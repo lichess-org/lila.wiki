@@ -50,7 +50,7 @@ mongod # for this command and redis-server below, run them in separate terminals
 redis-server
 mongosh lichess < bin/mongodb/indexes.js # creates database indexes
 # or `mongosh mongodb://localhost:27017/lichess < lila/bin/mongodb/indexes.js` if you use docker
-ui/build # builds client. -h for help
+ui/build # builds client. -h for help, and -w to automatically compile new changes and see them when refreshing the browser.
 ./lila.sh # starts the SBT console
 ```
 Once the console has booted, you will see a `lila>` prompt. Type `compile` and sit back. The full compilation takes 5 minutes on GitHub CI servers.
