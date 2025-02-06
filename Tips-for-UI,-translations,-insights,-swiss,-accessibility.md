@@ -15,6 +15,8 @@ Read up on our [custom package.json properties](https://github.com/lichess-org/l
 
 Do not touch `translations/dest/`. New translations from crowdin will automatically be applied here.
 
+If an existing translation source needs more than a grammar fix, you should create a new key for your string. This lets crowdin know that new translations are needed.
+
 If you need to add a new file to `translation/source` (for example to translate a completely new page), you also need to add the name of the file (without the extension):
 
 In `bin/trans-dump.ts`:
