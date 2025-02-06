@@ -9,20 +9,21 @@ Read up on our [custom package.json properties](https://github.com/lichess-org/l
 
 # Translations
 
-1. New translation keys are added in `translation/source/site.xml` in British English.
+Workflow:
+
+1. Add new new translation keys to `translation/source/site.xml` in British English.
 2. Then regenerate translation keys for Scala: `pnpm run trans-dump`
 3. Also update translation typings and objects for Javascript: `ui/build`
 
-Do not touch `translations/dest/`. New translations from crowdin will automatically be applied here.
+Do not touch `translations/dest/`. New translations will automatically be applied to this directory from the [Lichess project on Crowdin](https://crowdin.com/project/lichess).
 
-If an existing translation source needs more than a grammar fix, you should create a new key for your string. This lets crowdin know that new translations are needed.
+If an existing translation source needs more than a grammar fix, you should create a new key for your string. This lets Crowdin know that new translations are needed.
 
-If you need to add a new file to `translation/source` (for example to translate a completely new page), you also need to add the name of the file (without the extension):
+If you need to add a new file to `translation/source/` (for example to translate a completely new page), you also need to add the name of the file (without the extension):
 
-In `bin/trans-dump.ts`:
+* In `bin/trans-dump.ts`:
 [here](https://github.com/lichess-org/lila/blob/8d62485d75652c85a9bb748ce8d9957018954fa1/bin/trans-dump.ts#L36)
-
-In `/build.sbt`:
+* In `/build.sbt`:
 [here](https://github.com/ornicar/lila/blob/3b38ffdbbedc2730746becbb4a4f076ddfb5274c/build.sbt#L79)
 
 For an in-depth explanation of how the whole translation system works, see [How translations work](How-translations-work).
