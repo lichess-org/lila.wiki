@@ -26,7 +26,7 @@ There are also `plurals` elements for phrases that need to change depending on t
 </plurals>
 ```
 
-You may provide context to crowdin translators with a comment attribute on a \<string> element. These attributes are not supported on the \<plurals> element.
+You may provide context to Crowdin translators with a `comment` attribute on a `<string>` element. These attributes are not supported on the `<plurals>` element.
 
 The content of `translation/source/*.xml` files are automatically uploaded to [crowdin.com/project/lichess](http://crowdin.com/project/lichess) where volunteers translate them. Their work is regularly merged back into github in "New Crowdin updates" PRs, resulting in updated [`translation/dest/*/<lang-code>.xml`](https://github.com/ornicar/lila/tree/master/translation/dest) files.
 
