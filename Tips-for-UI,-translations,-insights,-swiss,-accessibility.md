@@ -4,7 +4,8 @@ Javascripts and CSS:
 ```
 ui/build --help
 ```
-[See the source code](https://github.com/lichess-org/lila/tree/master/ui/.build)
+
+Read up on our [custom package.json properties](https://github.com/lichess-org/lila/tree/master/ui#about-packages) to learn how assets are built and linked.
 
 # Translations
 
