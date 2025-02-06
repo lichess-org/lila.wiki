@@ -10,7 +10,7 @@ Each phrase has a key/name and the original text in British English, e.g.
 <string name="playWithAFriend">Play with a friend</string>
 ```
 
-They can have placeholders marked by `%s`. These can be replaced by something, i.e. the number of games or a separate translated string that needs to be formatted differently or be a clickable link. `%1$s`, `%2$s`, etc. can be used for multiple placeholders.
+They can have placeholders marked by `%s`. These can be replaced by something, i.e. the number of games or a clickable link. `%1$s`, `%2$s`, etc. can be used for multiple placeholders.
 
 ```xml
 <string name="xStartedStreaming">%s started streaming</string>
@@ -26,7 +26,9 @@ There are also `plurals` elements for phrases that need to change depending on t
 </plurals>
 ```
 
-The content of those `.xml` files are automatically uploaded to [crowdin.com/project/lichess](http://crowdin.com/project/lichess) where volunteers translate them. The resulting translations are again automatically downloaded and regularly merged in PRs named "New Crowdin updates", resulting in another batch of `.xml` files in [`translation/dest/<area>/<lang-code>.xml`](https://github.com/ornicar/lila/tree/master/translation/dest) where `<area>` is the `faq`, `site`, etc. from above.
+You may provide context to crowdin translators with a comment attribute on a \<string> element. These attributes are not supported on the \<plurals> element.
+
+The content of `translation/source/*.xml` files are automatically uploaded to [crowdin.com/project/lichess](http://crowdin.com/project/lichess) where volunteers translate them. Their work is regularly merged back into github in "New Crowdin updates" PRs, resulting in updated [`translation/dest/*/<lang-code>.xml`](https://github.com/ornicar/lila/tree/master/translation/dest) files.
 
 ## Using translations in Scala
 
