@@ -14,7 +14,7 @@ lila makes little use of object orientation and particularly inheritance, but:
   - in atomic structures like java's `AtomicReference` or `ConcurrentHashMap`.
 - Strong typing is preferred. For instance, `FiniteDuration` is better than `Int`,
   and `case class Name(value: String)` is better than `String`.
-  The more the value is used in the code, and the more useful it is to type it correctly.
+  The more the value is used in the code, the more useful it is to type it correctly.
   This rule is actually loosely respected in lila, but that's the direction we're going to.
 
 ## Weird shit you will only see in lila
