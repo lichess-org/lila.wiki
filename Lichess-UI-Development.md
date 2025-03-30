@@ -8,13 +8,11 @@ Building the client involves [**`tsc`**](https://www.typescriptlang.org/docs/han
 
 ## Using ui/build
 
-You probably won't have to interface with `tsc`, `dart-sass`, or `esbuild` directly.  The `ui/build` tool does it for you.
+Client assets are built with a node application wrapped in a bash script (ui/build). The node application manages `tsc`, `dart-sass`, `esbuild`, and (mostly) `pnpm` under the hood so you don't have to. The source code [can be found here](https://github.com/lichess-org/lila/tree/master/ui/.build).
 
-`ui/build --help` is enough to get most people started. The source code [can be found here](https://github.com/lichess-org/lila/tree/master/ui/.build).  It looks for a `package.json` file for each top level package in the `ui` folder to determine how to generate assets.
+`ui/build --help` lists the arguments.
 
-Within each `package.json`, a custom `lichess` object defines `ui/build` defines asset transforms including bundling. You can see an example in [`ui/site/package.json`](https://github.com/lichess-org/lila/blob/master/ui/site/package.json).
-
-`ui/build` will handle `node_modules` folder reconciliation with `pnpm` each time it is run. This behavior can be suppressed with the `-n` or `--no-install` argument.
+It acts on the `package.json` file for each top level package in the `ui` folder to generate assets. This process is fully documented by the [README.md in the ui sources folder](https://github.com/lichess-org/lila/blob/master/ui/README.md).
 
 ## Customizing linked pnpm modules
 
@@ -30,11 +28,7 @@ pnpm link ../../../pgn-viewer # relative path to your local package
 ```
 ### IMPORTANT
 
-Notice that `pnpm link `actually modifies the `pnpm-lock.yaml` file in lila root.  You don't want to check that modification into git.  Therefore:
-
-`git restore <lila-root>/pnpm-lock.yaml`
-
-When you're done with your local package changes.  Afterwards, `pnpm` & `ui/build` will use the `npm` registry version again.
+Notice that `pnpm link `actually modifies the `pnpm-lock.yaml` file in lila root.  You don't want to check that modification into git.
 
 ## Here are some useful links:
 
