@@ -32,7 +32,7 @@ The content of `translation/source/*.xml` files are automatically uploaded to [c
 
 ## Using translations in Scala
 
-There's a Scala equivalent for every translation key defined in [`modules/corei18n/src/main/key.scala`](https://github.com/ornicar/lila/tree/master/modules/corei18n/src/main/key.scala). This file can be generated automatically from the source `.xml` files by running [`pnpm run trans-dump`](https://github.com/lichess-org/lila/blob/master/bin/trans-dump.ts).
+There's a Scala equivalent for every translation key defined in [`modules/corei18n/src/main/key.scala`](https://github.com/ornicar/lila/tree/master/modules/corei18n/src/main/key.scala). This file can be generated automatically from the source `.xml` files by running [`pnpm run i18n-file-gen`](https://github.com/lichess-org/lila/blob/master/bin/i18n-file-gen.ts).
 
 It defines an `I18nKeys` object with values for each translation key:
 
