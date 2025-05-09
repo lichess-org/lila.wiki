@@ -2,7 +2,7 @@ See also: [Working on translations](https://github.com/lichess-org/lila/wiki/Tip
 
 ## Basics
 
-Everything starts with the various `.xml` files in [`translation/source`](https://github.com/ornicar/lila/tree/master/translation/source). They define all the individual phrases that can be translated. Each file contains phrases for a certain concept or part of Lichess, e.g. `swiss.xml` for swiss tournaments, `faq.xml` for the FAQ, etc. `site.xml` is the main file that contains all site-wide phrases and everything that doesn't fit anywhere else.
+Everything starts with the various `.xml` files in [`translation/source`](https://github.com/lichess-org/lila/tree/master/translation/source). They define all the individual phrases that can be translated. Each file contains phrases for a certain concept or part of Lichess, e.g. `swiss.xml` for swiss tournaments, `faq.xml` for the FAQ, etc. `site.xml` is the main file that contains all site-wide phrases and everything that doesn't fit anywhere else.
 
 Each phrase has a key/name and the original text in British English, e.g.
 
@@ -28,11 +28,11 @@ There are also `plurals` elements for phrases that need to change depending on t
 
 You may provide context to Crowdin translators with a `comment` attribute on a `<string>` element. These attributes are not supported on the `<plurals>` element.
 
-The content of `translation/source/*.xml` files are automatically uploaded to [crowdin.com/project/lichess](http://crowdin.com/project/lichess) where volunteers translate them. Their work is regularly merged back into github in "New Crowdin updates" PRs, resulting in updated [`translation/dest/*/<lang-code>.xml`](https://github.com/ornicar/lila/tree/master/translation/dest) files.
+The content of `translation/source/*.xml` files are automatically uploaded to [crowdin.com/project/lichess](http://crowdin.com/project/lichess) where volunteers translate them. Their work is regularly merged back into github in "New Crowdin updates" PRs, resulting in updated [`translation/dest/*/<lang-code>.xml`](https://github.com/lichess-org/lila/tree/master/translation/dest) files.
 
 ## Using translations in Scala
 
-There's a Scala equivalent for every translation key defined in [`modules/corei18n/src/main/key.scala`](https://github.com/ornicar/lila/tree/master/modules/corei18n/src/main/key.scala). This file can be generated automatically from the source `.xml` files by running [`pnpm run i18n-file-gen`](https://github.com/lichess-org/lila/blob/master/bin/i18n-file-gen.ts).
+There's a Scala equivalent for every translation key defined in [`modules/coreI18n/src/main/key.scala`](https://github.com/lichess-org/lila/tree/master/modules/coreI18n/src/main/key.scala). This file can be generated automatically from the source `.xml` files by running [`pnpm run i18n-file-gen`](https://github.com/lichess-org/lila/blob/master/bin/i18n-file-gen.ts).
 
 It defines an `I18nKeys` object with values for each translation key:
 
@@ -47,7 +47,7 @@ object I18nKeys:
 
 That object can be imported with `import lila.core.i18n.I18nKey as trans` so that keys can be accessed as `trans.someSiteKey` for values from `site.xml`. Other areas need to be specified, e.g. `trans.swiss.swissTournaments` for `swiss.xml`, etc.
 
-[`modules/corei18n/src/main/key.scala`](https://github.com/ornicar/lila/tree/master/modules/corei18n/src/main/key.scala) defines these extension methods which can operate on the keys:
+[`modules/coreI18n/src/main/key.scala`](https://github.com/lichess-org/lila/tree/master/modules/coreI18n/src/main/key.scala) defines these extension methods which can operate on the keys:
 
 ```scala
 object I18nKey:
