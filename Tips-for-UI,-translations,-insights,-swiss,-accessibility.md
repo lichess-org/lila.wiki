@@ -12,7 +12,7 @@ Read up on our [custom package.json properties](https://github.com/lichess-org/l
 Workflow:
 
 1. Add new new translation keys to `translation/source/site.xml` in British English.
-2. Then regenerate translation keys for Scala: `pnpm run trans-dump`
+2. Then regenerate translation keys for Scala: `pnpm run i18n-file-gen`
 3. Also update translation typings and objects for Javascript: `ui/build`
 
 Do not touch `translations/dest/`. New translations will automatically be applied to this directory from the [Lichess project on Crowdin](https://crowdin.com/project/lichess).
