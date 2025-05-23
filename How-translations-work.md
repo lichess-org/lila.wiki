@@ -79,10 +79,10 @@ Translation xmls are compiled into javascript assets by ui/build. The loading pa
 
 Once the server includes the script tag, you may access the javascript keys & translations from the global `i18n` object. [`ui/@types/lichess/i18n.d.ts`](https://github.com/lichess-org/lila/blob/master/ui/%40types/lichess/i18n.d.ts) shows the shape of available functions. Here's some examples:
 
-```
-  const translated = i18n.site.someString;
-  const pluralTranslation = i18n.site.somePlural(count);
-  const translatedAndFormatted = i18n.site.someFormatStringXY(xarg, yarg);
-  const asArray = i18n.site.someFormatStringXY.asArray(xarg, yarg);
+```js
+const translated = i18n.site.someString;
+const pluralTranslation = i18n.site.somePlural(count);
+const translatedAndFormatted = i18n.site.someFormatStringXY(xarg, yarg);
+const asArray = i18n.site.someFormatStringXY.asArray(xarg, yarg);
 ```
 
