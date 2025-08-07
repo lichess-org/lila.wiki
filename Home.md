@@ -16,7 +16,6 @@ If you see possible improvements to these pages, please be bold and edit.
 
 ## For moderators
 * [Username policy](Username-policy)
-* [Writing and publishing Lichess blog posts](Writing-and-publishing-Lichess-blog-posts)
 
 ## For email administrators
 * [Handling email address confirmation](Handling-email-address-confirmation)
@@ -25,9 +24,6 @@ If you see possible improvements to these pages, please be bold and edit.
 
 ## For social media administrators
 * [Social media accounts and guidelines](Social-media-accounts-and-guidelines)
-
-## For writers
-* [Write and publish Lichess blog posts](Writing-and-publishing-Lichess-blog-posts)
 
 ## For system administrators
 * [Private repository](https://github.com/lichess-org/sysadmin)
