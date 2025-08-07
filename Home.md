@@ -14,9 +14,6 @@ If you see possible improvements to these pages, please be bold and edit.
 * [Tips for UI, translations, insights, swiss, accessibility](Tips-for-UI,-translations,-insights,-swiss,-accessibility)
 * [How translations work](How-translations-work)
 
-## For moderators
-* [Username policy](Username-policy)
-
 ## For email administrators
 * [Handling email address confirmation](Handling-email-address-confirmation)
 * [Handling title verification requests](Handling-title-verification-requests)
