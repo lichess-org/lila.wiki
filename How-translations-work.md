@@ -32,6 +32,8 @@ The content of `translation/source/*.xml` files are automatically uploaded to [c
 
 ## Using translations in Scala
 
+If you start working on translation for a module which currently never supports translation, you should check `build.sbt` file, variable `i18n`, call for `I18n.serialize` method, argument `dbs`, that it contains name of your module. If it does not, you should add it.
+
 There's a Scala equivalent for every translation key defined in [`modules/coreI18n/src/main/key.scala`](https://github.com/lichess-org/lila/tree/master/modules/coreI18n/src/main/key.scala). This file can be generated automatically from the source `.xml` files by running [`pnpm run i18n-file-gen`](https://github.com/lichess-org/lila/blob/master/bin/i18n-file-gen.ts).
 
 It defines an `I18nKeys` object with values for each translation key:
