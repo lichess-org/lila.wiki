@@ -1,24 +1,10 @@
-## Are you sure about this?
-
-Before going further, be aware there is a full environment setup using docker in the repo [lichess.org/lila-docker](https://github.com/lichess-org/lila-docker).
-
-You can also try a [web-based VSCode via GitPod](https://github.com/lichess-org/lila-gitpod) (or connect your local VSCode to a GitPod). Just one click and you're ready to code!
-
-Both are a great way to get started working on nearly every lichess service. You can then revisit this page as a reference if you want to get your hands dirty and find out what the little docker elves are doing inside their containers.
-
-## Alright then
-
-The following instructions outline how to set up a bare metal development environment on Linux. For Windows, [click here](Lichess-Development-Onboarding-(Windows)) or for Mac, [click here](Lichess-Development-Onboarding-(macOS)). A working knowledge of your platform (including basic command line tools) is assumed. 
-
-## Getting Help
-
-If you get stuck during the installation process the most suitable place to seek help is the `#lichess-dev-onboarding` channel on Discord (https://discord.gg/lichess). The main developer of Lichess (thibault) can be found there as well as several people who have successfully installed the stack.
-
-You may also find answers to other development-related questions in the [GitHub Wiki](https://github.com/lichess-org/lila/wiki).
-
 ## Prerequisites
 
-Before beginning, please make sure you have the following tools installed, using your favorite package manager to install them where applicable.
+These instructions assume a Linux or macOS environment. A working knowledge of your shell and command line tools is assumed. 
+
+If you get stuck, the best place to seek help is the `#lichess-dev-onboarding` channel on Discord (https://discord.gg/lichess). You may also find answers to development-related questions in the [GitHub Wiki](https://github.com/lichess-org/lila/wiki).
+
+Please make sure you have the following tools installed, using your favorite package manager to install them where applicable.
 
 ### Hardware 
 * At least 8 GB of RAM
@@ -28,15 +14,13 @@ Before beginning, please make sure you have the following tools installed, using
 * `git`
 * `java` (JDK >= 21, type `java --version` to see if you need to update or use [jenv](https://github.com/jenv/jenv) if you need multiple jdk versions)
 * `cs` (cs >= 2, [installing coursier](https://get-coursier.io/docs/cli-installation) will provide sbt as well)
-* `node` (node >= 22.6, [install latest via NVM](https://github.com/nvm-sh/nvm#installing-and-updating))
+* `node` (node >= 24, [install latest via NVM](https://github.com/nvm-sh/nvm#installing-and-updating))
 * `pnpm` (use `corepack enable` from the main repo directory after cloning) and (see the [pnpm homepage](https://pnpm.io/installation) if you'd like to install globally)
 
 ### Running infrastructure
-* `mongodb` (4.2 <= mongo <= 7.x, [instructions](https://docs.mongodb.com/manual/administration/install-on-linux/), [WSL2](https://stackoverflow.com/questions/62495999/installing-mongodb-in-wsl))
+* `mongodb` (6 <= mongo <= 8.x, [instructions](https://docs.mongodb.com/manual/administration/install-on-linux/), [WSL2](https://stackoverflow.com/questions/62495999/installing-mongodb-in-wsl))
   * For WSL2, you might want to manually create the default `/data/db` directory and give ownership permissions to your user (``sudo chown -R `id -un` /data/db``). If `sudo service mongod start` does not work, you may want to open a terminal and run `mongod` as super-user.
 * `redis` 
-
-Alternatively, if you have setup docker on your machine, [click here](#Docker) for quick and powerful setup.
 
 ## Installation
 
