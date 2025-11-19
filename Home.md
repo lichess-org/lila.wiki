@@ -1,11 +1,11 @@
 # Welcome to the lila Wiki!
 lila = **li**chess in Sca**la**
 
-If you see possible improvements to these pages, please be bold and edit.
+If you see possible improvements to these pages, please be bold and edit (or report to [#lichess-dev-onboarding](https://discord.com/channels/280713822073913354/693123750845218836) if unsure).
 
 ## For developers
-* [Lichess Development on Gitpod](https://lichess-org.github.io/lila-gitpod/)
-* [Setting up a lila development environment on Linux](Lichess-Development-Onboarding)
+* [Lichess development on Gitpod](https://lichess-org.github.io/lila-gitpod/)
+* [Lichess development on Linux](Lichess-Development-Onboarding)
 * [Lilaisms - how lila uses Scala](Lilaisms)
 * [UI Development](Lichess-UI-Development)
 * [Spamdb - populate your db with users/forums/blogs/teams/etc](Lichess-Development---customizing-your-db)
