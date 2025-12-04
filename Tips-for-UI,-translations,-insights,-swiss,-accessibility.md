@@ -21,10 +21,9 @@ If an existing translation source needs more than a grammar fix, you should crea
 
 If you need to add a new file to `translation/source/` (for example to translate a completely new page), you also need to add the name of the file (without the extension):
 
-* In `bin/trans-dump.ts`:
-[here](https://github.com/lichess-org/lila/blob/8d62485d75652c85a9bb748ce8d9957018954fa1/bin/trans-dump.ts#L36)
 * In `/build.sbt`:
 [here](https://github.com/ornicar/lila/blob/3b38ffdbbedc2730746becbb4a4f076ddfb5274c/build.sbt#L79)
+* You also need to run `pnpm run i18n-file-gen` to generate scala i18n keys as well as `.ui/build` to generate typescript i18n file definitions
 
 For an in-depth explanation of how the whole translation system works, see [How translations work](How-translations-work).
 
