@@ -28,9 +28,10 @@ This guide uses the following software:
      3. Save the SVG 
 3. Convert SVG to PNG at a high size (this can be done from within Inkscape)
 4. Edit PNG using GIMP:
-    1. Using scale tool, 
-    2. Using scale tool, scale //down// to 22×16 px, again using 'Linear' interpolation, and Clipping set to 'Crop with aspect'
-    3. Go Image -> Canvas size and set to 24×24 px. Click 'Centre' on the flag
+    1. Using scale tool, scale down to 22×16 px, again using 'Linear' interpolation, and Clipping set to 'Crop with aspect'
+    2. Select Image -> Crop to content
+    3. Go Image -> Canvas size and set to 24×24 px. Click 'Centre' on the flag, and then 'Resize'
+    4. Save the PNG (using the 'Export' or 'Overwrite' functions under the _File_ menu)
 5. Get the 24 px shiny overlay from GoSquared: https://github.com/gosquared/flags/tree/master/src/overlays/normal
 6. Run `magick composite 24.png YOUR_FLAG_NAME.png FINAL_FLAG_NAME.png` to apply shiny overlay onto your flag
 7. Optimise the PNG Ran `oxipng -o max` on the final output to make it as small as possible.
