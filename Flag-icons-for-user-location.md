@@ -1,8 +1,10 @@
+## Finding the flags
+
 The list of locations a user can select from is available in `modules/user/src/main/Flags.scala` The 'flag code' corresponds to 24×24 px images of flags, all stored under `public/flags`.
 
 We use flags from [GoSquared's Flag Icon Set](https://github.com/gosquared/flags), in the _shiny_ style.
 
----
+## Adding new flags
 
 GoSquared's flag icon set has not been updated in many years. If you want to add a flag which follows this style, you can follow this reverse-engineered process for approximating GoSquared's style.
 
