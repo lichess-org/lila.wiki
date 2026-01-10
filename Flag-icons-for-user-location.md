@@ -1,6 +1,6 @@
 The list of locations a user can select from is available in `modules/user/src/main/Flags.scala` The 'flag code' corresponds to 24×24 px images of flags, all stored under `public/flags`.
 
-We use flags from [GoSquared's Flag Icon Set](https://github.com/gosquared/flags).
+We use flags from [GoSquared's Flag Icon Set](https://github.com/gosquared/flags), in the _shiny_ style.
 
 ---
 
@@ -10,10 +10,10 @@ GoSquared's flag icon set has not been updated in many years. If you want to add
 <summary>Pre-requisites</summary>
 This guide uses the following software:
 
-* Inkscape to edit SVG
-* GIMP to resize and edit PNG
-* ImageMagick to apply the overlay
-* oxipng to optimise the resulting PNG.
+* [Inkscape](https://inkscape.org/) to edit SVG
+* [GIMP](https://www.gimp.org/) to resize and edit PNG
+* [ImageMagick](https://imagemagick.org/) to apply the shiny overlay
+* [oxipng](https://github.com/oxipng/oxipng) to optimise the resulting PNG.
 
 </details>
 
@@ -29,10 +29,10 @@ This guide uses the following software:
 3. Convert SVG to PNG at a high size (this can be done from within Inkscape)
 4. Edit PNG using GIMP:
     1. Using scale tool, 
-    2. Using scale tool, scale //down// to 22x16 px, again using 'Linear' interpolation, and Clipping set to 'Crop with aspect'
-    3. Go Image -> Canvas size and set to 24x24 px. Click 'Centre' on the flag
-5. Get the 24 px shiny overlay from GoSquared https://github.com/gosquared/flags/tree/master/src/overlays/normal
-6. Ran `magick composite 24.png old_flag.png new_flag.png`
+    2. Using scale tool, scale //down// to 22×16 px, again using 'Linear' interpolation, and Clipping set to 'Crop with aspect'
+    3. Go Image -> Canvas size and set to 24×24 px. Click 'Centre' on the flag
+5. Get the 24 px shiny overlay from GoSquared: https://github.com/gosquared/flags/tree/master/src/overlays/normal
+6. Run `magick composite 24.png YOUR_FLAG_NAME.png FINAL_FLAG_NAME.png` to apply shiny overlay onto your flag
 7. Optimise the PNG Ran `oxipng -o max` on the final output to make it as small as possible.
 
 </details>
