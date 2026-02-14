@@ -8,7 +8,7 @@ Please make sure you have the following tools installed, using your favorite pac
 
 ### Hardware 
 * At least 8 GB of RAM
-* A CPU with 64-bit architecture.
+* A CPU with 64-bit architecture.j
 
 ### Tools and dependency managers
 * `git`
