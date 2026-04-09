@@ -71,6 +71,11 @@ There are three different functions, each in two versions, one producing a fragm
 
 And then there are the three `String` version equivalents `trans.theKey.txt`, `trans.theKey.pluralTxt` and `trans.theKey.pluralSameTxt`.
 
+#### Raw HTML
+
+You may use `trans.theKey.rawHtml` or `trans.theKey.pluralRawHtml` to include HTML markup directly in a string, which would otherwise be escaped.
+The markup must be written so can be safely stored in XML and then rendered to HTML, so the element `<br>` for example should look like `&lt;br&gt;` in the value.
+
 ### What is `using Lang`?
 
 All these functions have an implicit `Lang` parameter that specifies the target language to translate to when they are called. This parameter can be automatically extracted from an implicit `Context` in scope. Generally, that means adding additional `(using ctx: Context)` or `(using lang: Lang)` argument lists to all functions calling one of the translation functions, all the way up the call stack until the controller endpoints which will have an explicit `Context` available.
