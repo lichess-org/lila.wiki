@@ -12,7 +12,7 @@ After being set up (`sbt bloopInstall`),
 bloop can be used to build lila (`bloop compile lila`) 
 and run it (`bloop run lila -m lila.app.Lila -c /path/to/lila/.bloop`).
 
-I like to run my local lila as [a systemd service](https://github.com/ornicar/dotfiles/blob/master/systemd/lila.service), 
+I like to run my local lila as [a systemd service](https://github.com/ornicar/dotfiles/blob/b75d7591c280de561dca2cbdf86b3e5bd7e034e3/systemd/lila.service#L1-L13), 
 and to restart it [by pressing F1](https://github.com/ornicar/dotfiles/blob/bdd905c72db104f8aea354c535c74f46377a3604/i3/config#L38).
 I also have [a service notifying me](https://github.com/ornicar/dotfiles/blob/master/systemd/lila-watch.service) 
 when [the restart completes or fail](https://github.com/ornicar/dotfiles/blob/master/scripts/lila-watch).
