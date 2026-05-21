@@ -144,8 +144,6 @@ A couple git configs that might ease your git workflow:
 
 [![image](https://i.ytimg.com/vi/imuo-d5vGS8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDGgeXN_0t00p0d05qrX8uEDg8SFA)](https://www.youtube.com/watch?v=imuo-d5vGS8)
 
-[![https://www.youtube.com/watch?v=AejdHlL902w](https://img.youtube.com/vi/AejdHlL902w/0.jpg)](https://www.youtube.com/watch?v=AejdHlL902w&list=PLe5ZNOR8Ttm1LlBRmmnccZkQa7XH1K0rK)
-
 ## Troubleshooting
 
 * ```
