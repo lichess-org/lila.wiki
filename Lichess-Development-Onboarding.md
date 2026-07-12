@@ -127,7 +127,7 @@ Collaboration on the website front and back end is managed through the [lila Git
 
 ```
   git clone https://github.com/YOUR-GITHUB-USERNAME/lila # fetch the sources
-  git remote add upstream origin https://github.com/lichess-org/lila # link your repo to lichess-org/lila
+  git remote add upstream https://github.com/lichess-org/lila # link your repo to lichess-org/lila
   git checkout -b YOUR-BRANCH-NAME # branches are human readable & dash separated, otherwise your choice
   git add -A . # recursively stages all changes within the current directory
   git commit -m 'your commit message' # commit previously staged changes to your host repo
