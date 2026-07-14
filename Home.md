@@ -33,7 +33,6 @@ If you see possible improvements to these pages, please feel free to edit (or re
 
 ## For system administrators
 
-* [Private repository](https://github.com/lichess-org/sysadmin)
 * [[Monitoring]]
 
 ## Miscellaneous
