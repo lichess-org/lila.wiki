@@ -1,3 +1,5 @@
+# Introduction
+
 The simplest way to run lila on Windows is to simply use the [Docker image](https://github.com/lichess-org/lila-docker). It will set up and run all programs and services required for lila inside a container. You can then read the [Linux instructions](https://github.com/ornicar/lila/wiki/Lichess-Development-Onboarding) for instructions on how to build and run lila itself and additional Lichess services like fishnet and for further instructions on seeding your database, gaining admin access, troubleshooting, etc.
 
 An alternative is [enabling the Windows Subsystem for Linux](https://docs.microsoft.com/windows/wsl/install-win10), installing an operating system, and again following the [Linux instructions](https://github.com/ornicar/lila/wiki/Lichess-Development-Onboarding).
@@ -5,6 +7,74 @@ An alternative is [enabling the Windows Subsystem for Linux](https://docs.micros
 If you're running Ubuntu using WSL, then you'll run into problems when installing some of the required packages because `apt-key` is bugged in WSL. But there's a workaround - all `apt-key` commands you come across have to be rewritten in the way as described in this issue comment: https://github.com/Microsoft/WSL/issues/3286#issuecomment-395980867
 
 You may run into some problems with redis and mongodb using WSL. [Follow these instructions for redis](https://redislabs.com/blog/redis-on-windows-10/) and [these instructions for mongodb](https://github.com/michaeltreat/Windows-Subsystem-For-Linux-Setup-Guide/blob/master/readmes/installs/MongoDB.md)
+
+# Developing Lila on Windows 11 with WSL2 + Docker Desktop
+
+> **Warning**: Developing in a pure Linux environment is more strongly recommended.  
+> There is interaction between WSL2 and the host machine, which may cause WSL2 to delete data on the host machine.
+
+## 1. Installing WSL2
+
+If you only need Ubuntu, simply run:
+
+```powershell
+wsl --install
+```
+
+If you want to use another distribution (Kali is used as an example here):
+
+```powershell
+# Install only WSL, without installing any distribution (a restart is required after installation)
+wsl --install --no-distribution
+
+# Install Kali, name it KALI, specify a custom installation location, enable network download, and do not start it automatically after the download is complete
+wsl --install kali-linux --name KALI --location "D:\Database\Machines\WSL2" --web-download -n
+
+# Manually start Kali
+wsl --distribution KALI
+```
+
+The first time you start Kali, you will be asked to set a username and password. After entering the system, update first:
+
+```bash
+sudo apt update
+sudo apt upgrade -y
+```
+
+## 2. Installing Docker Desktop (Windows AMD64)
+
+Docker Desktop is installed on the system drive by default. It is recommended to migrate its disk image to a partition with more space:
+
+**Settings → Resources → Advanced → Disk image location**, and change it to the target location.
+
+Then, in **WSL integration**:
+- Enable **Enable integration with my default WSL distro**
+- Under **Enable integration with additional distros**, check the newly installed **KALI**
+
+Click **Apply & restart**, then restart the device.
+
+## 3. Running Lila
+
+Open Docker Desktop and wait for it to finish initializing, then enter the Kali WSL2 and follow the instructions for [lila-docker](https://github.com/lichess-org/lila-docker):
+
+```bash
+# Clone the repository
+git clone https://github.com/lichess-org/lila-docker
+
+# Start the services
+cd lila-docker
+./lila-docker start
+```
+
+The script will prompt you to choose a mode; for development, choose **Advanced**. It will then automatically download about **8-10 GB** of data; just wait for it to finish.
+
+## 4. FAQ
+
+Q1:  
+If you need to download through a proxy, please click "Network" in WSL Settings and change the network mode to "Mirrored".
+
+Q2:  
+If you encounter a 500 error when building ui.Dockerfile, please enable the proxy's TUN mode to force all traffic through the proxy, which will resolve the issue.
 
 # IntelliJ on WSL
 
