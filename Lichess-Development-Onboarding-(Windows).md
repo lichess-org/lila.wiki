@@ -263,8 +263,64 @@ Now you can develop the lila project on Windows 11 to your heart's content!
 
 ## 7. FAQ
 
-Q1:
+Q1:  
 If you need to download through a proxy, please click "Network" in WSL Settings and change the network mode to "Mirrored".
 
-Q2:
+Q2:  
 If you encounter a 500 error when building ui.Dockerfile, please enable the proxy's TUN mode to force all traffic through the proxy, which will resolve the issue.
+
+Q3:  
+If you find that the ext4.vhdx space of WSL2 suddenly grows explosively, please execute the following command:
+
+```
+# Find the source of the problem
+sudo du -h --max-depth=1 ~/lichess-dev/lila 2>/dev/null | sort -rh | head -20
+94G     /home/Zhuge/lichess-dev/lila
+93G     /home/Zhuge/lichess-dev/lila/target
+654M    /home/Zhuge/lichess-dev/lila/.git
+353M    /home/Zhuge/lichess-dev/lila/node_modules
+151M    /home/Zhuge/lichess-dev/lila/public
+...
+
+sudo du -h --max-depth=1 ~/lichess-dev/lila/target 2>/dev/null | sort -rh | head -20
+93G     /home/Zhuge/lichess-dev/lila/target
+92G     /home/Zhuge/lichess-dev/lila/target/bg-jobs
+485M    /home/Zhuge/lichess-dev/lila/target/global-logging
+325M    /home/Zhuge/lichess-dev/lila/target/out
+...
+
+ls -lah ~/lichess-dev/lila/target/bg-jobs/
+total 2.2M
+drwxr-xr-x 552 root root  20K Sep 20 09:05 .
+drwxr-xr-x   7 root root 4.0K Sep 17 07:25 ..
+drwxr-xr-x   4 root root 4.0K Sep 20 06:44 sbt_106039d4
+drwxr-xr-x   4 root root 4.0K Sep 17 08:11 sbt_106f3b
+drwxr-xr-x   4 root root 4.0K Sep 20 07:05 sbt_117d3619
+drwxr-xr-x   4 root root 4.0K Sep 20 07:46 sbt_11c043bc
+drwxr-xr-x   4 root root 4.0K Sep 20 06:21 sbt_11f9d4d1
+drwxr-xr-x   4 root root 4.0K Sep 20 08:00 sbt_127a5368
+drwxr-xr-x   4 root root 4.0K Sep 20 05:54 sbt_13036d0e
+...
+
+# Delete these files
+sudo rm -rf ~/lichess-dev/lila/target/bg-jobs/*
+
+# Or Delete the target
+sudo rm -rf ~/lichess-dev/lila/target
+
+# Reclaim the space for Windows
+sudo fstrim -av
+
+# In WT, execute the following command
+wsl --shutdown
+
+diskpart
+select vdisk file="<PATH>\ext4.vhdx"
+attach vdisk readonly
+compact vdisk
+detach vdisk
+exit
+
+# Or do
+wsl --manage <DistroName> --set-sparse true
+```
