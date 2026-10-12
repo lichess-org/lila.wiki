@@ -9,7 +9,6 @@ If you see possible improvements to these pages, please feel free to edit (or re
 
 ## For developers
 
-* [Lichess development on Ona (formerly GitPod)](https://lichess-org.github.io/lila-gitpod/)
 * [Lichess development on Linux](Lichess-Development-Onboarding)
 * [Lichess development on Windows](https://github.com/lichess-org/lila/wiki/Lichess-Development-Onboarding-(Windows))
 * [Lilaisms - how lila uses Scala](Lilaisms)
