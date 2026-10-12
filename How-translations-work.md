@@ -71,10 +71,62 @@ There are three different functions, each in two versions, one producing a fragm
 
 And then there are the three `String` version equivalents `trans.theKey.txt`, `trans.theKey.pluralTxt` and `trans.theKey.pluralSameTxt`.
 
-#### Raw HTML
+### Raw HTML
 
 You may use `trans.theKey.rawHtml` or `trans.theKey.pluralRawHtml` to include HTML markup directly in a string, which would otherwise be escaped.
 The markup must be written so can be safely stored in XML and then rendered to HTML, so the element `<br>` for example should look like `&lt;br&gt;` in the value.
+
+#### Example 1
+
+Before:  
+```
+p(
+  "This is a list of devices and applications that are logged into your account. If you notice any suspicious activity, make sure to ",
+  a(href := routes.Account.email)("check your recovery email address"),
+  " and ",
+  a(href := routes.Account.passwd)("change your password"),
+  "."
+)
+```
+
+After:  
+```
+<string name="activeSessionsDescription">This is a list of devices and applications that are logged into your account. If you notice any suspicious activity, make sure to &lt;a href='%1$s'&gt;check your recovery email address&lt;/a&gt; and &lt;a href='%2$s'&gt;change your password&lt;/a&gt;.</string>
+
+p(
+  trans.site.activeSessionsDescription.rawHtml(
+    routes.Account.email.url,
+    routes.Account.passwd.url
+  )
+)
+```
+
+#### Example 2
+
+Before:  
+```
+p(
+  "To learn how to create a ",
+  a(href := "https://lichess.org/blog/WvDNticAAMu_mHKP/welcome-lichess-bots")("Lichess bot"),
+  ", please read ",
+  a(href := "https://lichess.org/@/thibault/blog/how-to-create-a-lichess-bot/FuKyvDuB")(
+    "this blog post"
+  ),
+  "."
+)
+```
+
+After:  
+```
+<string name="makeBotDescription">To learn how to build a &lt;a href='%1$s'&gt;custom chess bot&lt;/a&gt; to play on Lichess, please read &lt;a href='%2$s'&gt;this blog post about creating bots&lt;/a&gt;.</string>
+
+p(
+  trf.makeBotDescription.rawHtml(
+    "https://lichess.org/blog/WvDNticAAMu_mHKP/welcome-lichess-bots",
+    "https://lichess.org/@/thibault/blog/how-to-create-a-lichess-bot/FuKyvDuB"
+  )
+)
+```
 
 ### What is `using Lang`?
 
@@ -92,4 +144,3 @@ const pluralTranslation = i18n.site.somePlural(count);
 const translatedAndFormatted = i18n.site.someFormatStringXY(xarg, yarg);
 const asArray = i18n.site.someFormatStringXY.asArray(xarg, yarg);
 ```
-
