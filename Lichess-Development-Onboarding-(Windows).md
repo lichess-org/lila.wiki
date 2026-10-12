@@ -269,11 +269,11 @@ If you need to download through a proxy, please click "Network" in WSL Settings 
 Q2:  
 If you encounter a 500 error when building ui.Dockerfile, please enable the proxy's TUN mode to force all traffic through the proxy, which will resolve the issue.
 
-Q3:  
-If you find that the ext4.vhdx space of WSL2 suddenly grows explosively, please execute the following command:
+Q3: WSL2 `ext4.vhdx` disk space grows unexpectedly  
 
-```
-# Find the source of the problem
+1. Find and delete large build artifacts in WSL:  
+```bash
+# Find the largest directories in your project
 sudo du -h --max-depth=1 ~/lichess-dev/lila 2>/dev/null | sort -rh | head -20
 94G     /home/Zhuge/lichess-dev/lila
 93G     /home/Zhuge/lichess-dev/lila/target
@@ -302,25 +302,32 @@ drwxr-xr-x   4 root root 4.0K Sep 20 08:00 sbt_127a5368
 drwxr-xr-x   4 root root 4.0K Sep 20 05:54 sbt_13036d0e
 ...
 
-# Delete these files
+# Delete the bloated bg-jobs (or the entire target directory)
 sudo rm -rf ~/lichess-dev/lila/target/bg-jobs/*
-
-# Or Delete the target
 sudo rm -rf ~/lichess-dev/lila/target
+```
 
-# Reclaim the space for Windows
+2. Reclaim the space on Windows:  
+```bash
+# In WSL: Mark unused blocks
 sudo fstrim -av
+```
 
-# In WT, execute the following command
+```powershell
+# In Windows Terminal: Shutdown WSL first
 wsl --shutdown
 
+# Then compact the virtual disk (replace <PATH> with your actual ext4.vhdx path)
 diskpart
 select vdisk file="<PATH>\ext4.vhdx"
 attach vdisk readonly
 compact vdisk
 detach vdisk
 exit
-
-# Or do
-wsl --manage <DistroName> --set-sparse true
 ```
+
+> [Tip]  
+> To make the disk shrink automatically in the future, run this in PowerShell instead of using `diskpart`:  
+> `wsl --manage <DistroName> --set-sparse true`  
+> 
+> After enabling it, simply run `sudo fstrim -av` in WSL after deleting files, and the virtual disk will shrink automatically.
