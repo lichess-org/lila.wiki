@@ -44,3 +44,11 @@ run
 ```
 
 6. Once it is running, visit http://127.0.0.1:9663/
+
+## Known limitations
+
+We will be improving our `devenv` over time to include more of the full Lichess stack automatically, but for now, if you'd like access to other peripheral services such as `lila-ws` for websocket functionality (including playing games), then you can:
+1. Run MongoDB and Redis locally rather than via `devenv up`
+2. Run [`lila-ws`](https://github.com/lichess-org/lila-ws) inside a `devenv shell`
+
+This will ensure that `lila` and `lila-ws` are sharing MongoDB and Redis.
