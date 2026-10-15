@@ -8,7 +8,7 @@
 If you see possible improvements to these pages, please feel free to edit (or report to [_#lichess-dev-onboarding_ on Discord](https://discord.com/channels/280713822073913354/693123750845218836) if unsure).
 
 ## For developers
-
+* [[Lichess development environment setup]]
 * [Lichess development on Linux](Lichess-Development-Onboarding)
 * [Lichess development on Windows](https://github.com/lichess-org/lila/wiki/Lichess-Development-Onboarding-(Windows))
 * [Lilaisms - how lila uses Scala](Lilaisms)
