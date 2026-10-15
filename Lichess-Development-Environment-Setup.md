@@ -48,7 +48,7 @@ run
 ## Known limitations
 
 We will be improving our `devenv` over time to include more of the full Lichess stack automatically, but for now, if you'd like access to other peripheral services such as `lila-ws` for websocket functionality (including playing games), then you can:
-1. Run MongoDB and Redis locally rather than via `devenv up`
+1. Install and run MongoDB v8.x ([instructions](https://www.mongodb.com/docs/manual/administration/install-community-linux/?linux-distro=rhel&linux-method=pkg), [WSL2](https://stackoverflow.com/questions/62495999/installing-mongodb-in-wsl)) and Redis ([instructions](https://redis.io/docs/latest/operate/oss_and_stack/install/archive/install-redis/)) locally rather than via `devenv up`
 2. Run [`lila-ws`](https://github.com/lichess-org/lila-ws) inside a `devenv shell`
 
 This will ensure that `lila` and `lila-ws` are sharing MongoDB and Redis.
