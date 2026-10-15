@@ -7,7 +7,7 @@ We recommend using `devenv` to run Lichess locally. `devenv` is a tool for creat
 1. Install Nix with [these instructions](https://nixos.org/download)
 2. Install `devenv` with:
 ```bash
-nix profile install nixpkgs#devenv
+nix profile add nixpkgs#devenv
 ```
 
 ## Starting `lila`
