@@ -24,27 +24,22 @@ devenv up
 ```
 
 3. (First time only) In a new terminal, seed your local database with dummy data using [lila-db-seed](https://github.com/lichess-org/lila-db-seed).
-```
-git clone https://github.com/lichess-org/lila-db-seed
-cd lila-db-seed
+```bash
 devenv shell
 seed
 ```
 
-4. Run the UI in watch mode which will auto-recompile on changes with:
+4. Build the UI
 ```bash
 pnpm install
+ui/build
+# or in watch mode if you are making changes to the frontend and want to auto-recompile:
 ui/build -w
 ```
 
 5. Run `lila`:
 ```bash
-./lila.sh
-```
-And at the prompt:
-```bash
-compile
-run
+./lila.sh run
 ```
 
 6. Once it is running, visit http://127.0.0.1:9663/
