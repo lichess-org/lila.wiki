@@ -23,11 +23,12 @@ devenv shell
 devenv up
 ```
 
-3. (First time only) **Seed the database.** You can use [lila-db-seed](https://github.com/lichess-org/lila-db-seed) to seed your local database with dummy data. [use the `spamdb.py` script to populate your database](Lichess-Development---customizing-your-db) (requires python 3.9+).
+3. (First time only) In a new terminal, seed your local database with dummy data using [lila-db-seed](https://github.com/lichess-org/lila-db-seed).
 ```
 git clone https://github.com/lichess-org/lila-db-seed
 cd lila-db-seed
-python3 spamdb/spamdb.py --help
+devenv shell
+seed
 ```
 
 4. Run the UI in watch mode which will auto-recompile on changes with:
