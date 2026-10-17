@@ -10,18 +10,24 @@ We recommend using `devenv` to run Lichess locally. `devenv` is a tool for creat
 ```bash
 nix profile add nixpkgs#devenv
 ```
+4. Clone the repositories:
+```bash
+git clone --recursive https://github.com/lichess-org/lila.git
+git clone https://github.com/lichess-org/lila-ws.git
+cd lila
+```
 
 ## Starting `lila`
 
-1. Navigate to the `lila` repository then start a new `devenv shell` which will automatically install dependencies. The first time will take some time, but subsequent runs will be faster.
+1. Start a new `devenv shell` which will automatically install dependencies. The first time will take some time, but subsequent runs will be faster.
 ```bash
 devenv shell
 ```
-
-2. Start up the `lila` dependencies, which include MongoDB and Redis:
+2. Start up the `lila` dependencies:
 ```bash
 devenv up
 ```
+By default, `lila-ws`, the service that handles websocket connections, is not started. If you require its functionality (e.g. you would like to play chess games) then you can start it by arrowing down to `lila-ws` and pressing Ctrl+R. Detach by pressing Ctrl+C twice.
 
 3. (First time only) In a new terminal, seed your local database with dummy data using [lila-db-seed](https://github.com/lichess-org/lila-db-seed).
 ```bash
@@ -29,25 +35,19 @@ devenv shell
 seed
 ```
 
-4. Build the UI
+4. Build the UI in a new terminal:
 ```bash
+devenv shell
 pnpm install
 ui/build
 # or in watch mode if you are making changes to the frontend and want to auto-recompile:
 ui/build -w
 ```
 
-5. Run `lila`:
+5. Run `lila` in a new terminal:
 ```bash
+devenv shell
 ./lila.sh run
 ```
 
 6. Once it is running, visit http://127.0.0.1:9663/
-
-## Known limitations
-
-We will be improving our `devenv` over time to include more of the full Lichess stack automatically, but for now, if you'd like access to other peripheral services such as `lila-ws` for websocket functionality (including playing games), then you can:
-1. Install and run MongoDB v8.x ([instructions](https://www.mongodb.com/docs/manual/administration/install-community-linux/?linux-distro=rhel&linux-method=pkg), [WSL2](https://stackoverflow.com/questions/62495999/installing-mongodb-in-wsl)) and Redis ([instructions](https://redis.io/docs/latest/operate/oss_and_stack/install/archive/install-redis/)) locally rather than via `devenv up`
-2. Run [`lila-ws`](https://github.com/lichess-org/lila-ws) inside a `devenv shell`
-
-This will ensure that `lila` and `lila-ws` are sharing MongoDB and Redis.
