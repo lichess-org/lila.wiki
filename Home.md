@@ -23,7 +23,6 @@ If you see possible improvements to these pages, please feel free to edit (or re
 ## For email administrators
 
 * [[Handling email address confirmation]]
-* [[Handling title verification requests]]
 * [[Canned responses for email administrators]]
 
 ## For social media administrators
