@@ -5,49 +5,45 @@ We recommend using `devenv` to run Lichess locally. `devenv` is a tool for creat
 ## Prerequisites
 
 1. Install Nix package manager with [these instructions](https://nixos.org/download)
-1. Ensure `experimental-features = nix-command flakes` are enabled in `nix.conf` (then restart `nix-daemon`)
-1. Install `devenv` with:
-```bash
-nix profile add nixpkgs#devenv
-```
+2. Ensure `experimental-features = nix-command flakes` are enabled in `nix.conf` (then restart `nix-daemon`)
+3. Install `devenv` with:
+   ```bash
+   nix profile add nixpkgs#devenv
+   ```
 4. Clone the repositories:
-```bash
-git clone --recursive https://github.com/lichess-org/lila.git
-git clone https://github.com/lichess-org/lila-ws.git
-cd lila
-```
+   ```bash
+   git clone --recursive https://github.com/lichess-org/lila.git
+   git clone https://github.com/lichess-org/lila-ws.git
+   cd lila
 
 ## Starting `lila`
 
 1. Start a new `devenv shell` which will automatically install dependencies. The first time will take some time, but subsequent runs will be faster.
-```bash
-devenv shell
-```
+   ```bash
+   devenv shell
+   ```
 2. Start up the `lila` dependencies:
-```bash
-devenv up
-```
-By default, `lila-ws`, the service that handles websocket connections, is not started. If you require its functionality (e.g. you would like to play chess games) then you can start it by arrowing down to `lila-ws` and pressing Ctrl+R. Detach by pressing Ctrl+C twice.
-
+   ```bash
+   devenv up
+   ```
+   By default, `lila-ws`, the service that handles WebSocket connections, is not started. If you require its functionality (e.g. you would like to play chess games) then you can start it by arrowing down to `lila-ws` and pressing <kbd>Ctrl</kbd>+<kbd>R</kbd>. Detach by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> twice.
 3. (First time only) In a new terminal, seed your local database with dummy data using [lila-db-seed](https://github.com/lichess-org/lila-db-seed).
-```bash
-devenv shell
-seed
-```
+   ```bash
+   devenv shell
+   seed
+   ```
 
 4. Build the UI in a new terminal:
-```bash
-devenv shell
-pnpm install
-ui/build
-# or in watch mode if you are making changes to the frontend and want to auto-recompile:
-ui/build -w
-```
-
+   ```bash
+   devenv shell
+   pnpm install
+   ui/build
+   # or in watch mode if you are making changes to the frontend and want to auto-recompile:
+   ui/build -w
+   ```
 5. Run `lila` in a new terminal:
-```bash
-devenv shell
-./lila.sh run
-```
-
+   ```bash
+   devenv shell
+   ./lila.sh run
+   ```
 6. Once it is running, visit http://127.0.0.1:9663/
