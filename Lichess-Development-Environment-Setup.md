@@ -15,6 +15,7 @@ We recommend using `devenv` to run Lichess locally. `devenv` is a tool for creat
    git clone --recursive https://github.com/lichess-org/lila.git
    git clone https://github.com/lichess-org/lila-ws.git
    cd lila
+   ```
 
 ## Starting `lila`
 
