@@ -5,7 +5,7 @@ We recommend using `devenv` to run Lichess locally. `devenv` is a tool for creat
 ## Prerequisites
 
 1. Install Nix package manager with [these instructions](https://nixos.org/download)
-2. Ensure `experimental-features = nix-command flakes` are enabled in `nix.conf` (then restart `nix-daemon`)
+2. In `nix.conf`*, ensure `experimental-features = nix-command flakes` are enabled, then restart `nix-daemon`<br />\* _Found under `/etc/nix/` in multi-user installations, or `~/.config/nix/` in single-user installations_
 3. Install `devenv` with:
    ```bash
    nix profile add nixpkgs#devenv
@@ -16,6 +16,8 @@ We recommend using `devenv` to run Lichess locally. `devenv` is a tool for creat
    git clone https://github.com/lichess-org/lila-ws.git
    cd lila
    ```
+
+
 
 ## Starting `lila`
 
