@@ -15,7 +15,7 @@ Workflow:
 2. Then regenerate translation keys for Scala: `pnpm run i18n-file-gen`
 3. Also update translation typings and objects for Javascript: `ui/build`
 
-Do not touch `translations/dest/`. New translations will automatically be applied to this directory from the [Lichess project on Crowdin](https://crowdin.com/project/lichess).
+Do not touch `translation/dest/`. New translations will automatically be applied to this directory from the [Lichess project on Crowdin](https://crowdin.com/project/lichess).
 
 If an existing translation source needs more than a grammar fix, you should create a new key for your string. This lets Crowdin know that new translations are needed.
 
@@ -68,4 +68,4 @@ Where `lichess.sfd` is https://github.com/lichess-org/lila/blob/master/public/fo
 
 To activate Accessibility mode on lichess, press `tab` then `enter` on the homepage.
 
-Most of the code is located in `ui/nvui`, and it is then loaded as a plugin.
+Most of the code is located in `ui/lib/src/nvui`, and it is then loaded as a plugin.
