@@ -21,7 +21,7 @@ We recommend using `devenv` to run Lichess locally. `devenv` is a tool for creat
 
 ## Starting `lila`
 
-1. Start a new `devenv shell` in the `lila` directory which will automatically install dependencies. The first time will take some time, but subsequent runs will be faster.
+1. Start a new `devenv shell` in the `lila` directory which will automatically install dependencies. The first run will take some time, but subsequent runs will be faster.
    ```bash
    devenv shell
    ```
@@ -29,25 +29,25 @@ We recommend using `devenv` to run Lichess locally. `devenv` is a tool for creat
    ```bash
    devenv up
    ```
-   By default, `lila-ws`, the service that handles WebSocket connections, is not started. If you require its functionality (e.g. you would like to play chess games) then you can start it by arrowing down to `lila-ws` and pressing <kbd>Ctrl</kbd>+<kbd>R</kbd>. Detach by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> twice.
-3. Visit https://lila.localhost/ which will instruct you to start `lila`. You can do so by arrowing down to `lila` and pressing <kbd>Ctrl</kbd>+<kbd>R</kbd>, or by running:
+   You can keep the devenv process manager running in this terminal in order to start/stop/view logs of various processes.
+3. Visit https://lila.localhost/ which will instruct you to start `lila`. You can do so by arrowing down to `lila` in the devenv process manager and pressing <kbd>Ctrl</kbd>+<kbd>R</kbd>, or by running in a new terminal:
    ```bash
    devenv processes start lila
    ```
-4. Build the UI in a new terminal:
+4. Build the UI by similarly arrowing down to `ui` and pressing <kbd>Ctrl</kbd>+<kbd>R</kbd>, or by running in a new terminal:
    ```bash
    devenv shell
    pnpm install
-   ui/build
-   # or in watch mode if you are making changes to the frontend and want to auto-recompile:
    ui/build -w
    ```
-5. Once you see `Listening for HTTP on /[0:0:0:0:0:0:0:0]:9663` in the `lila` logs, refresh https://lila.localhost/
+   The `-w` flag builds in watch mode, meaning that when you make changes to the frontend the UI will auto-recompile. The devenv `ui` process also runs in watch mode.
+5. Once you see `Listening for HTTP on /[0:0:0:0:0:0:0:0]:9663` in the `lila` logs, refresh https://lila.localhost/. It might take some time to compile `lila` before the server comes up.
 6. (First time only) In a new terminal, seed your local database with dummy data using [lila-db-seed](https://github.com/lichess-org/lila-db-seed).
    ```bash
    devenv shell
    seed
    ```
+7. (Optional) By default, `lila-ws`, the service that handles WebSocket connections, is not started. If you require its functionality (e.g. you would like to play chess games) then you can start it with devenv as you started `lila` or `ui` above.
 
 ## Stopping `lila`
 
