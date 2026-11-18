@@ -48,3 +48,21 @@ We recommend using `devenv` to run Lichess locally. `devenv` is a tool for creat
    devenv shell
    seed
    ```
+
+## Stopping `lila`
+
+Quitting `devenv up` with <kbd>Ctrl</kbd>+<kbd>C</kbd> or <kbd>q</kbd> will just detach it and leave processes running in the background.
+
+To stop everything including the process manager, run the inverse of `devenv up`:
+
+```bash
+devenv down  # short for "devenv processes down"
+```
+
+You can also stop specific processes:
+
+```
+devenv processes stop lila      # stop a single process
+devenv processes stop           # stop all processes (manager stays up, idle)
+devenv processes restart lila   # restart a single process
+```
