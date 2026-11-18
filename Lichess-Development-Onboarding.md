@@ -58,7 +58,7 @@ sbt run -Dcsrf.origin=http://localhost:9663
 
 ### UI dev tip
 
-Run `pnpm add-hooks` to configure the lila git workspace to format staged files with prettier/eslint prior to every commit. All source files with the `ts`, `js`, or `json` extensions must pass lint.
+Run `pnpm add-hooks` to configure the lila git workspace to run oxfmt, oxlint and stylelint on staged files prior to every commit. All source files with the `ts`, `js`, `json`, or `scss` extensions must pass lint.
 
 Watch client typescript and scss code automatically using `ui/build -w`. Changes you make to source files will be detected, compiled, and available in your browser after a refresh.
 
@@ -113,11 +113,11 @@ cargo run -- --endpoint http://localhost:9665/fishnet/
 
 ### Code formatting
 
-These repositories use [scalafmt](https://scalameta.org/scalafmt/) for Scala and [prettier](https://prettier.io/) for everything else.
+These repositories use [scalafmt](https://scalameta.org/scalafmt/) for Scala and oxfmt for everything else.
 
 Please [install scalafmt for your editor](https://scalameta.org/scalafmt/docs/installation.html), or run `scalafmtAll` in the sbt console before submitting code.
 
-Likewise, pick a plugin for eslint and/or prettier ([coc-prettier](https://github.com/neoclide/coc-prettier) is good for nvim), or type `pnpm format` in the project root.
+Likewise, type `pnpm format` (oxfmt) and `pnpm lint` (oxlint and stylelint) in the project root before submitting.
 
 ## Contributing
 
