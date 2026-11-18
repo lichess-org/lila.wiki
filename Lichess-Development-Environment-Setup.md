@@ -61,7 +61,7 @@ devenv down  # short for "devenv processes down"
 
 You can also stop specific processes:
 
-```
+```bash
 devenv processes stop lila      # stop a single process
 devenv processes stop           # stop all processes (manager stays up, idle)
 devenv processes restart lila   # restart a single process
