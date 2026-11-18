@@ -7,7 +7,7 @@ Code concepts and functions that are specific to, and idiomatic to, the lila cod
 lila makes little use of object orientation and particularly inheritance, but:
 
 - Immutability is required everywhere. Notable exceptions can be made:
-  - in akka actors (because race conditions are no longer a concern)
+  - in Pekko actors (because race conditions are no longer a concern)
   - in performance sensitive functions. In this case, the mutability
     must be contained in the function scope. The function must expose
     an immutable signature.
