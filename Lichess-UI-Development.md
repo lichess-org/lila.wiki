@@ -4,11 +4,11 @@ If you haven't already, install the [tools described on the main onboarding page
 
 Learn about [**`pnpm` here**](https://github.com/pnpm/pnpm#readme).  In most cases, it has the same behavior and syntax as both `npm` and `yarn`.  Just as you might use `npm install` or `yarn add` to add a package with those tools, either `pnpm install` or `pnpm add` can be used to do the same with `pnpm`.
 
-Building the client involves [**`tsc`**](https://www.typescriptlang.org/docs/handbook/compiler-options.html) to transpile typescript code to javascript, [**`dart-sass`**](https://sass-lang.com/dart-sass) to compile `*.scss` SASS files into CSS, and [**`esbuild`**](https://esbuild.github.io/) to bundle javascript dependencies into individual modules suitable for linkage in an HTML `<script>` tag.
+Building the client involves [**`tsc`**](https://www.typescriptlang.org/docs/handbook/compiler-options.html) to transpile typescript code to javascript, [**`sasso`**](https://github.com/momiji-rs/sasso) to compile `*.scss` SASS files into CSS, and [**`esbuild`**](https://esbuild.github.io/) to bundle javascript dependencies into individual modules suitable for linkage in an HTML `<script>` tag.
 
 ## Using ui/build
 
-Client assets are built with a node application wrapped in a bash script (ui/build). The node application manages `tsc`, `dart-sass`, `esbuild`, and (mostly) `pnpm` under the hood so you don't have to. The source code [can be found here](https://github.com/lichess-org/lila/tree/master/ui/.build).
+Client assets are built with a node application wrapped in a bash script (ui/build). The node application manages `tsc`, `sasso`, `esbuild`, and (mostly) `pnpm` under the hood so you don't have to. The source code [can be found here](https://github.com/lichess-org/lila/tree/master/ui/.build).
 
 `ui/build --help` lists the arguments.
 
