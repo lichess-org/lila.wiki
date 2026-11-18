@@ -47,7 +47,7 @@ We recommend using `devenv` to run Lichess locally. `devenv` is a tool for creat
    devenv shell
    seed
    ```
-7. (Optional) By default, `lila-ws`, the service that handles WebSocket connections, is not started. If you require its functionality (e.g. you would like to play chess games) then you can start it with devenv as you started `lila` or `ui` above.
+7. (Optional) By default, `lila-ws`, the service that handles WebSocket connections, is not started. If you require its functionality (e.g. you would like to play chess games) then you can start it via the devenv process manager (`devenv up`, arrow to `lila-ws`, <kbd>Ctrl</kbd>+<kbd>R</kbd>).
 
 ## Stopping `lila`
 
