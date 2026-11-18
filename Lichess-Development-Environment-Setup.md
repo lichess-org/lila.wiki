@@ -1,6 +1,6 @@
 ## Overview
 
-We recommend using `devenv` to run Lichess locally. `devenv` is a tool for creating reproducible development environments across different platforms like Linux, MacOS, and Windows.
+We recommend using `devenv` to run Lichess locally. `devenv` is a tool for creating reproducible development environments across different platforms like Linux, MacOS, and Windows (WSL2).
 
 ## Prerequisites
 
