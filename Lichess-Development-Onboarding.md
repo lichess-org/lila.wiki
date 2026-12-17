@@ -1,3 +1,5 @@
+_This page shows the manual setup, which is not necessary for most development work. See the [wiki landing page](../) for recommended install methods._
+
 ## Prerequisites
 
 These instructions assume a Linux or macOS environment. A working knowledge of your shell and command line tools is assumed. 
