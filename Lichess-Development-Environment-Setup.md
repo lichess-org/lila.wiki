@@ -4,6 +4,12 @@ We recommend using `devenv` to run Lichess locally. `devenv` is a tool for creat
 
 ## Prerequisites
 
+**Hardware:**
+
+At least 8 GB of RAM and a CPU with 64-bit architecture.
+
+**Software:**
+
 1. Install Nix package manager with [these instructions](https://nixos.org/download)
 2. In `nix.conf`*, ensure `experimental-features = nix-command flakes` are enabled, then restart `nix-daemon`<br />\* _Found under `/etc/nix/` in multi-user installations, or `~/.config/nix/` in single-user installations_
 3. Install `devenv` with:
