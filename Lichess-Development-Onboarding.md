@@ -1,4 +1,4 @@
-_This page shows the manual setup, which is not necessary for most development work. See the [wiki landing page](../) for recommended install methods._
+_This page shows the manual setup, which is not necessary for most development work. See the [wiki landing page](https://github.com/lichess-org/lila/wiki) for recommended install methods._
 
 ## Prerequisites
 
